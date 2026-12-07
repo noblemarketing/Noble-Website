@@ -1,0 +1,366 @@
+/*
+  Instagram before / after — sticky, scroll-scrubbed phone comparison.
+
+  Timeline breakpoints and the wrapper height live in instagram-before-after.js
+  (defaults: 0.15 / 0.55 / 0.85, wrapper 300vh). This file only draws the stage.
+
+  The sticky stage uses 100svh last in the cascade so mobile browser toolbars
+  don't resize it. 100vh and 100dvh are fallbacks for older browsers.
+*/
+
+.ig-before-after{
+  --ig-ba-before: #EDEDED;
+  --ig-ba-brand: #2C2824;
+  --ig-ba-label-before: #2E2A22;
+  --ig-ba-label-after: #F6F1E8;
+  --ig-ba-ink: var(--ig-ba-label-after);
+  --ig-ba-vh: 300;
+  --ig-ba-copy-reserve: 5.5rem;
+  position: relative;
+  width: 100%;
+  scroll-margin-top: var(--site-header-height, 78px);
+  background: var(--ig-ba-brand);
+  color: var(--ig-ba-ink);
+}
+
+.ig-before-after--has-copy{
+  --ig-ba-copy-reserve: 11.5rem;
+}
+
+.ig-before-after.is-scrubbed{
+  --ig-ba-ink: var(--ig-ba-label-before);
+  height: calc(var(--ig-ba-vh, 300) * 1vh);
+  height: calc(var(--ig-ba-vh, 300) * 1dvh);
+  height: calc(var(--ig-ba-vh, 300) * 1svh);
+  background: var(--ig-ba-before);
+}
+
+.ig-before-after__stage{
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2.4vh, 28px);
+  width: 100%;
+  padding: clamp(48px, 7vw, 84px) clamp(20px, 4vw, 48px);
+}
+
+.ig-before-after.is-scrubbed .ig-before-after__stage{
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  height: 100svh;
+  overflow: hidden;
+  padding-top: var(--site-header-height, 78px);
+  padding-bottom: clamp(16px, 3vh, 36px);
+}
+
+.ig-before-after__copy{
+  width: min(40rem, 100%);
+  margin: 0;
+  text-align: center;
+}
+
+.ig-before-after__heading{
+  margin: 0;
+  color: var(--ig-ba-ink);
+  font-family: "Arome", ui-serif, Georgia, "Times New Roman", Times, serif;
+  font-size: calc(clamp(1.65rem, 3vw, 2.65rem) + var(--heading-size-add, 1pt));
+  font-weight: 400;
+  font-variant-ligatures: common-ligatures discretionary-ligatures contextual;
+  font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "dlig" 1;
+  letter-spacing: 0.03em;
+  line-height: 1.12;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.ig-before-after__caption{
+  margin: 0.65em auto 0;
+  max-width: 42ch;
+  color: var(--ig-ba-ink);
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: clamp(14px, 1.15vw, 17px);
+  font-weight: var(--font-body-weight, 300);
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.ig-before-after__phones{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 340px));
+  justify-content: center;
+  align-items: center;
+  gap: clamp(28px, 5vw, 80px);
+  width: min(100%, 860px);
+  margin: 0;
+  padding: 18px 8px 28px;
+}
+
+.ig-before-after__phone{
+  width: clamp(210px, calc((100svh - var(--site-header-height, 78px) - var(--ig-ba-copy-reserve)) * 0.44), 340px);
+  max-width: 100%;
+  margin: 0;
+}
+
+.ig-before-after__motion{
+  width: 100%;
+  transform-origin: center center;
+}
+
+.ig-before-after.is-scrubbed .ig-before-after__motion,
+.ig-before-after.is-scrubbed .ig-before-after__shot{
+  will-change: transform, opacity;
+}
+
+.ig-before-after__label{
+  margin: 0 0 0.7rem;
+  color: var(--ig-ba-ink);
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ig-before-after__device{
+  position: relative;
+  width: 100%;
+  padding: clamp(7px, 2.2%, 10px);
+  border-radius: clamp(26px, 12%, 40px);
+  background: #141414;
+  box-shadow:
+    0 22px 48px rgba(20, 16, 12, 0.24),
+    0 6px 16px rgba(20, 16, 12, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.ig-before-after__screen{
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  aspect-ratio: 9 / 19.5;
+  border-radius: clamp(20px, 9.5%, 32px);
+  background: #fff;
+  container-type: inline-size;
+}
+
+.ig-before-after__profile{
+  flex: 0 0 auto;
+  padding: 11% 5% 4%;
+  background: #fff;
+  color: #111;
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.25;
+  text-transform: none;
+}
+
+.ig-before-after__profile-top{
+  display: flex;
+  align-items: center;
+  gap: 4%;
+  margin-bottom: 0.55em;
+}
+
+.ig-before-after__avatar{
+  display: grid;
+  flex: 0 0 22%;
+  place-items: center;
+  width: 22%;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 17, 0.12);
+  color: #111;
+  font-family: "Arome", ui-serif, Georgia, serif;
+  font-size: 4.2cqw;
+  line-height: 1;
+}
+
+.ig-before-after__avatar-img{
+  display: block;
+  width: var(--ig-ba-avatar-size, 86%);
+  height: var(--ig-ba-avatar-size, 86%);
+  object-fit: contain;
+  object-position: center;
+}
+
+.ig-before-after__identity{
+  min-width: 0;
+}
+
+.ig-before-after__username,
+.ig-before-after__profile-name,
+.ig-before-after__bio,
+.ig-before-after__profile-link{
+  margin: 0;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.ig-before-after__username{
+  font-size: 4.5cqw;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.ig-before-after__profile-name,
+.ig-before-after__bio,
+.ig-before-after__profile-link{
+  font-size: 3.15cqw;
+  font-weight: 400;
+}
+
+.ig-before-after__bio + .ig-before-after__bio{
+  margin-top: 0.12em;
+}
+
+.ig-before-after__profile-link{
+  margin-top: 0.35em;
+  color: #00376b;
+  overflow-wrap: anywhere;
+}
+
+.ig-before-after__feed{
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+.ig-before-after__shot{
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center top;
+}
+
+.ig-before-after__island{
+  position: absolute;
+  z-index: 2;
+  top: 2.4%;
+  left: 50%;
+  width: 33%;
+  height: 3.5%;
+  min-height: 14px;
+  max-height: 22px;
+  border-radius: 999px;
+  background: #0a0a0a;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Resting pose for the scrub. JS overwrites these as scroll progress changes. */
+.ig-before-after.is-scrubbed .ig-before-after__phone--after .ig-before-after__motion{
+  opacity: 0;
+  transform: translate3d(40%, 0, 0) rotate(6deg);
+}
+
+@media (max-width: 1100px){
+  .ig-before-after__phones{
+    grid-template-columns: repeat(2, minmax(0, 280px));
+    width: min(100%, 700px);
+    gap: clamp(20px, 4vw, 48px);
+  }
+  .ig-before-after__phone{
+    width: clamp(190px, calc((100svh - var(--site-header-height, 78px) - var(--ig-ba-copy-reserve)) * 0.44), 280px);
+  }
+}
+
+@media (max-width: 767px){
+  .ig-before-after__phones{
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    width: min(70vw, 300px);
+    gap: 36px;
+    padding-inline: 0;
+  }
+  .ig-before-after__phone{
+    width: min(70vw, 300px);
+  }
+  .ig-before-after.is-scrubbed .ig-before-after__phones{
+    gap: 0;
+  }
+  .ig-before-after.is-scrubbed .ig-before-after__phone{
+    grid-area: 1 / 1;
+    width: min(70vw, 300px, calc((100svh - var(--site-header-height, 78px) - var(--ig-ba-copy-reserve)) * 0.46));
+  }
+  .ig-before-after.is-scrubbed .ig-before-after__phone--after{
+    z-index: 2;
+  }
+  .ig-before-after.is-scrubbed .ig-before-after__phone--after .ig-before-after__motion{
+    transform: translate3d(0, 40%, 0) rotate(6deg);
+  }
+  .ig-before-after__label{
+    letter-spacing: 0.12em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .ig-before-after.is-scrubbed{
+    height: auto !important;
+    background: var(--ig-ba-brand) !important;
+    --ig-ba-ink: var(--ig-ba-label-after) !important;
+  }
+  .ig-before-after.is-scrubbed .ig-before-after__stage{
+    position: relative !important;
+    top: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: clamp(48px, 7vw, 84px) clamp(20px, 4vw, 48px) !important;
+  }
+  .ig-before-after.is-scrubbed .ig-before-after__motion,
+  .ig-before-after.is-scrubbed .ig-before-after__shot{
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .ig-before-after.is-scrubbed .ig-before-after__phone{
+    grid-area: auto !important;
+  }
+  .ig-before-after.is-scrubbed .ig-before-after__phones{
+    gap: clamp(28px, 5vw, 72px) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 767px){
+  .ig-before-after.is-scrubbed .ig-before-after__phones{
+    grid-template-columns: minmax(0, 1fr);
+    width: min(70vw, 300px);
+  }
+  .ig-before-after.is-scrubbed .ig-before-after__phone{
+    width: min(70vw, 300px) !important;
+  }
+}
+
+@media print{
+  .ig-before-after,
+  .ig-before-after.is-scrubbed{
+    height: auto !important;
+    background: #fff !important;
+    color: #2e2a22 !important;
+  }
+  .ig-before-after__stage{
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .ig-before-after__motion,
+  .ig-before-after__shot{
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
