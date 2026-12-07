@@ -19521,6 +19521,37 @@ body.page-blog-post .blog-cascadia .blog-magazine__chap{
   }
 }
 
+/* Rebuild or refresh post: website photos fill the essay's left column */
+body.page-blog-post-rebuild-or-refresh .blog-cascadia__essay.blog-magazine__split{
+  grid-template-columns: minmax(220px, 1fr) minmax(0, 40rem);
+  max-width: 1180px;
+}
+body.page-blog-post-rebuild-or-refresh .blog-cascadia__essay.blog-magazine__split::before{
+  content: none;
+}
+body.page-blog-post-rebuild-or-refresh .blog-refresh-rail{
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2vw, 22px);
+  margin: 0;
+  min-width: 0;
+}
+body.page-blog-post-rebuild-or-refresh .blog-refresh-rail figure{
+  margin: 0;
+}
+body.page-blog-post-rebuild-or-refresh .blog-refresh-rail img{
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 800px){
+  body.page-blog-post-rebuild-or-refresh .blog-refresh-rail{
+    display: none;
+  }
+}
+
 /* Case-study carousels: show each photo at its real size.
    Fixed 4:5 cover crops were enlarging files past their pixel dimensions. */
 body[class*="-case"] #main .branding-case-scroll:not(.branding-case-scroll--logos) .branding-case-scroll__frame:has(> img){
