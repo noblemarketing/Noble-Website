@@ -14487,6 +14487,22 @@ body.page-contact .section.section-alt{
   font-size: 15px;
   line-height: 1.55;
 }
+.contact-form-privacy{
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(20, 19, 17, 0.55);
+}
+.contact-form-privacy a{
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(20, 19, 17, 0.28);
+}
+.contact-form-privacy a:hover{
+  color: rgba(20, 19, 17, 0.78);
+  text-decoration-color: rgba(20, 19, 17, 0.45);
+}
 .contact-referral{
   margin: 14px 0 0;
   font-size: 13px;
