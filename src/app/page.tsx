@@ -36,7 +36,8 @@ function MarkedCopy({ text, as: Tag = "p", className }: { text: string; as?: "p"
 }
 
 export default function HomePage() {
-  const homes = availableHomes(6);
+  const homes = availableHomes(3);
+  const homepageCommunities = communities.slice(0, 3);
   const designs = featuredDesigns();
 
   return (
@@ -125,7 +126,7 @@ export default function HomePage() {
             Six neighborhoods across Lititz, Lancaster, Lebanon, and Cumberland County.
           </p>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {communities.map((community) => (
+            {homepageCommunities.map((community) => (
               <article key={community.slug} className="flex flex-col bg-surface">
                 <div className="relative aspect-[4/3]">
                   <Image
@@ -147,7 +148,7 @@ export default function HomePage() {
             ))}
           </div>
           <div className="mt-12 flex justify-center">
-            <ButtonLink href="/communities/">View all communities</ButtonLink>
+            <ButtonLink href="/communities/">Explore More Communities</ButtonLink>
           </div>
         </div>
       </section>
