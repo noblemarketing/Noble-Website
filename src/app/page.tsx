@@ -228,7 +228,7 @@ export default function HomePage() {
               <Link
                 key={room.slug}
                 href={`/gallery/?room=${room.slug}`}
-                className="group relative aspect-[3/4] overflow-hidden"
+                className="on-dark group relative aspect-[3/4] overflow-hidden"
               >
                 <Image
                   src={room.photo.src}
@@ -237,6 +237,10 @@ export default function HomePage() {
                   sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover transition duration-500 group-hover:scale-[1.03]"
                 />
+                <span className="absolute inset-0 bg-evergreen/55 transition-colors duration-300 group-hover:bg-evergreen/40" />
+                <span className="absolute inset-x-3 bottom-4 text-center font-serif text-lg leading-tight text-on-dark sm:bottom-5 sm:text-xl">
+                  {room.label}
+                </span>
               </Link>
             ))}
           </div>

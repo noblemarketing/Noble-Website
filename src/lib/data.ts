@@ -849,7 +849,7 @@ export const rooms = [
   },
   {
     slug: "outdoor-living",
-    label: "Outdoor Living",
+    label: "Outdoor Spaces",
     photo: {
       src: img("2020/09/Back-Porch-2-1024x682.jpg"),
       alt: "Back porch outdoor living at a Pine Hill home",
@@ -859,7 +859,7 @@ export const rooms = [
   },
   {
     slug: "dining-rooms",
-    label: "Dining Rooms",
+    label: "Sculleries",
     photo: {
       src: img("2020/09/Dining-Room-3-1024x682.jpg"),
       alt: "Dining room in a Pine Hill home",
