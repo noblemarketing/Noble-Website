@@ -43,16 +43,16 @@ export default function HomePage() {
   return (
     <>
       <HomeSplash />
-      <section className="relative min-h-[70vh] w-full sm:min-h-[85vh]">
+      <section className="on-dark relative min-h-[70vh] w-full text-on-dark sm:min-h-[85vh]">
         <HeroVideo src={heroVideo.src} poster={heroVideo.poster} />
         <div className="relative z-10 mx-auto flex min-h-[70vh] max-w-4xl flex-col items-center justify-center px-4 py-20 text-center sm:min-h-[85vh] sm:px-6">
           <p className="eyebrow">{site.tagline}</p>
-          <h1 className="mt-5 font-serif text-4xl leading-tight text-primary sm:text-6xl lg:text-7xl">
+          <h1 className="mt-5 font-serif text-4xl leading-tight text-on-dark sm:text-6xl lg:text-7xl">
             Experienced Central PA home builder
           </h1>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <ButtonLink href="/new-homes/">View Available Homes</ButtonLink>
-            <ScheduleTourButton variant="secondary" />
+            <ScheduleTourButton variant="secondaryOnDark" />
           </div>
         </div>
       </section>

@@ -209,8 +209,9 @@ export function Header() {
     };
   }, [menuOpen, tourOpen]);
 
-  const navLinkClass =
-    "inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-foreground-muted transition-colors duration-200 hover:text-gold group-hover/nav:text-gold";
+  const navLinkClass = overHero
+    ? "inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-on-dark transition-colors duration-200 hover:text-gold group-hover/nav:text-gold"
+    : "inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-foreground-muted transition-colors duration-200 hover:text-gold group-hover/nav:text-gold";
 
   return (
     <>
@@ -269,7 +270,9 @@ export function Header() {
               alt={site.monogram.alt}
               width={site.monogram.width}
               height={site.monogram.height}
-              className="h-10 w-10 object-contain lg:hidden group-data-[compact=true]/header:lg:block"
+              className={`h-10 w-10 object-contain lg:hidden group-data-[compact=true]/header:lg:block ${
+                overHero ? "brightness-0 invert" : ""
+              }`}
               priority
             />
             <Image
@@ -277,7 +280,9 @@ export function Header() {
               alt={site.logo.alt}
               width={site.logo.width}
               height={site.logo.height}
-              className="hidden h-12 w-auto object-contain lg:block group-data-[compact=true]/header:lg:hidden"
+              className={`hidden h-12 w-auto object-contain lg:block group-data-[compact=true]/header:lg:hidden ${
+                overHero ? "brightness-0 invert" : ""
+              }`}
               priority
             />
           </Link>
