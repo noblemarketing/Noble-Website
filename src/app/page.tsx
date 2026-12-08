@@ -65,8 +65,8 @@ export default function HomePage() {
           src={planWatermarks.floor}
           imageClassName="object-contain object-[85%_center] scale-125"
         />
-        <div className="relative z-10 p-5 sm:p-8 lg:p-10 lg:pr-6">
-          <div className="relative min-h-[20rem] overflow-hidden lg:min-h-[36rem]">
+        <div className="relative z-10 flex h-full p-5 sm:p-8 lg:p-10 lg:pr-6">
+          <div className="relative min-h-[20rem] w-full flex-1 overflow-hidden lg:min-h-0">
             <Image
               src={introPhoto.src}
               alt={introPhoto.alt}
