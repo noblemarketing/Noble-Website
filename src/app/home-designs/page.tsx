@@ -18,12 +18,12 @@ export default function HomeDesignsPage() {
         />
         <div className="absolute inset-0 bg-walnut/65" />
         <div className="relative z-10 mx-auto flex min-h-[55vh] max-w-4xl flex-col items-center justify-center px-4 py-20 text-center sm:min-h-[70vh] sm:px-6">
-          <p className="eyebrow text-on-dark">Thoughtful floorplans</p>
+          <p className="eyebrow text-on-dark">28 Unique Pine Hill plans</p>
           <h1 className="mt-5 font-serif text-4xl leading-snug text-on-dark sm:text-5xl lg:text-6xl">
             Home Designs
           </h1>
           <p className="mt-5 max-w-xl text-lg text-on-dark/90">
-            All 28 Pine Hill plans.
+            Find the One That Feels Like Yours
           </p>
         </div>
       </section>
