@@ -11,7 +11,6 @@ import {
   communities,
   differenceCopy,
   differencePhoto,
-  featuredDesigns,
   formatPrice,
   heroVideo,
   introCopy,
@@ -38,7 +37,6 @@ function MarkedCopy({ text, as: Tag = "p", className }: { text: string; as?: "p"
 export default function HomePage() {
   const homes = availableHomes(3);
   const homepageCommunities = communities.slice(0, 3);
-  const designs = featuredDesigns();
 
   return (
     <>
@@ -247,41 +245,6 @@ export default function HomePage() {
             >
               View Gallery
             </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-background py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center font-serif text-3xl text-primary sm:text-5xl">Featured Home Designs</h2>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {designs.map((design) => (
-              <article key={design.slug} className="flex flex-col">
-                <div className="relative aspect-[4/3]">
-                  <Image
-                    src={design.photo.src}
-                    alt={design.photo.alt}
-                    fill
-                    sizes="(max-width: 1024px) 50vw, 25vw"
-                    className="object-cover"
-                  />
-                </div>
-                <h3 className="mt-4 font-serif text-2xl text-primary">{design.name}</h3>
-                <p className="mt-1 text-sm text-foreground-muted">
-                  {design.beds} beds · {design.baths} baths · {design.sqft.toLocaleString()} sqft
-                </p>
-                <ButtonLink
-                  href={`/home-designs/${design.slug}/`}
-                  variant="secondary"
-                  className="mt-5 self-start"
-                >
-                  View this design
-                </ButtonLink>
-              </article>
-            ))}
-          </div>
-          <div className="mt-12 flex justify-center">
-            <ButtonLink href="/home-designs/">Browse all 28 designs</ButtonLink>
           </div>
         </div>
       </section>
