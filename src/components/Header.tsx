@@ -71,9 +71,9 @@ const navItems: NavItem[] = [...leftNav, aboutNav];
 function MenuIcon() {
   return (
     <svg className="h-4 w-5" viewBox="0 0 20 16" fill="none" aria-hidden>
-      <path d="M0 2h14" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
+      <path d="M0 2h12" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
       <path d="M0 8h18" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
-      <path d="M0 14h14" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
+      <path d="M0 14h12" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
     </svg>
   );
 }
@@ -311,14 +311,14 @@ export function Header() {
                 Contact Us
               </ButtonLink>
             </div>
-            <ButtonLink
-              href="/contact/"
-              className={`hidden shrink-0 whitespace-nowrap px-4 text-[0.65rem] uppercase tracking-[0.18em] sm:inline-flex sm:px-6 sm:text-xs ${
-                compact ? "" : "lg:hidden"
-              }`}
-            >
-              Contact Us
-            </ButtonLink>
+            <div className={`hidden sm:block ${compact ? "" : "lg:hidden"}`}>
+              <ButtonLink
+                href="/contact/"
+                className="shrink-0 whitespace-nowrap px-4 text-[0.65rem] uppercase tracking-[0.18em] sm:px-6 sm:text-xs"
+              >
+                Contact Us
+              </ButtonLink>
+            </div>
           </div>
         </nav>
 
