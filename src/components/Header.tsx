@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { communityNavGroups, site } from "@/lib/site";
-import { Button, ButtonLink } from "./Button";
+import { ButtonLink } from "./Button";
 import { TourForm } from "./TourForm";
 
 type NavLink = { href: string; label: string };
@@ -67,6 +67,14 @@ const aboutNav: NavItem = {
 };
 
 const navItems: NavItem[] = [...leftNav, aboutNav];
+
+function MenuIcon() {
+  return (
+    <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden>
+      <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 function PlusMark({ open }: { open: boolean }) {
   return (
@@ -171,7 +179,6 @@ export function Header() {
   const pathname = usePathname();
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [menuAccordion, setMenuAccordion] = useState<string | null>(null);
   const [tourOpen, setTourOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -182,7 +189,6 @@ export function Header() {
   const closeAll = useCallback(() => {
     setOpenDropdown(null);
     setMenuOpen(false);
-    setMenuAccordion(null);
   }, []);
 
   useEffect(() => {
@@ -218,7 +224,7 @@ export function Header() {
         data-compact={compact ? "true" : "false"}
         data-over-hero={overHero ? "true" : "false"}
         className={`group/header fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-          overHero ? "bg-transparent" : "bg-linen"
+          menuOpen ? "bg-transparent" : overHero ? "bg-transparent" : "bg-linen"
         }`}
       >
         <nav
@@ -228,20 +234,14 @@ export function Header() {
           <div className="flex min-w-0 flex-1 items-center justify-start lg:pr-44">
             <button
               type="button"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center text-foreground lg:hidden group-data-[compact=true]/header:lg:inline-flex"
+              className="relative z-[70] inline-flex h-11 w-11 items-center justify-center rounded-full bg-gold text-walnut lg:hidden group-data-[compact=true]/header:lg:inline-flex"
               aria-expanded={menuOpen}
               aria-controls="site-nav-panel"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               onClick={() => setMenuOpen((open) => !open)}
             >
-              <span className="sr-only">Menu</span>
-              <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden>
-                {menuOpen ? (
-                  <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" />
-                ) : (
-                  <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" />
-                )}
-              </svg>
+              <span className="sr-only">{menuOpen ? "Close menu" : "Open menu"}</span>
+              <MenuIcon />
             </button>
 
             <ul className="hidden items-center gap-5 lg:flex group-data-[compact=true]/header:lg:hidden xl:gap-7">
@@ -259,7 +259,9 @@ export function Header() {
 
           <Link
             href="/"
-            className="pointer-events-auto absolute left-1/2 top-1/2 z-[1] -translate-x-1/2 -translate-y-1/2"
+            className={`pointer-events-auto absolute left-1/2 top-1/2 z-[1] -translate-x-1/2 -translate-y-1/2 ${
+              menuOpen ? "hidden" : ""
+            }`}
             onClick={closeAll}
           >
             <Image
@@ -280,7 +282,11 @@ export function Header() {
             />
           </Link>
 
-          <div className="relative z-10 flex min-w-0 flex-1 items-center justify-end gap-2 lg:pl-40">
+          <div
+            className={`relative z-10 flex min-w-0 flex-1 items-center justify-end gap-2 lg:pl-40 ${
+              menuOpen ? "invisible" : ""
+            }`}
+          >
             <a
               href={`tel:${site.phoneTel}`}
               className="inline-flex min-h-11 min-w-11 items-center justify-center text-foreground lg:hidden"
@@ -326,45 +332,55 @@ export function Header() {
         {menuOpen ? (
           <div
             id="site-nav-panel"
-            className="max-h-[calc(100dvh-var(--nav-height-compact))] overflow-y-auto border-t border-border bg-linen"
+            className="fixed inset-0 z-[60] overflow-y-auto bg-white"
           >
-            <ul className="mx-auto max-w-7xl px-4 py-3 lg:px-8">
-              {navItems.map((item) => {
-                if (item.type === "link") {
+            <nav className="mx-auto max-w-lg px-8 pb-16 pt-[5.5rem] sm:px-12" aria-label="Menu">
+              <ul className="flex flex-col gap-7">
+                <li>
+                  <Link
+                    href="/"
+                    className="text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:text-gold"
+                    onClick={closeAll}
+                  >
+                    Home
+                  </Link>
+                </li>
+                {navItems.map((item) => {
+                  if (item.type === "link") {
+                    return (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          className="text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:text-gold"
+                          onClick={closeAll}
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    );
+                  }
                   return (
-                    <li key={item.href}>
-                      <Link href={item.href} className="flex min-h-12 items-center text-base" onClick={closeAll}>
+                    <li key={item.id}>
+                      <Link
+                        href={item.href}
+                        className="text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:text-gold"
+                        onClick={closeAll}
+                      >
                         {item.label}
                       </Link>
-                    </li>
-                  );
-                }
-                const open = menuAccordion === item.id;
-                return (
-                  <li key={item.id} className="border-b border-border">
-                    <button
-                      type="button"
-                      className="flex min-h-12 w-full items-center justify-between text-left text-base"
-                      aria-expanded={open}
-                      onClick={() => setMenuAccordion(open ? null : item.id)}
-                    >
-                      {item.label}
-                      <PlusMark open={open} />
-                    </button>
-                    {open ? (
-                      <ul className="pb-2 pl-3">
+                      <ul className="mt-3 flex flex-col gap-2.5 pl-5">
                         {item.items.map((sub) =>
                           isNavGroup(sub) ? (
-                            <li key={sub.heading} className="pt-2">
-                              <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-gold">
+                            <li key={sub.heading}>
+                              <p className="mb-2 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-gold">
                                 {sub.heading}
                               </p>
-                              <ul>
+                              <ul className="flex flex-col gap-2.5">
                                 {sub.items.map((link) => (
                                   <li key={link.href}>
                                     <Link
                                       href={link.href}
-                                      className="flex min-h-11 items-center text-foreground-muted"
+                                      className="text-[0.95rem] leading-snug text-foreground transition-colors hover:text-gold"
                                       onClick={closeAll}
                                     >
                                       {link.label}
@@ -377,7 +393,7 @@ export function Header() {
                             <li key={sub.href}>
                               <Link
                                 href={sub.href}
-                                className="flex min-h-11 items-center text-foreground-muted"
+                                className="text-[0.95rem] leading-snug text-foreground transition-colors hover:text-gold"
                                 onClick={closeAll}
                               >
                                 {sub.label}
@@ -386,31 +402,20 @@ export function Header() {
                           ),
                         )}
                       </ul>
-                    ) : null}
-                  </li>
-                );
-              })}
-              <li>
-                <Link href="/contact/" className="flex min-h-12 items-center text-base" onClick={closeAll}>
-                  Contact
-                </Link>
-              </li>
-            </ul>
-            <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 pb-6 lg:px-8">
-              <a href={`tel:${site.phoneTel}`} className="btn btn-secondary inline-flex w-full lg:hidden">
-                Call {site.phoneDisplay}
-              </a>
-              <Button
-                type="button"
-                className="w-full"
-                onClick={() => {
-                  setMenuOpen(false);
-                  setTourOpen(true);
-                }}
-              >
-                Schedule a Tour
-              </Button>
-            </div>
+                    </li>
+                  );
+                })}
+                <li>
+                  <Link
+                    href="/contact/"
+                    className="text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:text-gold"
+                    onClick={closeAll}
+                  >
+                    Contact
+                  </Link>
+                </li>
+              </ul>
+            </nav>
           </div>
         ) : null}
       </header>
