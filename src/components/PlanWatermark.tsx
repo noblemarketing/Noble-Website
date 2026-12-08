@@ -2,19 +2,19 @@ import Image from "next/image";
 
 export function PlanWatermark({
   src,
-  className = "",
-  imageClassName = "object-contain object-center",
+  className = "right-6 top-8",
 }: {
   src: string;
   className?: string;
-  imageClassName?: string;
 }) {
   return (
-    <div
-      className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
+    <Image
+      src={src}
+      alt=""
+      width={480}
+      height={240}
       aria-hidden
-    >
-      <Image src={src} alt="" fill sizes="100vw" className={imageClassName} />
-    </div>
+      className={`pointer-events-none absolute h-auto w-[min(14rem,36%)] max-w-none opacity-30 ${className}`}
+    />
   );
 }

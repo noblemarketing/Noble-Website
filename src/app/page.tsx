@@ -61,10 +61,7 @@ export default function HomePage() {
       </section>
 
       <section className="relative grid overflow-hidden bg-background lg:grid-cols-2">
-        <PlanWatermark
-          src={planWatermarks.floor}
-          imageClassName="object-contain object-[85%_center] scale-125"
-        />
+        <PlanWatermark src={planWatermarks.floor} className="right-4 top-1/4 lg:right-10" />
         <div className="relative z-10 flex h-full p-5 sm:p-8 lg:p-10 lg:pr-6">
           <div className="relative min-h-[20rem] w-full flex-1 overflow-hidden lg:min-h-0">
             <Image
@@ -126,10 +123,7 @@ export default function HomePage() {
       </section>
 
       <section className="relative overflow-hidden bg-background py-16 sm:py-24">
-        <PlanWatermark
-          src={planWatermarks.front}
-          imageClassName="object-contain object-top scale-110"
-        />
+        <PlanWatermark src={planWatermarks.front} className="left-1/2 top-6 -translate-x-1/2" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-center font-serif text-3xl text-primary sm:text-5xl">Our Communities</h2>
           <p className="mx-auto mt-4 max-w-2xl text-center text-foreground-muted">
@@ -164,10 +158,7 @@ export default function HomePage() {
       </section>
 
       <section className="relative overflow-hidden bg-background py-16 sm:py-24">
-        <PlanWatermark
-          src={planWatermarks.right}
-          imageClassName="object-contain object-[20%_80%] scale-125"
-        />
+        <PlanWatermark src={planWatermarks.right} className="bottom-8 left-6 lg:left-16" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-center font-serif text-3xl text-primary sm:text-5xl">Available Homes</h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -222,10 +213,7 @@ export default function HomePage() {
           />
         </div>
         <div className="relative overflow-hidden bg-background px-6 py-16 sm:px-12 lg:px-20">
-          <PlanWatermark
-            src={planWatermarks.floor}
-            imageClassName="object-contain object-[90%_70%] scale-150"
-          />
+          <PlanWatermark src={planWatermarks.floor} className="bottom-6 right-4" />
           <div className="relative z-10 flex flex-col justify-center">
             <p className="eyebrow">Build with us</p>
             <h2 className="mt-4 font-serif text-3xl text-primary sm:text-5xl">Build On Your Land</h2>
