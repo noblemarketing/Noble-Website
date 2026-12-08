@@ -877,8 +877,8 @@ export const heroPhoto = {
 };
 
 export const heroVideo = {
-  src: "/videos/hero.mp4",
-  poster: "/images/homepage/hero-poster.jpg",
+  src: "/videos/hero.mp4?v=2",
+  poster: "/images/homepage/hero-poster.jpg?v=2",
 };
 
 export const introPhoto = {

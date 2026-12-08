@@ -34,17 +34,18 @@ export function HeroVideo({
     <>
       <video
         ref={videoRef}
-        className="absolute inset-0 h-full w-full object-cover brightness-[0.7]"
+        className="absolute inset-0 h-full w-full object-cover"
         autoPlay
         muted
         loop
         playsInline
+        preload="auto"
         poster={poster}
         aria-hidden
       >
         <source src={src} type="video/mp4" />
       </video>
-      <div className="absolute inset-0 bg-walnut/40" />
+      <div className="absolute inset-0 bg-walnut/55" />
     </>
   );
 }
