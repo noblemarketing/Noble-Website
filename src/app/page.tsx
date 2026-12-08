@@ -5,6 +5,8 @@ import { HomeSplash } from "@/components/HomeSplash";
 import { ReviewsRotator } from "@/components/ReviewsRotator";
 import { ScheduleTourButton } from "@/components/ScheduleTourButton";
 import {
+  aboutBandCopy,
+  aboutBandPhoto,
   availableHomes,
   communities,
   differenceCopy,
@@ -35,7 +37,6 @@ function MarkedCopy({ text, as: Tag = "p", className }: { text: string; as?: "p"
 
 export default function HomePage() {
   const homes = availableHomes(6);
-  const featuredHome = homes[0];
   const designs = featuredDesigns();
 
   return (
@@ -86,43 +87,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      {featuredHome ? (
-        <section className="on-dark bg-evergreen text-on-dark">
-          <div className="grid lg:grid-cols-2">
-            <div className="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-20">
-              <p className="eyebrow">Newest home</p>
-              <h2 className="mt-4 font-serif text-3xl leading-tight text-on-dark sm:text-5xl">
-                {featuredHome.address}
-              </h2>
-              <p className="mt-3 text-lg text-on-dark/90">
-                {featuredHome.city}, {featuredHome.state} · {formatPrice(featuredHome.price)}
-              </p>
-              <p className="mt-2 text-on-dark/80">
-                {featuredHome.beds} beds · {featuredHome.baths} baths ·{" "}
-                {featuredHome.sqft.toLocaleString()} sqft
-              </p>
-              {featuredHome.openHouse ? (
-                <p className="mt-3 text-sm text-on-dark/80">{featuredHome.openHouse}</p>
-              ) : null}
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <ButtonLink href={`/homes/${featuredHome.slug}/`}>View this home</ButtonLink>
-                <ButtonLink href="/new-homes/" variant="secondaryOnDark">
-                  All new homes
-                </ButtonLink>
-              </div>
-            </div>
-            <Link href={`/homes/${featuredHome.slug}/`} className="relative min-h-[22rem] lg:min-h-[36rem]">
-              <Image
-                src={featuredHome.photo.src}
-                alt={featuredHome.photo.alt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </Link>
-          </div>
-        </section>
-      ) : null}
+      <section className="on-dark relative min-h-[70vh] w-full text-on-dark sm:min-h-[78vh]">
+        <Image
+          src={aboutBandPhoto.src}
+          alt={aboutBandPhoto.alt}
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-walnut/40" />
+        <div className="relative z-10 mx-auto flex min-h-[70vh] max-w-3xl flex-col items-center justify-center px-6 py-24 text-center sm:min-h-[78vh]">
+          <p className="eyebrow">{aboutBandCopy.eyebrow}</p>
+          <h2 className="mt-5 font-serif text-4xl uppercase tracking-[0.06em] text-on-dark sm:text-6xl lg:text-[4.25rem] lg:leading-[1.05]">
+            {aboutBandCopy.headline}
+          </h2>
+          <MarkedCopy
+            text={aboutBandCopy.body}
+            className="mt-6 max-w-xl text-sm leading-relaxed text-on-dark/90 sm:text-base"
+          />
+          <Link
+            href={aboutBandCopy.href}
+            className="mt-8 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-on-dark transition-colors duration-200 hover:text-gold"
+          >
+            {aboutBandCopy.cta}
+          </Link>
+        </div>
+      </section>
 
       <section className="bg-background py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

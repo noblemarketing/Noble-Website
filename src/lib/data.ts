@@ -897,6 +897,21 @@ export const differencePhoto = {
   height: 860,
 };
 
+export const aboutBandPhoto = {
+  src: "/images/homepage/pine-hill-living.jpg",
+  alt: "Living room with arched bookcases, fireplace, and timber beams in a Pine Hill Building Co. home",
+  width: 1024,
+  height: 683,
+};
+
+export const aboutBandCopy = {
+  eyebrow: "Integrity. Pride. Passion.",
+  headline: "About Pine Hill",
+  body: "[placeholder] A Lititz hometown builder creating thoughtfully designed homes with innovative floorplans — work we stand behind, and a community we are proud to call home.",
+  cta: "Explore Our Story",
+  href: "/about/",
+};
+
 export const introCopy = {
   headline: "[placeholder] Built in Lititz. Loved in Lancaster County.",
   body: "[placeholder] Pine Hill Building Co. is a collaboration of experience, passion and belief, that if you take the time to build a home with innovative design and thoughtful floorplans it will be embraced and loved by the homeowner. We are a local, hometown builder in Lititz who takes pride in our work and our community.",
