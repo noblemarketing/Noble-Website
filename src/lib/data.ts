@@ -946,6 +946,19 @@ export const aboutBandCopy = {
   href: "/about/",
 };
 
+export const findHomeBand = {
+  title: "Find",
+  kicker: "Your Home",
+  cta: "Explore More Communities",
+  href: "/communities/",
+  photo: {
+    src: img("2020/09/Family-Room-1-1024x683.jpg"),
+    alt: "Family room in a Pine Hill home",
+    width: 1024,
+    height: 683,
+  },
+};
+
 export const introCopy = {
   lines: [
     "Built with Pride.",

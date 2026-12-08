@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { EB_Garamond, Nunito_Sans } from "next/font/google";
+import { FindHomeBand } from "@/components/FindHomeBand";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { HomeAndConstructionBusinessJsonLd } from "@/components/JsonLd";
@@ -72,6 +73,7 @@ export default function RootLayout({
         <main id="main-content" className="flex-1">
           {children}
         </main>
+        <FindHomeBand />
         <Footer />
       </body>
     </html>
