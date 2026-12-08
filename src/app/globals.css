@@ -20,7 +20,8 @@
   --color-border: color-mix(in srgb, var(--color-walnut) 15%, transparent);
   --color-ring: var(--color-evergreen);
   --nav-height-mobile: 72px;
-  --nav-height-desktop: 88px;
+  --nav-height-desktop: 96px;
+  --nav-height-compact: 72px;
 }
 
 .on-dark {

@@ -17,10 +17,16 @@ export const site = {
   instagram: "https://www.instagram.com/phbchomes/",
   facebook: "https://www.facebook.com/Pine-Hill-Building-Co-110969840558199/",
   logo: {
-    src: "https://www.phbchomes.com/wp-content/uploads/2020/04/Pine-Hill-Logo-horrizontal-1.jpg",
+    src: "/images/ph-wordmark.png",
     alt: "Pine Hill Building Co. logo",
-    width: 500,
-    height: 160,
+    width: 601,
+    height: 150,
+  },
+  monogram: {
+    src: "/images/ph-monogram.png",
+    alt: "Pine Hill Building Co. monogram",
+    width: 148,
+    height: 148,
   },
 } as const;
 
