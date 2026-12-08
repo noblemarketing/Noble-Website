@@ -1,1 +1,34 @@
 node_modules/
+
+# Private client originals. Published web images stay in Photos/ and client-logos/.
+Clients/
+
+# Design source files
+*.psd
+*.ai
+*.eps
+
+# Camera raw photos
+*.cr2
+*.cr3
+*.nef
+*.nrw
+*.arw
+*.dng
+*.raf
+*.orf
+*.rw2
+*.raw
+*.srw
+*.pef
+
+# Analytics dashboard screenshots kept off the public site
+*analytics-screenshot*
+*analytics-export*
+*-analytics.png
+*-analytics.jpg
+*-analytics.jpeg
+*-analytics.webp
+*insights-screenshot*
+*ga4-screenshot*
+

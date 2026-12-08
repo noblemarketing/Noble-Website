@@ -2439,128 +2439,8 @@ function setupHomeInstagramFeed() {
     });
 }
 
-/** Blaze Yoga — local reel videos (Blaze Videos folder); sound only after explicit tap. */
-function setupBlazeYogaNativeReelVideos(mount) {
-  if (!(mount instanceof HTMLElement)) return;
-
-  /** Resolve media next to the current HTML document (same as other ./assets on case pages). */
-  const blazePageMediaUrl = (folder, file) => {
-    const path = `${encodeURIComponent(folder)}/${encodeURIComponent(file)}`;
-    return new URL(`./${path}`, window.location.href).href;
-  };
-
-  const blazeReelsManifestUrl = () => nobleScriptSiblingUrl("./Clients/BlazeYoga/blaze-local-reels.json");
-
-  const wireTile = (tile, video) => {
-    const setOthersSilent = () => {
-      mount.querySelectorAll(".blaze-yoga-reel-tile").forEach((t) => {
-        const v = t.querySelector(".blaze-yoga-reel-tile__video");
-        if (!v || v === video) return;
-        v.pause();
-        v.muted = true;
-        v.setAttribute("muted", "");
-        t.classList.remove("is-audio-active");
-      });
-    };
-
-    const toggle = () => {
-      const isThisPlayingWithSound = !video.paused && !video.muted;
-      if (isThisPlayingWithSound) {
-        video.pause();
-        video.muted = true;
-        video.setAttribute("muted", "");
-        tile.classList.remove("is-audio-active");
-        return;
-      }
-      setOthersSilent();
-      video.muted = false;
-      video.removeAttribute("muted");
-      tile.classList.add("is-audio-active");
-      video.play().catch(() => {
-        video.muted = true;
-        video.setAttribute("muted", "");
-        tile.classList.remove("is-audio-active");
-      });
-    };
-
-    tile.addEventListener("click", (e) => {
-      e.preventDefault();
-      toggle();
-    });
-
-    tile.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        toggle();
-      }
-    });
-
-    video.addEventListener("ended", () => {
-      video.muted = true;
-      video.setAttribute("muted", "");
-      tile.classList.remove("is-audio-active");
-    });
-  };
-
-  fetch(blazeReelsManifestUrl(), { cache: "no-store" })
-    .then((r) => (r.ok ? r.json() : null))
-    .then((data) => {
-      const folder = data && typeof data.basePath === "string" ? data.basePath.trim() : "Blaze Videos";
-      const files = data && Array.isArray(data.files) ? data.files : [];
-      if (!files.length) return;
-
-      const track = document.createElement("div");
-      track.className = "blaze-yoga-reels__video-track";
-      track.setAttribute("role", "presentation");
-
-      files.forEach((rawName, i) => {
-        const name = String(rawName).trim();
-        if (!name) return;
-        const tile = document.createElement("article");
-        tile.className = "blaze-yoga-reel-tile";
-        tile.setAttribute("tabindex", "0");
-        tile.setAttribute("role", "group");
-        tile.setAttribute("aria-label", `Blaze Yoga video ${i + 1} of ${files.length}. Tap to play with sound.`);
-
-        const video = document.createElement("video");
-        video.className = "blaze-yoga-reel-tile__video";
-        video.setAttribute("playsinline", "");
-        video.setAttribute("muted", "");
-        video.muted = true;
-        video.setAttribute("preload", "metadata");
-        video.setAttribute("controlslist", "nodownload");
-        video.setAttribute("aria-label", "Blaze Yoga Lancaster studio clip");
-
-        video.src = blazePageMediaUrl(folder, name);
-        video.load();
-
-        const hint = document.createElement("p");
-        hint.className = "blaze-yoga-reel-tile__hint";
-        hint.textContent = "Tap for sound";
-
-        tile.appendChild(video);
-        tile.appendChild(hint);
-        track.appendChild(tile);
-        wireTile(tile, video);
-      });
-
-      mount.innerHTML = "";
-      mount.appendChild(track);
-    })
-    .catch(() => {
-      mount.innerHTML =
-        '<p class="blaze-yoga-reels__error" role="status">Reel list could not be loaded. Open this page through a local or hosted web server (not the raw file preview) so <code>blaze-local-reels.json</code> can load.</p>';
-    });
-}
-
-/** Blaze Yoga case page — Instagram Reel embeds from reels.json or window.NOBLE_BLAZE_REEL_URLS */
+/** Blaze Yoga case page — Instagram Reel embeds from window.NOBLE_BLAZE_REEL_URLS */
 function setupBlazeYogaReelsEmbeds() {
-  const nativeMount = document.querySelector("[data-blaze-native-reels]");
-  if (nativeMount) {
-    setupBlazeYogaNativeReelVideos(nativeMount);
-    return;
-  }
-
   const embedHost = document.getElementById("blaze-yoga-reels-embeds");
   const skeleton = document.getElementById("blaze-yoga-reels-skeleton");
   if (!embedHost) return;
@@ -2626,17 +2506,7 @@ function setupBlazeYogaReelsEmbeds() {
   };
 
   const inlineReels = Array.isArray(window.NOBLE_BLAZE_REEL_URLS) ? window.NOBLE_BLAZE_REEL_URLS : [];
-
-  fetch(nobleScriptSiblingUrl("./Clients/BlazeYoga/reels.json"), { cache: "no-store" })
-    .then((r) => (r.ok ? r.json() : null))
-    .then((data) => {
-      const fromFile = data && Array.isArray(data.reels) ? data.reels : [];
-      const merged = [...fromFile, ...inlineReels].map((x) => String(x).trim()).filter(Boolean);
-      runEmbeds(merged);
-    })
-    .catch(() => {
-      runEmbeds(inlineReels.map((x) => String(x).trim()).filter(Boolean));
-    });
+  runEmbeds(inlineReels);
 }
 
 /** Group consecutive blog figures into responsive 2–3 column galleries. */
