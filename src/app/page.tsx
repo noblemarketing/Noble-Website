@@ -228,7 +228,11 @@ export default function HomePage() {
           />
         </div>
         <div className="relative bg-background px-6 py-16 sm:px-12 lg:px-20">
-          <PlanWatermark src={planWatermarks.floor} className="bottom-4 right-2 lg:right-4" />
+          <PlanWatermark
+            src={planWatermarks.floor}
+            size="section"
+            className="inset-y-10 left-4 right-0"
+          />
           <div className="relative z-10 flex flex-col justify-center">
             <p className="eyebrow">Build with us</p>
             <h2 className="mt-4 font-serif text-3xl text-primary sm:text-5xl">Build On Your Land</h2>
@@ -242,38 +246,37 @@ export default function HomePage() {
 
       <section id="inspiration-gallery" className="bg-linen py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="scroll-mt-28 max-w-lg font-serif text-3xl leading-tight text-primary sm:text-4xl lg:text-[2.75rem]">
-            <span className="block">Inspiration</span>
-            <span className="block">Gallery</span>
-          </h2>
-          <div className="mt-10 grid grid-cols-2 gap-2 sm:mt-12 sm:gap-3 lg:grid-cols-4">
-            {rooms.map((room) => (
-              <Link
-                key={room.slug}
-                href={`/gallery/?room=${room.slug}`}
-                className="on-dark group relative aspect-[3/4] overflow-hidden"
-              >
-                <Image
-                  src={room.photo.src}
-                  alt={room.photo.alt}
-                  fill
-                  sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="object-cover transition duration-500 group-hover:scale-[1.03] group-focus-visible:scale-[1.03]"
-                />
-                <span className="absolute inset-0 bg-evergreen/55 transition-opacity duration-300 group-hover:opacity-0 group-focus-visible:opacity-0" />
-                <span className="absolute inset-0 z-10 flex items-center justify-center px-3 text-center font-serif text-2xl leading-tight text-on-dark transition-colors duration-300 sm:text-3xl group-hover:text-walnut group-hover:drop-shadow-[0_2px_10px_rgba(248,246,241,0.95)] group-focus-visible:text-walnut group-focus-visible:drop-shadow-[0_2px_10px_rgba(248,246,241,0.95)]">
-                  {room.label}
-                </span>
-              </Link>
-            ))}
-          </div>
-          <div className="mt-8 flex items-center justify-between gap-4">
-            <Link
-              href="/gallery/"
-              className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-foreground-muted transition-colors duration-200 hover:text-gold"
-            >
-              View Gallery
-            </Link>
+          <div className="flex gap-5 sm:gap-6">
+            <span className="w-px shrink-0 self-stretch bg-gold" aria-hidden />
+            <div className="min-w-0 flex-1">
+              <h2 className="scroll-mt-28 font-serif text-3xl text-primary sm:text-4xl lg:text-[2.75rem]">
+                Inspiration Gallery
+              </h2>
+              <div className="mt-10 grid gap-10 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
+                {rooms.map((room) => (
+                  <article key={room.slug} className="flex flex-col items-center">
+                    <Link
+                      href={`/gallery/?room=${room.slug}`}
+                      className="relative aspect-[4/3] w-full overflow-hidden"
+                    >
+                      <Image
+                        src={room.photo.src}
+                        alt={room.photo.alt}
+                        fill
+                        sizes="(max-width: 1024px) 50vw, 33vw"
+                        className="object-cover transition duration-500 hover:scale-[1.03]"
+                      />
+                    </Link>
+                    <h3 className="mt-5 text-center font-serif text-lg uppercase tracking-[0.2em] text-primary sm:text-xl">
+                      {room.label}
+                    </h3>
+                    <ButtonLink href={`/gallery/?room=${room.slug}`} className="mt-4">
+                      View Gallery
+                    </ButtonLink>
+                  </article>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -813,8 +813,18 @@ export const reviews: Review[] = [
 
 export const rooms = [
   {
-    slug: "exteriors",
-    label: "Exteriors",
+    slug: "bathrooms",
+    label: "Bathrooms",
+    photo: {
+      src: img("2020/09/LB-060-Aspen-1024x683.jpg"),
+      alt: "Bathroom in a Pine Hill home",
+      width: 1024,
+      height: 683,
+    },
+  },
+  {
+    slug: "front-exterior",
+    label: "Front Exterior",
     photo: {
       src: img("2023/02/BSV-1-1024x681.jpg"),
       alt: "Front exterior of a Pine Hill Building Co. home",
@@ -823,73 +833,43 @@ export const rooms = [
     },
   },
   {
-    slug: "family-rooms",
-    label: "Family Rooms",
+    slug: "interior-style",
+    label: "Interior Style",
     photo: {
       src: img("2020/09/Family-Room-1-1024x683.jpg"),
-      alt: "Family room in a Pine Hill home",
+      alt: "Interior of a Pine Hill home",
       width: 1024,
       height: 683,
     },
   },
   {
-    slug: "kitchens",
-    label: "Kitchens",
+    slug: "kitchens-sculleries",
+    label: "Kitchens & Sculleries",
     photo: {
       src: img("2020/09/SL-029-Aspen-Kitchen-1-1024x683.jpg"),
-      alt: "Kitchen in a Pine Hill Aspen home",
+      alt: "Kitchen in a Pine Hill home",
       width: 1024,
       height: 683,
     },
   },
   {
-    slug: "bedrooms",
-    label: "Bedrooms",
+    slug: "exterior-style",
+    label: "Exterior Style",
     photo: {
-      src: img("2020/09/Primary-Bedroom-1024x682.jpg"),
-      alt: "Primary bedroom in a Pine Hill home",
-      width: 1024,
-      height: 682,
+      src: "/images/homepage/difference-welcome.jpg",
+      alt: "Evening entry of a Pine Hill Building Co. home",
+      width: 1247,
+      height: 832,
     },
   },
   {
-    slug: "flex-spaces",
-    label: "Flex Spaces",
+    slug: "fireplaces",
+    label: "Fireplaces",
     photo: {
-      src: img("2020/09/Office-1024x683.jpg"),
-      alt: "Home office flex space in a Pine Hill home",
+      src: "/images/homepage/pine-hill-living.jpg",
+      alt: "Living room fireplace in a Pine Hill home",
       width: 1024,
       height: 683,
-    },
-  },
-  {
-    slug: "bathrooms",
-    label: "Bathrooms",
-    photo: {
-      src: img("2020/09/LB-060-Aspen-1024x683.jpg"),
-      alt: "Bathroom in a Pine Hill Aspen home",
-      width: 1024,
-      height: 683,
-    },
-  },
-  {
-    slug: "outdoor-living",
-    label: "Outdoor Spaces",
-    photo: {
-      src: img("2020/09/Back-Porch-2-1024x682.jpg"),
-      alt: "Back porch outdoor living at a Pine Hill home",
-      width: 1024,
-      height: 682,
-    },
-  },
-  {
-    slug: "dining-rooms",
-    label: "Sculleries",
-    photo: {
-      src: img("2020/09/Dining-Room-3-1024x682.jpg"),
-      alt: "Dining room in a Pine Hill home",
-      width: 1024,
-      height: 682,
     },
   },
 ] as const;
