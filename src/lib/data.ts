@@ -869,6 +869,12 @@ export const rooms = [
   },
 ] as const;
 
+export const planWatermarks = {
+  front: "/images/homepage/plans/elevation-front.png",
+  floor: "/images/homepage/plans/floor-plan.png",
+  right: "/images/homepage/plans/elevation-right.png",
+};
+
 export const heroPhoto = {
   src: img("2021/06/A-exterior-1-photoshopped-1600x860.jpg"),
   alt: "Exterior of a Pine Hill Building Co. home",

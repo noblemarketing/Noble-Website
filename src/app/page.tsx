@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/Button";
 import { HeroVideo } from "@/components/HeroVideo";
 import { HomeSplash } from "@/components/HomeSplash";
+import { PlanWatermark } from "@/components/PlanWatermark";
 import { ReviewsRotator } from "@/components/ReviewsRotator";
 import {
   aboutBandCopy,
@@ -17,6 +18,7 @@ import {
   introPhoto,
   landCopy,
   landPhoto,
+  planWatermarks,
   reviews,
   rooms,
   statusLabel,
@@ -58,8 +60,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="grid bg-background lg:grid-cols-2">
-        <div className="p-5 sm:p-8 lg:p-10 lg:pr-6">
+      <section className="relative grid overflow-hidden bg-background lg:grid-cols-2">
+        <PlanWatermark
+          src={planWatermarks.floor}
+          imageClassName="object-contain object-[85%_center] scale-125"
+        />
+        <div className="relative z-10 p-5 sm:p-8 lg:p-10 lg:pr-6">
           <div className="relative min-h-[20rem] overflow-hidden lg:min-h-[36rem]">
             <Image
               src={introPhoto.src}
@@ -70,7 +76,7 @@ export default function HomePage() {
             />
           </div>
         </div>
-        <div className="flex flex-col justify-center px-6 pb-16 pt-4 sm:px-12 lg:px-20 lg:py-16">
+        <div className="relative z-10 flex flex-col justify-center px-6 pb-16 pt-4 sm:px-12 lg:px-20 lg:py-16">
           <h2 className="font-serif text-3xl leading-[1.15] text-primary sm:text-5xl">
             {introCopy.lines.map((line) => (
               <span key={line} className="block">
@@ -119,8 +125,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-background py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden bg-background py-16 sm:py-24">
+        <PlanWatermark
+          src={planWatermarks.front}
+          imageClassName="object-contain object-top scale-110"
+        />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-center font-serif text-3xl text-primary sm:text-5xl">Our Communities</h2>
           <p className="mx-auto mt-4 max-w-2xl text-center text-foreground-muted">
             Six neighborhoods across Lititz, Lancaster, Lebanon, and Cumberland County.
@@ -153,8 +163,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-surface py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden bg-background py-16 sm:py-24">
+        <PlanWatermark
+          src={planWatermarks.right}
+          imageClassName="object-contain object-[20%_80%] scale-125"
+        />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-center font-serif text-3xl text-primary sm:text-5xl">Available Homes</h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {homes.map((home) => (
@@ -207,13 +221,19 @@ export default function HomePage() {
             className="object-cover"
           />
         </div>
-        <div className="flex flex-col justify-center bg-background px-6 py-16 sm:px-12 lg:px-20">
-          <p className="eyebrow">Build with us</p>
-          <h2 className="mt-4 font-serif text-3xl text-primary sm:text-5xl">Build On Your Land</h2>
-          <p className="mt-6 max-w-xl text-lg text-foreground-muted">{landCopy}</p>
-          <ButtonLink href="/build-on-your-land/" className="mt-8 self-start">
-            Learn more
-          </ButtonLink>
+        <div className="relative overflow-hidden bg-background px-6 py-16 sm:px-12 lg:px-20">
+          <PlanWatermark
+            src={planWatermarks.floor}
+            imageClassName="object-contain object-[90%_70%] scale-150"
+          />
+          <div className="relative z-10 flex flex-col justify-center">
+            <p className="eyebrow">Build with us</p>
+            <h2 className="mt-4 font-serif text-3xl text-primary sm:text-5xl">Build On Your Land</h2>
+            <p className="mt-6 max-w-xl text-lg text-foreground-muted">{landCopy}</p>
+            <ButtonLink href="/build-on-your-land/" className="mt-8 self-start">
+              Learn more
+            </ButtonLink>
+          </div>
         </div>
       </section>
 
