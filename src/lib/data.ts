@@ -949,10 +949,8 @@ export const aboutBandCopy = {
 };
 
 export const findHomeBand = {
-  title: "Find",
-  kicker: "Your Home",
-  cta: "Explore More Communities",
-  href: "/communities/",
+  eyebrow: "Start here",
+  headline: "Ready to find your home?",
   photo: {
     src: img("2020/09/Family-Room-1-1024x683.jpg"),
     alt: "Family room in a Pine Hill home",
