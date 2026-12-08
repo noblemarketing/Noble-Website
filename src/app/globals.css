@@ -204,9 +204,9 @@ body {
 }
 
 .btn-primary:hover {
-  background-color: var(--color-evergreen);
-  border-color: var(--color-evergreen);
-  color: var(--color-linen);
+  background-color: var(--color-gold);
+  border-color: var(--color-gold);
+  color: #fff;
 }
 
 .btn-secondary {
