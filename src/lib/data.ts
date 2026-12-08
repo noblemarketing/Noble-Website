@@ -1,0 +1,907 @@
+export type HomeStatus = "available" | "under-contract" | "sold";
+
+export type Home = {
+  slug: string;
+  address: string;
+  city: string;
+  state: string;
+  price: number;
+  status: HomeStatus;
+  beds: number;
+  baths: number;
+  sqft: number;
+  garage?: string;
+  designSlug: string;
+  communitySlug: string | null;
+  photo: { src: string; alt: string; width: number; height: number };
+  openHouse?: string;
+};
+
+export type Community = {
+  slug: string;
+  name: string;
+  location: string;
+  summary: string;
+  photo: { src: string; alt: string; width: number; height: number };
+};
+
+export type HomeDesign = {
+  slug: string;
+  name: string;
+  beds: number;
+  baths: number;
+  sqft: number;
+  garage?: string;
+  featured?: boolean;
+  photo: { src: string; alt: string; width: number; height: number };
+};
+
+export type Review = {
+  quote: string;
+  attribution: string;
+};
+
+const img = (path: string) =>
+  `https://www.phbchomes.com/wp-content/uploads/${path}`;
+
+export const communities: Community[] = [
+  {
+    slug: "balsam-lane",
+    name: "Balsam Lane",
+    location: "Lititz, PA",
+    summary: "Lititz, PA. Homes from $850k and up.",
+    photo: {
+      src: img("2026/01/Wilmington-final-rendering-600x456.jpg"),
+      alt: "Home rendering at Balsam Lane in Lititz, Pennsylvania",
+      width: 600,
+      height: 456,
+    },
+  },
+  {
+    slug: "hunsicker-road",
+    name: "Hunsicker Road",
+    location: "Lancaster, PA",
+    summary: "Lancaster, PA. $1.5M+ for lot and home.",
+    photo: {
+      src: img("2025/11/HS-003-Rendering-website-600x338.jpg"),
+      alt: "Home rendering at Hunsicker Road in Lancaster, Pennsylvania",
+      width: 600,
+      height: 338,
+    },
+  },
+  {
+    slug: "jamesfield",
+    name: "Jamesfield",
+    location: "Lititz, PA",
+    summary: "Lititz, PA. Homes from $800k+.",
+    photo: {
+      src: img("2025/11/519-Cedar-Ave-600x456.jpg"),
+      alt: "Pine Hill home at Jamesfield in Lititz, Pennsylvania",
+      width: 600,
+      height: 456,
+    },
+  },
+  {
+    slug: "pinebrooke",
+    name: "Pinebrooke",
+    location: "Lebanon, PA",
+    summary: "Lebanon, PA. Homes from the upper $600ks.",
+    photo: {
+      src: img("2023/08/Charlotte-rendering-e1727795765127-600x456.jpg"),
+      alt: "Charlotte plan rendering at Pinebrooke in Lebanon, Pennsylvania",
+      width: 600,
+      height: 456,
+    },
+  },
+  {
+    slug: "the-cliffs-at-iron-valley",
+    name: "The Cliffs at Iron Valley",
+    location: "Lebanon, PA",
+    summary: "Lebanon, PA.",
+    photo: {
+      src: img("2025/09/Hartsville-preliminary-rendering-600x455.jpg"),
+      alt: "Hartsville rendering at The Cliffs at Iron Valley in Lebanon, Pennsylvania",
+      width: 600,
+      height: 455,
+    },
+  },
+  {
+    slug: "cumberland-county-homesites",
+    name: "Scattered Homesites in Cumberland County",
+    location: "Mechanicsburg, PA",
+    summary: "Mechanicsburg, PA.",
+    photo: {
+      src: img("2024/03/8-Sailfish-Final-Rendering-600x456.jpg"),
+      alt: "8 Sailfish plan rendering for Cumberland County homesites",
+      width: 600,
+      height: 456,
+    },
+  },
+];
+
+export const homes: Home[] = [
+  {
+    slug: "3-balsam-lane",
+    address: "3 Balsam Lane",
+    city: "Lititz",
+    state: "PA",
+    price: 1115000,
+    status: "available",
+    beds: 5,
+    baths: 4.5,
+    sqft: 3279,
+    garage: "3 Car Garage",
+    designSlug: "charlotte",
+    communitySlug: "balsam-lane",
+    photo: {
+      src: img("2026/01/2-web-or-mls-BSV-2-600x400.jpeg"),
+      alt: "The Charlotte at 3 Balsam Lane, Lititz, PA",
+      width: 600,
+      height: 400,
+    },
+  },
+  {
+    slug: "1225-hunsicker-rd",
+    address: "1225 Hunsicker Rd",
+    city: "Lancaster",
+    state: "PA",
+    price: 1495000,
+    status: "available",
+    beds: 5,
+    baths: 4.5,
+    sqft: 3882,
+    garage: "3 Car Garage",
+    designSlug: "charleston-ii",
+    communitySlug: "hunsicker-road",
+    photo: {
+      src: img("2026/01/006-Vincent-Morgan-RE-Media_1225-Hunsicker-Rd-006-600x400.jpg"),
+      alt: "The Charleston II at 1225 Hunsicker Road, Lancaster, PA",
+      width: 600,
+      height: 400,
+    },
+  },
+  {
+    slug: "1233-hunsicker-rd",
+    address: "1233 Hunsicker Rd",
+    city: "Lancaster",
+    state: "PA",
+    price: 1550000,
+    status: "sold",
+    beds: 4,
+    baths: 3.5,
+    sqft: 4040,
+    garage: "3 Car Garage",
+    designSlug: "palisade",
+    communitySlug: "hunsicker-road",
+    photo: {
+      src: img("2025/11/HS-003-Rendering-website-600x338.jpg"),
+      alt: "The Palisade at 1233 Hunsicker Road, Lancaster, PA",
+      width: 600,
+      height: 338,
+    },
+  },
+  {
+    slug: "401-jamesfield-dr",
+    address: "401 Jamesfield Drive",
+    city: "Lititz",
+    state: "PA",
+    price: 1595000,
+    status: "available",
+    beds: 5,
+    baths: 4.5,
+    sqft: 3908,
+    garage: "3 Car Garage",
+    designSlug: "charleston-ii",
+    communitySlug: "jamesfield",
+    openHouse: "Open house Saturday & Sunday 12–4pm",
+    photo: {
+      src: img("2026/06/JF-100-Front-Elevation-website-size-600x351.jpg"),
+      alt: "The Charleston II at 401 Jamesfield Drive, Lititz, PA",
+      width: 600,
+      height: 351,
+    },
+  },
+  {
+    slug: "433-jamesfield-dr",
+    address: "433 Jamesfield Drive",
+    city: "Lititz",
+    state: "PA",
+    price: 1199000,
+    status: "available",
+    beds: 5,
+    baths: 4.5,
+    sqft: 3279,
+    garage: "2 Car Garage",
+    designSlug: "charlotte",
+    communitySlug: "jamesfield",
+    openHouse: "Open house Saturday & Sunday 12–4",
+    photo: {
+      src: img("2026/05/Charlotte-JF-092-600x456.jpg"),
+      alt: "The Charlotte at 433 Jamesfield Drive, Lititz, PA",
+      width: 600,
+      height: 456,
+    },
+  },
+  {
+    slug: "836-wheatfield-ln",
+    address: "836 Wheatfield Lane",
+    city: "Lebanon",
+    state: "PA",
+    price: 724900,
+    status: "sold",
+    beds: 4,
+    baths: 3.5,
+    sqft: 3282,
+    garage: "2 Car Garage",
+    designSlug: "the-ashburn",
+    communitySlug: null,
+    photo: {
+      src: img("2024/02/website-1-600x403.jpg"),
+      alt: "The Ashburn at 836 Wheatfield Lane, Lebanon, PA",
+      width: 600,
+      height: 403,
+    },
+  },
+  {
+    slug: "837-wheatfield-ln",
+    address: "837 Wheatfield Lane",
+    city: "Lebanon",
+    state: "PA",
+    price: 1049900,
+    status: "available",
+    beds: 5,
+    baths: 4.5,
+    sqft: 3276,
+    garage: "3 Car Garage",
+    designSlug: "charlotte",
+    communitySlug: null,
+    openHouse: "Open house Saturday & Sunday 12–4",
+    photo: {
+      src: img("2025/06/Front-mAIN-600x544.jpg"),
+      alt: "The Charlotte at 837 Wheatfield Lane, Lebanon, PA",
+      width: 600,
+      height: 544,
+    },
+  },
+  {
+    slug: "840-wheatfield-ln",
+    address: "840 Wheatfield Lane",
+    city: "Lebanon",
+    state: "PA",
+    price: 849900,
+    status: "sold",
+    beds: 5,
+    baths: 4,
+    sqft: 3453,
+    garage: "2 Car Garage",
+    designSlug: "breckenridge",
+    communitySlug: null,
+    photo: {
+      src: img("2024/02/Front-of-home-600x400.jpg"),
+      alt: "The Breckenridge at 840 Wheatfield Lane, Lebanon, PA",
+      width: 600,
+      height: 400,
+    },
+  },
+  {
+    slug: "407-cannon-way",
+    address: "407 Cannon Way",
+    city: "Lebanon",
+    state: "PA",
+    price: 649900,
+    status: "available",
+    beds: 4,
+    baths: 2.5,
+    sqft: 2505,
+    garage: "3 Car Garage",
+    designSlug: "raleigh",
+    communitySlug: "the-cliffs-at-iron-valley",
+    openHouse: "Open house Sunday 1–3pm",
+    photo: {
+      src: img("2025/11/CL-003-Raleigh-5-7-2026-600x451.png"),
+      alt: "The Raleigh at 407 Cannon Way, Lebanon, PA",
+      width: 600,
+      height: 451,
+    },
+  },
+  {
+    slug: "421-cannon-way",
+    address: "421 Cannon Way",
+    city: "Lebanon",
+    state: "PA",
+    price: 849900,
+    status: "available",
+    beds: 4,
+    baths: 2.5,
+    sqft: 3014,
+    garage: "3 Car Garage",
+    designSlug: "westbrooke",
+    communitySlug: "the-cliffs-at-iron-valley",
+    openHouse: "Open house Sunday 1–3pm",
+    photo: {
+      src: img("2026/03/12-web-or-mls-BSV-12-600x400.jpeg"),
+      alt: "The Westbrooke at 421 Cannon Way, Lebanon, PA",
+      width: 600,
+      height: 400,
+    },
+  },
+];
+
+export const homeDesigns: HomeDesign[] = [
+  {
+    slug: "charlotte",
+    name: "Charlotte",
+    beds: 5,
+    baths: 4.5,
+    sqft: 3279,
+    garage: "2 Car Garage",
+    featured: true,
+    photo: {
+      src: img("2024/10/Charlotte--600x452.jpg"),
+      alt: "The Charlotte home design by Pine Hill Building Co.",
+      width: 600,
+      height: 452,
+    },
+  },
+  {
+    slug: "charleston-ii",
+    name: "Charleston II",
+    beds: 5,
+    baths: 4.5,
+    sqft: 3882,
+    garage: "3 Car Garage",
+    featured: true,
+    photo: {
+      src: img("2026/06/JF-100-Front-Elevation-website-size-600x351.jpg"),
+      alt: "The Charleston II home design by Pine Hill Building Co.",
+      width: 600,
+      height: 351,
+    },
+  },
+  {
+    slug: "raleigh",
+    name: "Raleigh",
+    beds: 4,
+    baths: 2.5,
+    sqft: 2505,
+    garage: "2 Car Garage",
+    featured: true,
+    photo: {
+      src: img("2020/05/Raleigh-Farmhouse-600x456.jpg"),
+      alt: "The Raleigh home design by Pine Hill Building Co.",
+      width: 600,
+      height: 456,
+    },
+  },
+  {
+    slug: "westbrooke",
+    name: "Westbrooke",
+    beds: 4,
+    baths: 2.5,
+    sqft: 3014,
+    garage: "2 Car Garage",
+    featured: true,
+    photo: {
+      src: img("2026/02/Wetbrooke-Framhouse-600x450.jpg"),
+      alt: "The Westbrooke home design by Pine Hill Building Co.",
+      width: 600,
+      height: 450,
+    },
+  },
+  {
+    slug: "breckenridge",
+    name: "Breckenridge",
+    beds: 5,
+    baths: 4,
+    sqft: 3453,
+    garage: "2 Car Garage",
+    photo: {
+      src: img("2023/08/Breckenridge-Farmhouse--600x460.jpg"),
+      alt: "The Breckenridge home design by Pine Hill Building Co.",
+      width: 600,
+      height: 460,
+    },
+  },
+  {
+    slug: "palisade",
+    name: "Palisade",
+    beds: 4,
+    baths: 3.5,
+    sqft: 4033,
+    garage: "3 Car Garage",
+    photo: {
+      src: img("2023/12/Palisade-600x456.jpg"),
+      alt: "The Palisade home design by Pine Hill Building Co.",
+      width: 600,
+      height: 456,
+    },
+  },
+  {
+    slug: "the-ashburn",
+    name: "Ashburn",
+    beds: 4,
+    baths: 3.5,
+    sqft: 3282,
+    garage: "2 Car Garage",
+    photo: {
+      src: img("2024/02/Ashburn-statesman-no-garage-600x362.jpg"),
+      alt: "The Ashburn home design by Pine Hill Building Co.",
+      width: 600,
+      height: 362,
+    },
+  },
+  {
+    slug: "asheville",
+    name: "Ashville",
+    beds: 4,
+    baths: 2.5,
+    sqft: 2592,
+    garage: "2 Car Garage",
+    photo: {
+      src: img("2020/05/Ashville--600x482.jpg"),
+      alt: "The Ashville home design by Pine Hill Building Co.",
+      width: 600,
+      height: 482,
+    },
+  },
+  {
+    slug: "aspen",
+    name: "Aspen",
+    beds: 4,
+    baths: 3.5,
+    sqft: 3820,
+    garage: "3 Car Garage",
+    photo: {
+      src: img("2021/06/Aspen-600x338.jpg"),
+      alt: "The Aspen home design by Pine Hill Building Co.",
+      width: 600,
+      height: 338,
+    },
+  },
+  {
+    slug: "augusta",
+    name: "Augusta",
+    beds: 5,
+    baths: 4.5,
+    sqft: 3845,
+    garage: "3 Car Garage",
+    photo: {
+      src: img("2021/10/Augusta-600x452.jpg"),
+      alt: "The Augusta home design by Pine Hill Building Co.",
+      width: 600,
+      height: 452,
+    },
+  },
+  {
+    slug: "brenley",
+    name: "Brenley",
+    beds: 3,
+    baths: 2,
+    sqft: 2246,
+    garage: "2 Car Garage",
+    photo: {
+      src: img("2026/08/Brenley-Artisan-600x400.jpg"),
+      alt: "The Brenley home design by Pine Hill Building Co.",
+      width: 600,
+      height: 400,
+    },
+  },
+  {
+    slug: "cedaridge",
+    name: "Cedaridge",
+    beds: 4,
+    baths: 3.5,
+    sqft: 4135,
+    garage: "3 Car Garage",
+    photo: {
+      src: img("2022/06/Cedaridge-600x451.jpg"),
+      alt: "The Cedaridge home design by Pine Hill Building Co.",
+      width: 600,
+      height: 451,
+    },
+  },
+  {
+    slug: "davidson",
+    name: "Davidson",
+    beds: 5,
+    baths: 4.5,
+    sqft: 3836,
+    garage: "2 Car Garage",
+    photo: {
+      src: img("2022/02/Davidson-600x468.jpg"),
+      alt: "The Davidson home design by Pine Hill Building Co.",
+      width: 600,
+      height: 468,
+    },
+  },
+  {
+    slug: "decatur",
+    name: "Decatur",
+    beds: 4,
+    baths: 2.5,
+    sqft: 2833,
+    garage: "2 Car Garage",
+    photo: {
+      src: img("2026/02/Decatur-Farmhouse-600x460.jpg"),
+      alt: "The Decatur home design by Pine Hill Building Co.",
+      width: 600,
+      height: 460,
+    },
+  },
+  {
+    slug: "the-elkridge",
+    name: "Elkridge",
+    beds: 4,
+    baths: 3.5,
+    sqft: 3500,
+    garage: "3 Car Garage",
+    photo: {
+      src: img("2025/06/Elkridge-600x450.jpg"),
+      alt: "The Elkridge home design by Pine Hill Building Co.",
+      width: 600,
+      height: 450,
+    },
+  },
+  {
+    slug: "franklin",
+    name: "Franklin",
+    beds: 4,
+    baths: 3.5,
+    sqft: 3065,
+    garage: "2 Car Garage",
+    photo: {
+      src: img("2022/04/Franklin-Rendering-resized-FINAL-600x456.jpg"),
+      alt: "The Franklin home design by Pine Hill Building Co.",
+      width: 600,
+      height: 456,
+    },
+  },
+  {
+    slug: "hartsville",
+    name: "Hartsville",
+    beds: 4,
+    baths: 3.5,
+    sqft: 3187,
+    garage: "2 Car Garage",
+    photo: {
+      src: img("2021/10/Hartsville-600x456.jpg"),
+      alt: "The Hartsville home design by Pine Hill Building Co.",
+      width: 600,
+      height: 456,
+    },
+  },
+  {
+    slug: "huntsville",
+    name: "Huntsville",
+    beds: 4,
+    baths: 3.5,
+    sqft: 3895,
+    garage: "3 Car Garage",
+    photo: {
+      src: img("2023/02/Hunstsville-Statesman-600x467.jpg"),
+      alt: "The Huntsville home design by Pine Hill Building Co.",
+      width: 600,
+      height: 467,
+    },
+  },
+  {
+    slug: "mchenry",
+    name: "McHenry",
+    beds: 3,
+    baths: 2.5,
+    sqft: 3100,
+    garage: "2 Car Garage",
+    photo: {
+      src: img("2023/09/Mchenry-600x436.jpg"),
+      alt: "The McHenry home design by Pine Hill Building Co.",
+      width: 600,
+      height: 436,
+    },
+  },
+  {
+    slug: "montgomery",
+    name: "Montgomery",
+    beds: 5,
+    baths: 4.5,
+    sqft: 3880,
+    garage: "3 Car Garage",
+    photo: {
+      src: img("2020/09/Montgomery-600x446.jpg"),
+      alt: "The Montgomery home design by Pine Hill Building Co.",
+      width: 600,
+      height: 446,
+    },
+  },
+  {
+    slug: "stillwater",
+    name: "Stillwater",
+    beds: 4,
+    baths: 3.5,
+    sqft: 3494,
+    garage: "2 Car Garage",
+    photo: {
+      src: img("2026/02/Stillwater-Homestead-600x456.jpg"),
+      alt: "The Stillwater home design by Pine Hill Building Co.",
+      width: 600,
+      height: 456,
+    },
+  },
+  {
+    slug: "stockton",
+    name: "Stockton",
+    beds: 4,
+    baths: 3.5,
+    sqft: 3950,
+    garage: "2 Car Garage",
+    photo: {
+      src: img("2026/08/Stockton-Statesman-Sandtone-Windows-600x480.jpg"),
+      alt: "The Stockton home design by Pine Hill Building Co.",
+      width: 600,
+      height: 480,
+    },
+  },
+  {
+    slug: "telluride",
+    name: "Telluride",
+    beds: 5,
+    baths: 4,
+    sqft: 3590,
+    garage: "2 Car Garage",
+    photo: {
+      src: img("2026/01/Telluride-Farmhouse-600x431.jpg"),
+      alt: "The Telluride home design by Pine Hill Building Co.",
+      width: 600,
+      height: 431,
+    },
+  },
+  {
+    slug: "wilmington",
+    name: "Wilmington",
+    beds: 5,
+    baths: 4.5,
+    sqft: 3954,
+    garage: "3 Car Garage",
+    photo: {
+      src: img("2023/02/Wilmington-Statesman-600x450.jpg"),
+      alt: "The Wilmington home design by Pine Hill Building Co.",
+      width: 600,
+      height: 450,
+    },
+  },
+  {
+    slug: "winston",
+    name: "Winston",
+    beds: 3,
+    baths: 2,
+    sqft: 2032,
+    garage: "2 Car Garage",
+    photo: {
+      src: img("2020/05/Winston-Farmhouse--600x460.jpg"),
+      alt: "The Winston home design by Pine Hill Building Co.",
+      width: 600,
+      height: 460,
+    },
+  },
+  {
+    slug: "woodville",
+    name: "Woodville",
+    beds: 3,
+    baths: 2,
+    sqft: 2475,
+    photo: {
+      src: img("2026/08/Woodville-Statesman-600x480.jpg"),
+      alt: "The Woodville home design by Pine Hill Building Co.",
+      width: 600,
+      height: 480,
+    },
+  },
+  {
+    slug: "8-sailfish",
+    name: "8 Sailfish",
+    beds: 5,
+    baths: 5.5,
+    sqft: 4517,
+    garage: "4 Car Garage",
+    photo: {
+      src: img("2024/03/8-Sailfish-600x400.jpg"),
+      alt: "The 8 Sailfish home design by Pine Hill Building Co.",
+      width: 600,
+      height: 400,
+    },
+  },
+  {
+    slug: "11-sailfish",
+    name: "11 Sailfish",
+    beds: 5,
+    baths: 5.5,
+    sqft: 5674,
+    garage: "4 Car Garage",
+    photo: {
+      src: img("2024/09/11-Sailfish-600x390.jpg"),
+      alt: "The 11 Sailfish home design by Pine Hill Building Co.",
+      width: 600,
+      height: 390,
+    },
+  },
+];
+
+export const reviews: Review[] = [
+  {
+    quote:
+      "First encounter and lasting impressions added up to an excellent experience with New Home specialist Nicole Enck. As first-time home builders, we were naïve, anxious, and excited to begin the journey. Nicole put our anxieties to rest immediately with her personal skills, obvious expertise in the business, and positive relationship with the builder. We now live in our perfect home!",
+    attribution: "Wayne and Theresa Kern — homeowner",
+  },
+  {
+    quote:
+      "Working with Nicole was an absolute pleasure! She was very knowledgeable and always had time to listen and answer our questions. She made the purchase of our home very easy and stress free! Nicole made us feel comfortable from the outset.",
+    attribution: "Steve & Lisa Kristovensky — homeowner",
+  },
+  {
+    quote:
+      "Mike Garman construction is extremely sound with the finish work very well done. Nicole’s friendly “no pressure” approach to connecting families to homes is not a motto, but a way of thinking that works extremely well!",
+    attribution: "Mark Collins — homeowner",
+  },
+  {
+    quote:
+      "The team at Pine Hill Building Co. is professional & courteous. They have tremendous pride and passion for the homes they build and I am proud to be associated with them.",
+    attribution: "Tom NySmith, VP Sales H2-LLC",
+  },
+];
+
+export const rooms = [
+  {
+    slug: "exteriors",
+    label: "Exteriors",
+    photo: {
+      src: img("2023/02/BSV-1-1024x681.jpg"),
+      alt: "Front exterior of a Pine Hill Building Co. home",
+      width: 1024,
+      height: 681,
+    },
+  },
+  {
+    slug: "family-rooms",
+    label: "Family Rooms",
+    photo: {
+      src: img("2020/09/Family-Room-1-1024x683.jpg"),
+      alt: "Family room in a Pine Hill home",
+      width: 1024,
+      height: 683,
+    },
+  },
+  {
+    slug: "kitchens",
+    label: "Kitchens",
+    photo: {
+      src: img("2020/09/SL-029-Aspen-Kitchen-1-1024x683.jpg"),
+      alt: "Kitchen in a Pine Hill Aspen home",
+      width: 1024,
+      height: 683,
+    },
+  },
+  {
+    slug: "bedrooms",
+    label: "Bedrooms",
+    photo: {
+      src: img("2020/09/Primary-Bedroom-1024x682.jpg"),
+      alt: "Primary bedroom in a Pine Hill home",
+      width: 1024,
+      height: 682,
+    },
+  },
+  {
+    slug: "flex-spaces",
+    label: "Flex Spaces",
+    photo: {
+      src: img("2020/09/Office-1024x683.jpg"),
+      alt: "Home office flex space in a Pine Hill home",
+      width: 1024,
+      height: 683,
+    },
+  },
+  {
+    slug: "bathrooms",
+    label: "Bathrooms",
+    photo: {
+      src: img("2020/09/LB-060-Aspen-1024x683.jpg"),
+      alt: "Bathroom in a Pine Hill Aspen home",
+      width: 1024,
+      height: 683,
+    },
+  },
+  {
+    slug: "outdoor-living",
+    label: "Outdoor Living",
+    photo: {
+      src: img("2020/09/Back-Porch-2-1024x682.jpg"),
+      alt: "Back porch outdoor living at a Pine Hill home",
+      width: 1024,
+      height: 682,
+    },
+  },
+  {
+    slug: "dining-rooms",
+    label: "Dining Rooms",
+    photo: {
+      src: img("2020/09/Dining-Room-3-1024x682.jpg"),
+      alt: "Dining room in a Pine Hill home",
+      width: 1024,
+      height: 682,
+    },
+  },
+] as const;
+
+export const heroPhoto = {
+  src: img("2021/06/A-exterior-1-photoshopped-1600x860.jpg"),
+  alt: "Exterior of a Pine Hill Building Co. home",
+  width: 1600,
+  height: 860,
+};
+
+export const introPhoto = {
+  src: img("2024/02/BSV-2-home-page-1600x860.jpg"),
+  alt: "Finished Pine Hill Building Co. home in Central Pennsylvania",
+  width: 1600,
+  height: 860,
+};
+
+export const landPhoto = {
+  src: img("2023/09/1014-Valley-Crossing-Dr-Exterior-website-1600x860.jpg"),
+  alt: "Pine Hill home exterior along a landscaped lot",
+  width: 1600,
+  height: 860,
+};
+
+export const differencePhoto = {
+  src: img("2024/02/BSV-88-home-page-1600x860.jpg"),
+  alt: "Finished Pine Hill Building Co. home exterior",
+  width: 1600,
+  height: 860,
+};
+
+export const introCopy = {
+  headline: "[placeholder] Built in Lititz. Loved in Lancaster County.",
+  body: "[placeholder] Pine Hill Building Co. is a collaboration of experience, passion and belief, that if you take the time to build a home with innovative design and thoughtful floorplans it will be embraced and loved by the homeowner. We are a local, hometown builder in Lititz who takes pride in our work and our community.",
+};
+
+export const landCopy =
+  "Embark on the journey of crafting your dream home on your own land with our expert guidance. Building a home on your own land offers the unparalleled opportunity to tailor every aspect to your unique preferences.";
+
+export const differenceCopy =
+  "We believe it is time to build a home that includes more than “basic”. We feel it is important to move into a home built by Pine Hill Building Co. that has hardwood floors, granite countertops, garage door openers, stainless steel appliances and more!";
+
+export function formatPrice(price: number) {
+  return price.toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
+  });
+}
+
+export function statusLabel(status: HomeStatus) {
+  if (status === "under-contract") return "Under contract";
+  if (status === "sold") return "Sold";
+  return "Available";
+}
+
+export function availableHomes(limit = 6) {
+  return homes
+    .filter((home) => home.status === "available" || home.status === "under-contract")
+    .slice(0, limit);
+}
+
+export function featuredDesigns() {
+  return homeDesigns.filter((design) => design.featured);
+}
+
+export function communityBySlug(slug: string) {
+  return communities.find((community) => community.slug === slug);
+}
+
+export function homeBySlug(slug: string) {
+  return homes.find((home) => home.slug === slug);
+}
+
+export function designBySlug(slug: string) {
+  return homeDesigns.find((design) => design.slug === slug);
+}

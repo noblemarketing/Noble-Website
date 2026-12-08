@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+/* Brand palette — hex lives here only */
+@theme {
+  --color-evergreen: #34453a;
+  --color-gold: #b79963;
+  --color-coconut: #e2ded2;
+  --color-linen: #f8f6f1;
+  --color-walnut: #3a322d;
+}
+
+:root {
+  --color-background: var(--color-linen);
+  --color-surface: var(--color-coconut);
+  --color-foreground: var(--color-walnut);
+  --color-foreground-muted: color-mix(in srgb, var(--color-walnut) 75%, transparent);
+  --color-primary: var(--color-evergreen);
+  --color-accent: var(--color-gold);
+  --color-on-dark: var(--color-linen);
+  --color-border: color-mix(in srgb, var(--color-walnut) 15%, transparent);
+  --color-ring: var(--color-evergreen);
+  --nav-height-mobile: 72px;
+  --nav-height-desktop: 88px;
+}
+
+.on-dark {
+  --color-ring: var(--color-gold);
+}
+
+@theme inline {
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-foreground: var(--color-foreground);
+  --color-foreground-muted: var(--color-foreground-muted);
+  --color-primary: var(--color-primary);
+  --color-accent: var(--color-accent);
+  --color-on-dark: var(--color-on-dark);
+  --color-border: var(--color-border);
+  --color-ring: var(--color-ring);
+  --font-sans: var(--font-nunito), Avenir, "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-garamond), "Adobe Garamond Pro", Garamond, "Times New Roman", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  background: var(--color-evergreen);
+  color: var(--color-linen);
+  padding: 0.5rem 1rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-evergreen);
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin-top: 0.75rem;
+  background: var(--color-gold);
+}
+
+.section-title.centered::after {
+  margin-inline: auto;
+}
+
+.placeholder-mark {
+  display: inline-block;
+  margin-right: 0.4rem;
+  padding: 0.05rem 0.4rem;
+  background: var(--color-gold);
+  color: var(--color-walnut);
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.btn {
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  border-width: 1px;
+  border-style: solid;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+.btn-primary {
+  background-color: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-walnut);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-evergreen);
+  border-color: var(--color-evergreen);
+  color: var(--color-linen);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border-color: var(--color-walnut);
+  color: var(--color-walnut);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-walnut);
+  border-color: var(--color-walnut);
+  color: var(--color-linen);
+}
+
+.btn-secondary-on-dark {
+  background-color: transparent;
+  border-color: var(--color-linen);
+  color: var(--color-linen);
+}
+
+.btn-secondary-on-dark:hover {
+  background-color: var(--color-linen);
+  border-color: var(--color-linen);
+  color: var(--color-walnut);
+}
+
+.link {
+  color: var(--color-evergreen);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.link:hover {
+  color: var(--color-walnut);
+}
+
+.link-on-dark {
+  color: var(--color-gold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.link-on-dark:hover {
+  color: var(--color-linen);
+}
+
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--color-evergreen);
+}
+
+.on-dark .eyebrow {
+  color: var(--color-gold);
+}
