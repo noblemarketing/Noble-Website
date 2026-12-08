@@ -41,19 +41,22 @@ export function CallNicole() {
       ref={rootRef}
       className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-[45]"
     >
-      <div className="flex h-14 items-center rounded-full bg-walnut text-on-dark shadow-[0_8px_24px_rgba(26,22,20,0.28)]">
+      <div className="flex min-h-14 items-center rounded-full bg-walnut text-on-dark shadow-[0_8px_24px_rgba(26,22,20,0.28)]">
         <div
           id={panelId}
           aria-hidden={!open}
-          className={`overflow-hidden leading-tight transition-[max-width,opacity,padding] duration-300 ${
-            open ? "max-w-72 pl-5 pr-2 opacity-100" : "max-w-0 pl-0 pr-0 opacity-0"
+          className={`overflow-hidden leading-none transition-[max-width,opacity,padding] duration-300 ${
+            open ? "max-w-72 py-2.5 pl-5 pr-2 opacity-100" : "max-w-0 py-0 pl-0 pr-0 opacity-0"
           }`}
         >
-          <p className="whitespace-nowrap font-serif text-lg leading-tight text-on-dark">Call Nicole Enck</p>
+          <p className="whitespace-nowrap font-serif text-[17px] leading-none text-on-dark">Call Nicole Enck</p>
+          <p className="mt-1 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.16em] text-gold">
+            Sales Manager
+          </p>
           <a
             href={`tel:${site.phoneTel}`}
             tabIndex={open ? 0 : -1}
-            className="whitespace-nowrap text-sm font-semibold tracking-wide text-gold underline-offset-2 hover:underline"
+            className="mt-1.5 inline-block whitespace-nowrap text-sm font-semibold tracking-wide text-gold underline-offset-2 hover:underline"
           >
             {site.phoneDisplay}
           </a>
