@@ -70,10 +70,10 @@ const navItems: NavItem[] = [...leftNav, aboutNav];
 
 function MenuIcon() {
   return (
-    <svg className="h-4 w-6" viewBox="0 0 24 16" fill="none" aria-hidden>
-      <path d="M4 2h16" stroke="currentColor" strokeWidth="2.2" />
-      <path d="M0 8h24" stroke="currentColor" strokeWidth="0.75" />
-      <path d="M4 14h16" stroke="currentColor" strokeWidth="2.2" />
+    <svg className="h-4 w-5" viewBox="0 0 20 16" fill="none" aria-hidden>
+      <path d="M0 2h14" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
+      <path d="M0 8h18" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
+      <path d="M0 14h14" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
     </svg>
   );
 }
