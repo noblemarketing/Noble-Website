@@ -8,6 +8,7 @@ import { ReviewsRotator } from "@/components/ReviewsRotator";
 import {
   aboutBandCopy,
   aboutBandPhoto,
+  awards,
   availableHomes,
   communities,
   differenceCopy,
@@ -92,6 +93,22 @@ export default function HomePage() {
             About Us
           </ButtonLink>
         </div>
+      </section>
+
+      <section
+        className="border-y border-border bg-background py-5 sm:py-6"
+        aria-label="Awards"
+      >
+        <ul className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-3 px-4 sm:px-6 lg:px-8">
+          {awards.map((award) => (
+            <li
+              key={award}
+              className="text-center text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-foreground-muted"
+            >
+              {award}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="on-dark relative min-h-[70vh] w-full text-on-dark sm:min-h-[78vh]">

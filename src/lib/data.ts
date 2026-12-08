@@ -1003,6 +1003,12 @@ export const homeDesignsCta = {
   href: "/contact/",
 };
 
+export const awards = [
+  "2021 Fulton Bank Award — Best Single-Family Home",
+  "2024 Fulton Bank Award — Best Single-Family Home",
+  "2025 Parade of Homes — Best of Show, Single-Family Division 3",
+];
+
 export const introCopy = {
   eyebrow: "Our Mission",
   headline: "Built with Pride.",
