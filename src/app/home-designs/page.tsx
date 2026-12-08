@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/Button";
 import { HomeDesignsListing } from "@/components/HomeDesignsListing";
-import { homeDesigns, homeDesignsCta, homeDesignsHowItWorks } from "@/lib/data";
+import { HowItWorks } from "@/components/HowItWorks";
+import { homeDesigns, homeDesignsCta } from "@/lib/data";
 
 export const metadata = { title: "Home Designs" };
 
@@ -29,24 +30,9 @@ export default function HomeDesignsPage() {
         </div>
       </section>
 
-      <section className="bg-coconut py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center font-serif text-3xl text-primary sm:text-4xl">{homeDesignsHowItWorks.title}</h2>
-          <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {homeDesignsHowItWorks.steps.map((step) => (
-              <li key={step.number}>
-                <p className="font-serif text-xl text-primary sm:text-2xl">
-                  <span className="text-gold">{step.number} — </span>
-                  {step.title}
-                </p>
-                <p className="mt-3 text-foreground-muted">{step.body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
       <HomeDesignsListing designs={homeDesigns} />
+
+      <HowItWorks />
 
       <section className="bg-surface py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">

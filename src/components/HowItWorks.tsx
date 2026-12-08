@@ -1,0 +1,98 @@
+import type { ReactNode } from "react";
+import { homeDesignsHowItWorks } from "@/lib/data";
+
+function Frame({ children }: { children: ReactNode }) {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      className="h-14 w-14 text-primary"
+      fill="none"
+      aria-hidden
+    >
+      <rect x="3.5" y="3.5" width="57" height="57" stroke="currentColor" strokeWidth="1.5" />
+      <rect x="7.5" y="7.5" width="49" height="49" stroke="currentColor" strokeWidth="1.5" />
+      <g stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter">
+        {children}
+      </g>
+    </svg>
+  );
+}
+
+function BrowseIcon() {
+  return (
+    <Frame>
+      <path d="M18 22 h18 v22 h-18 z" />
+      <path d="M22 26 h10" />
+      <path d="M22 31 h10" />
+      <path d="M22 36 h6" />
+      <path d="M28 22 v8 h8" />
+      <path d="M24 18 h22 v22" />
+    </Frame>
+  );
+}
+
+function ChooseIcon() {
+  return (
+    <Frame>
+      <path d="M20 20 h24 v24 h-24 z" />
+      <path d="M24 28 h8 v12" />
+      <path d="M32 28 v12 h8" />
+      <path d="M28 24 h8" />
+      <path d="M38 38 l4 4 8 -10" />
+    </Frame>
+  );
+}
+
+function PersonalizeIcon() {
+  return (
+    <Frame>
+      <path d="M18 22 h28 v20 h-28 z" />
+      <path d="M18 34 h28" />
+      <path d="M27 22 v20" />
+      <path d="M22 38 h6" />
+      <rect x="20" y="25" width="5" height="5" />
+      <rect x="31" y="25" width="5" height="5" />
+      <rect x="38" y="38" width="5" height="5" />
+    </Frame>
+  );
+}
+
+function BuildIcon() {
+  return (
+    <Frame>
+      <path d="M16 36 L32 20 L48 36" />
+      <path d="M20 36 v12 h24 v-12" />
+      <path d="M28 48 v-10 h8 v10" />
+      <path d="M36 26 h6 v6" />
+    </Frame>
+  );
+}
+
+const icons = [BrowseIcon, ChooseIcon, PersonalizeIcon, BuildIcon];
+
+export function HowItWorks() {
+  const { title, steps } = homeDesignsHowItWorks;
+
+  return (
+    <section className="bg-coconut py-16 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 className="text-center font-serif text-3xl text-primary sm:text-4xl">{title}</h2>
+        <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step, index) => {
+            const Icon = icons[index];
+            return (
+              <li key={step.number} className="flex flex-col items-start">
+                <Icon />
+                <p className="mt-5 font-serif text-xl text-primary sm:text-2xl">
+                  <span className="text-gold">{step.number} — </span>
+                  {step.title}
+                </p>
+                <p className="mt-3 text-foreground-muted">{step.body}</p>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </section>
+  );
+}
