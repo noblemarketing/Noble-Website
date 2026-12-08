@@ -1012,8 +1012,8 @@ export const introCopy = {
     "In Lititz and Lancaster County.",
   ],
   paragraphs: [
-    "We are a local, hometown builder who takes pride in their work and their community. Our team has a common focus for our homes — we want them to look good, feel good and be a place that we would want to live with our families.",
-    "Collectively, we have been building homes for over 80 years in Central PA. We build in Lititz and across Lancaster County, as well as Lebanon and Cumberland County. When you build with Pine Hill, you become family.",
+    "We're a local, hometown builder, and we take pride in our work and the community we call home. Every home we build starts with the same simple goal: it should look good, feel good, and be a place where we'd happily raise our own families.",
+    "Together, our team has been building homes across Central PA for over 80 years, in Lititz and throughout Lancaster County, as well as Lebanon and Cumberland County. When you build with Pine Hill, you're not just getting a house. You're becoming family.",
   ],
 };
 
