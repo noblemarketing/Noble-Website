@@ -17,16 +17,43 @@ export const site = {
   instagram: "https://www.instagram.com/phbchomes/",
   facebook: "https://www.facebook.com/Pine-Hill-Building-Co-110969840558199/",
   logo: {
-    src: "/images/ph-wordmark.png",
+    src: "/images/logos/wordmark-dark.png",
     alt: "Pine Hill Building Co. logo",
-    width: 601,
-    height: 150,
+    width: 628,
+    height: 157,
   },
   monogram: {
     src: "/images/ph-monogram.png",
     alt: "Pine Hill Building Co. monogram",
     width: 148,
     height: 148,
+  },
+  /** Official lockups in public/images/logos — pull by key as needed. */
+  logos: {
+    wordmarkDark: {
+      src: "/images/logos/wordmark-dark.png",
+      alt: "Pine Hill Building Co.",
+      width: 628,
+      height: 157,
+    },
+    wordmarkLight: {
+      src: "/images/logos/wordmark-light.png",
+      alt: "Pine Hill Building Co.",
+      width: 628,
+      height: 157,
+    },
+    stackedLight: {
+      src: "/images/logos/stacked-light.png",
+      alt: "Pine Hill Building Co.",
+      width: 616,
+      height: 616,
+    },
+    stackedDark: {
+      src: "/images/logos/stacked-dark.png",
+      alt: "Pine Hill Building Co.",
+      width: 616,
+      height: 616,
+    },
   },
 } as const;
 
