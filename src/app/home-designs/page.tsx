@@ -23,7 +23,7 @@ export default function HomeDesignsPage() {
             Home Designs
           </h1>
           <p className="mt-5 max-w-xl text-lg text-on-dark/90">
-            All {homeDesigns.length} Pine Hill plans.
+            All 28 Pine Hill plans.
           </p>
         </div>
       </section>
