@@ -227,7 +227,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="inspiration-gallery" className="bg-coconut py-16 sm:py-24">
+      <section id="inspiration-gallery" className="bg-linen py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="scroll-mt-28 max-w-lg font-serif text-3xl leading-tight text-primary sm:text-4xl lg:text-[2.75rem]">
             <span className="block">Inspiration</span>
