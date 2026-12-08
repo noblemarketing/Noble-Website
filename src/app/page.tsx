@@ -4,7 +4,6 @@ import { ButtonLink } from "@/components/Button";
 import { HeroVideo } from "@/components/HeroVideo";
 import { HomeSplash } from "@/components/HomeSplash";
 import { ReviewsRotator } from "@/components/ReviewsRotator";
-import { ScheduleTourButton } from "@/components/ScheduleTourButton";
 import {
   aboutBandCopy,
   aboutBandPhoto,
@@ -52,7 +51,9 @@ export default function HomePage() {
           </h1>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <ButtonLink href="/new-homes/">View Available Homes</ButtonLink>
-            <ScheduleTourButton variant="secondaryOnDark" />
+            <ButtonLink href="/home-designs/" variant="secondaryOnDark">
+              Explore Home Designs
+            </ButtonLink>
           </div>
         </div>
       </section>
