@@ -911,8 +911,8 @@ export const aboutBandPhoto = {
 
 export const aboutBandCopy = {
   eyebrow: "Integrity. Pride. Passion.",
-  headline: "How We Build",
-  body: "[placeholder] A Lititz hometown builder creating thoughtfully designed homes with innovative floorplans — work we stand behind, and a community we are proud to call home.",
+  headline: "Who We Are",
+  body: "Pine Hill Building Co. is a collaboration of experience, passion and belief, that if you take the time to build a home with innovative design and thoughtful floorplans it will be embraced and loved by the homeowner.",
   cta: "Explore Our Story",
   href: "/about/",
 };
