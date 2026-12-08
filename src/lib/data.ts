@@ -927,10 +927,10 @@ export const landPhoto = {
 };
 
 export const differencePhoto = {
-  src: "/images/homepage/difference-entry.jpg",
-  alt: "Evening entry of a Pine Hill Building Co. home with stone, siding, and warm interior light",
-  width: 1024,
-  height: 683,
+  src: "/images/homepage/difference-welcome.jpg",
+  alt: "Guests arriving at the evening entry of a Pine Hill Building Co. home",
+  width: 1247,
+  height: 832,
 };
 
 export const aboutBandPhoto = {
