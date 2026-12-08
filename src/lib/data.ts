@@ -927,10 +927,10 @@ export const landPhoto = {
 };
 
 export const differencePhoto = {
-  src: img("2024/02/BSV-88-home-page-1600x860.jpg"),
-  alt: "Finished Pine Hill Building Co. home exterior",
-  width: 1600,
-  height: 860,
+  src: "/images/homepage/difference-entry.jpg",
+  alt: "Evening entry of a Pine Hill Building Co. home with stone, siding, and warm interior light",
+  width: 1024,
+  height: 683,
 };
 
 export const aboutBandPhoto = {
