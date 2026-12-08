@@ -1,8 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { splashLogoPaths, splashLogoViewBox } from "@/data/splash-logo-paths";
+import { SPLASH_PENDING_CLASS, SPLASH_STORAGE_KEY } from "@/lib/splash";
+import { site } from "@/lib/site";
 
-const STORAGE_KEY = "phbc-splash-seen";
+const DRAW_MS = 3600;
+
+function clearPendingSplash() {
+  document.documentElement.classList.remove(SPLASH_PENDING_CLASS);
+}
 
 function isEmbeddedBrowser() {
   if (typeof window === "undefined") return true;
@@ -25,10 +33,17 @@ export function HomeSplash() {
   const dismissed = useRef(false);
 
   useEffect(() => {
-    if (isEmbeddedBrowser()) return;
+    if (isEmbeddedBrowser()) {
+      clearPendingSplash();
+      return;
+    }
     try {
-      if (sessionStorage.getItem(STORAGE_KEY)) return;
+      if (sessionStorage.getItem(SPLASH_STORAGE_KEY)) {
+        clearPendingSplash();
+        return;
+      }
     } catch {
+      clearPendingSplash();
       return;
     }
 
@@ -42,14 +57,15 @@ export function HomeSplash() {
       window.setTimeout(() => {
         setVisible(false);
         try {
-          sessionStorage.setItem(STORAGE_KEY, "1");
+          sessionStorage.setItem(SPLASH_STORAGE_KEY, "1");
         } catch {
           /* ignore quota / private mode */
         }
+        clearPendingSplash();
       }, reduce ? 160 : 700);
     };
 
-    const hold = reduce ? 400 : 2700;
+    const hold = reduce ? 900 : DRAW_MS;
     const timer = window.setTimeout(dismiss, hold);
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") dismiss();
@@ -72,6 +88,21 @@ export function HomeSplash() {
 
   if (!visible) return null;
 
+  const skip = () => {
+    if (dismissed.current) return;
+    dismissed.current = true;
+    setFading(true);
+    window.setTimeout(() => {
+      setVisible(false);
+      try {
+        sessionStorage.setItem(SPLASH_STORAGE_KEY, "1");
+      } catch {
+        /* ignore */
+      }
+      clearPendingSplash();
+    }, 500);
+  };
+
   return (
     <div
       className={`fixed inset-0 z-[200] flex items-center justify-center bg-walnut ${
@@ -80,47 +111,42 @@ export function HomeSplash() {
       role="dialog"
       aria-label="Pine Hill Building Co."
       aria-modal="true"
-      onClick={() => {
-        if (dismissed.current) return;
-        dismissed.current = true;
-        setFading(true);
-        window.setTimeout(() => {
-          setVisible(false);
-          try {
-            sessionStorage.setItem(STORAGE_KEY, "1");
-          } catch {
-            /* ignore */
-          }
-        }, 500);
-      }}
+      onClick={skip}
     >
-      <svg
-        viewBox="0 0 200 200"
-        className="h-40 w-40 text-linen sm:h-52 sm:w-52"
-        fill="none"
-        aria-hidden
-      >
-        <path
-          className="splash-frame"
-          pathLength="1"
-          d="M24 24 H176 V176 H24 Z"
-          stroke="currentColor"
-          strokeWidth="3.5"
-          strokeLinejoin="miter"
-        />
-        <g
-          className="splash-letters"
-          stroke="currentColor"
-          strokeWidth="5"
-          strokeLinecap="square"
-          strokeLinejoin="miter"
+      <div className="relative h-56 w-56 text-linen sm:h-72 sm:w-72 md:h-80 md:w-80">
+        <svg
+          viewBox={splashLogoViewBox}
+          className="splash-sketch pointer-events-none absolute inset-0 h-full w-full"
+          fill="none"
+          aria-hidden
         >
-          <path pathLength="1" d="M52 156 V46 H108 C136 46 146 60 146 82 C146 106 134 118 108 118 H52" />
-          <path pathLength="1" d="M96 46 V156" />
-          <path pathLength="1" d="M148 46 V156" />
-          <path pathLength="1" d="M96 102 H148" />
-        </g>
-      </svg>
+          <g stroke="currentColor">
+            {splashLogoPaths.map((path, index) => (
+              <path
+                key={index}
+                d={path.d}
+                pathLength={1}
+                className="splash-stroke"
+                strokeWidth={
+                  path.group === "tag" ? 3.4 : path.group === "name" ? 4 : 4.6
+                }
+                style={{
+                  animationDelay: `${path.delay}s`,
+                  animationDuration: `${path.duration}s`,
+                }}
+              />
+            ))}
+          </g>
+        </svg>
+        <Image
+          src={site.logos.stackedLight.src}
+          alt=""
+          width={site.logos.stackedLight.width}
+          height={site.logos.stackedLight.height}
+          className="splash-logo-final pointer-events-none absolute inset-0 h-full w-full object-contain"
+          priority
+        />
+      </div>
     </div>
   );
 }

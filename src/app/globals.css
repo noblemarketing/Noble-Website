@@ -52,16 +52,33 @@ html {
   }
 }
 
-.splash-frame {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: splash-draw 0.9s ease forwards;
+html.phbc-splash-pending::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 199;
+  background: var(--color-walnut);
 }
 
-.splash-letters path {
+.splash-stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: splash-draw 1.15s ease 0.85s forwards;
+  animation-name: splash-draw;
+  animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1);
+  animation-fill-mode: forwards;
+}
+
+.splash-sketch {
+  animation: splash-sketch-out 0.5s ease 2.65s forwards;
+}
+
+.splash-logo-final {
+  opacity: 0;
+  animation: splash-logo-in 0.55s ease 2.55s forwards;
 }
 
 .splash-fade {
@@ -74,6 +91,18 @@ html {
   }
 }
 
+@keyframes splash-logo-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes splash-sketch-out {
+  to {
+    opacity: 0;
+  }
+}
+
 @keyframes splash-out {
   to {
     opacity: 0;
@@ -82,10 +111,19 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .splash-frame,
-  .splash-letters path {
+  .splash-stroke {
     animation: none;
     stroke-dashoffset: 0;
+  }
+
+  .splash-sketch {
+    animation: none;
+    opacity: 0;
+  }
+
+  .splash-logo-final {
+    animation: none;
+    opacity: 1;
   }
 }
 
