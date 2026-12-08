@@ -50,7 +50,6 @@ export default function HomePage() {
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-evergreen/65" />
         <div className="relative z-10 mx-auto flex min-h-[70vh] max-w-4xl flex-col items-center justify-center px-4 py-20 text-center sm:min-h-[85vh] sm:px-6">
           <p className="eyebrow">{site.tagline}</p>
           <h1 className="mt-5 font-serif text-4xl leading-tight text-on-dark sm:text-6xl lg:text-7xl">
