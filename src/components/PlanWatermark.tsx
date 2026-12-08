@@ -14,7 +14,7 @@ export function PlanWatermark({
       width={480}
       height={240}
       aria-hidden
-      className={`pointer-events-none absolute h-auto w-[min(14rem,36%)] max-w-none opacity-30 ${className}`}
+      className={`pointer-events-none absolute h-auto w-[min(14rem,36%)] max-w-none opacity-50 ${className}`}
     />
   );
 }
