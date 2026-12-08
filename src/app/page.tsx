@@ -74,12 +74,11 @@ export default function HomePage() {
           </div>
         </div>
         <div className="relative z-10 flex flex-col justify-center px-6 pb-16 pt-4 sm:px-12 lg:px-20 lg:py-16">
-          <h2 className="font-serif text-3xl leading-[1.15] text-primary sm:text-5xl">
-            {introCopy.lines.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
+          <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.35em] text-gold">
+            {introCopy.eyebrow}
+          </p>
+          <h2 className="mt-3 font-serif text-3xl leading-[1.15] text-primary sm:text-5xl">
+            {introCopy.headline}
           </h2>
           {introCopy.paragraphs.map((paragraph, index) => (
             <p
