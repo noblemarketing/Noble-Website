@@ -876,6 +876,11 @@ export const heroPhoto = {
   height: 860,
 };
 
+export const heroVideo = {
+  src: "/videos/hero.mp4",
+  poster: "/images/homepage/hero-poster.jpg",
+};
+
 export const introPhoto = {
   src: img("2024/02/BSV-2-home-page-1600x860.jpg"),
   alt: "Finished Pine Hill Building Co. home in Central Pennsylvania",

@@ -203,9 +203,8 @@ export function Header() {
     };
   }, [menuOpen, tourOpen]);
 
-  const navLinkClass = overHero
-    ? "inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-on-dark transition-colors duration-200 hover:text-gold group-hover/nav:text-gold"
-    : "inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-foreground-muted transition-colors duration-200 hover:text-gold group-hover/nav:text-gold";
+  const navLinkClass =
+    "inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-foreground-muted transition-colors duration-200 hover:text-gold group-hover/nav:text-gold";
 
   return (
     <>
@@ -229,9 +228,7 @@ export function Header() {
           <div className="flex min-w-0 flex-1 items-center justify-start lg:pr-44">
             <button
               type="button"
-              className={`inline-flex min-h-11 min-w-11 items-center justify-center lg:hidden group-data-[compact=true]/header:lg:inline-flex ${
-                overHero ? "text-on-dark" : "text-foreground"
-              }`}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center text-foreground lg:hidden group-data-[compact=true]/header:lg:inline-flex"
               aria-expanded={menuOpen}
               aria-controls="site-nav-panel"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -270,9 +267,7 @@ export function Header() {
               alt={site.monogram.alt}
               width={site.monogram.width}
               height={site.monogram.height}
-              className={`h-10 w-10 object-contain lg:hidden group-data-[compact=true]/header:lg:block ${
-                overHero ? "brightness-0 invert" : ""
-              }`}
+              className="h-10 w-10 object-contain lg:hidden group-data-[compact=true]/header:lg:block"
               priority
             />
             <Image
@@ -280,9 +275,7 @@ export function Header() {
               alt={site.logo.alt}
               width={site.logo.width}
               height={site.logo.height}
-              className={`hidden h-12 w-auto object-contain lg:block group-data-[compact=true]/header:lg:hidden ${
-                overHero ? "brightness-0 invert" : ""
-              }`}
+              className="hidden h-12 w-auto object-contain lg:block group-data-[compact=true]/header:lg:hidden"
               priority
             />
           </Link>
@@ -290,9 +283,7 @@ export function Header() {
           <div className="relative z-10 flex min-w-0 flex-1 items-center justify-end gap-2 lg:pl-40">
             <a
               href={`tel:${site.phoneTel}`}
-              className={`inline-flex min-h-11 min-w-11 items-center justify-center lg:hidden ${
-                overHero ? "text-on-dark" : "text-foreground"
-              }`}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center text-foreground lg:hidden"
               aria-label={`Call ${site.phoneDisplay}`}
             >
               <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden>
