@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { splashFramePaths, splashLogoViewBox, splashMonogramPath } from "@/data/splash-logo-paths";
 import { communityNavGroups, site } from "@/lib/site";
 import { ButtonLink } from "./Button";
 import { TourForm } from "./TourForm";
@@ -74,6 +75,23 @@ function MenuIcon() {
       <path d="M0 2h12" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
       <path d="M0 8h18" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
       <path d="M0 14h12" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
+    </svg>
+  );
+}
+
+function NavMonogram({ overHero }: { overHero: boolean }) {
+  return (
+    <svg
+      viewBox={splashLogoViewBox}
+      className={`h-10 w-10 lg:hidden group-data-[compact=true]/header:lg:block ${
+        overHero ? "text-on-dark" : "text-foreground"
+      }`}
+      aria-hidden
+    >
+      {splashFramePaths.map((path) => (
+        <path key={path.d} d={path.d} fill="none" stroke="currentColor" strokeWidth={5.5} />
+      ))}
+      <path d={splashMonogramPath} fill="currentColor" />
     </svg>
   );
 }
@@ -268,19 +286,11 @@ export function Header() {
             }`}
             onClick={closeAll}
           >
-            <Image
-              src={site.monogram.src}
-              alt={site.monogram.alt}
-              width={site.monogram.width}
-              height={site.monogram.height}
-              className={`h-10 w-10 object-contain lg:hidden group-data-[compact=true]/header:lg:block ${
-                overHero ? "brightness-0 invert" : ""
-              }`}
-              priority
-            />
+            <span className="sr-only">{site.name}</span>
+            <NavMonogram overHero={overHero} />
             <Image
               src={site.logo.src}
-              alt={site.logo.alt}
+              alt=""
               width={site.logo.width}
               height={site.logo.height}
               className={`hidden h-12 w-auto object-contain lg:block group-data-[compact=true]/header:lg:hidden ${
