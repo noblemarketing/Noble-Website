@@ -185,7 +185,8 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
 
   const isHome = pathname === "/";
-  const overHero = isHome && !scrolled && !menuOpen;
+  const isDesignsIndex = pathname === "/home-designs" || pathname === "/home-designs/";
+  const overHero = (isHome || isDesignsIndex) && !scrolled && !menuOpen;
   const compact = scrolled || menuOpen;
 
   const closeAll = useCallback(() => {
@@ -217,7 +218,7 @@ export function Header() {
 
   return (
     <>
-      {!isHome ? (
+      {!isHome && !isDesignsIndex ? (
         <div
           className={`h-[var(--nav-height-compact)] ${compact ? "" : "lg:h-[var(--nav-height-desktop)]"}`}
           aria-hidden
