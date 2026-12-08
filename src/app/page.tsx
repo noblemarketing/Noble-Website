@@ -58,17 +58,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="grid lg:grid-cols-2">
-        <div className="relative min-h-[22rem] lg:min-h-[40rem]">
-          <Image
-            src={introPhoto.src}
-            alt={introPhoto.alt}
-            fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover"
-          />
+      <section className="grid bg-background lg:grid-cols-2">
+        <div className="p-5 sm:p-8 lg:p-10 lg:pr-6">
+          <div className="relative min-h-[20rem] overflow-hidden lg:min-h-[36rem]">
+            <Image
+              src={introPhoto.src}
+              alt={introPhoto.alt}
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
         </div>
-        <div className="flex flex-col justify-center bg-background px-6 py-16 sm:px-12 lg:px-20">
+        <div className="flex flex-col justify-center px-6 pb-16 pt-4 sm:px-12 lg:px-20 lg:py-16">
           <h2 className="font-serif text-3xl leading-[1.15] text-primary sm:text-5xl">
             {introCopy.lines.map((line) => (
               <span key={line} className="block">
