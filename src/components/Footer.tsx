@@ -11,8 +11,10 @@ const explore = [
 const connect = [
   { href: "/about/", label: "About Us" },
   { href: "/our-process/", label: "Our Process" },
-  { href: "/gallery/", label: "Gallery" },
+  { href: "/the-difference/", label: "The Difference" },
+  { href: "/options/", label: "Personal Choices" },
   { href: "/reviews/", label: "Reviews" },
+  { href: "/gallery/", label: "Gallery" },
 ];
 
 export function Footer() {

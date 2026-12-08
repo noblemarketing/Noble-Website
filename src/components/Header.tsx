@@ -54,19 +54,19 @@ const leftNav: NavItem[] = [
 const aboutNav: NavItem = {
   type: "dropdown",
   id: "about",
-  label: "About",
+  label: "About Us",
   href: "/about/",
   items: [
-    { href: "/about/", label: "About Us" },
     { href: "/our-process/", label: "Our Process" },
     { href: "/the-difference/", label: "The Difference" },
-    { href: "/options/", label: "Options" },
+    { href: "/options/", label: "Personal Choices" },
     { href: "/reviews/", label: "Reviews" },
-    { href: "/gallery/", label: "Gallery" },
   ],
 };
 
-const navItems: NavItem[] = [...leftNav, aboutNav];
+const galleryNav: NavItem = { type: "link", href: "/gallery/", label: "Gallery" };
+
+const navItems: NavItem[] = [...leftNav, aboutNav, galleryNav];
 
 function MenuIcon() {
   return (
@@ -296,13 +296,19 @@ export function Header() {
             }`}
           >
             <div className="hidden min-w-0 flex-1 items-center justify-evenly lg:flex group-data-[compact=true]/header:lg:hidden">
-              <ul className="flex items-center">
+              <ul className="flex items-center gap-5 xl:gap-7">
                 <NavEntry
                   item={aboutNav}
                   openDropdown={openDropdown}
                   setOpenDropdown={setOpenDropdown}
                   navLinkClass={navLinkClass}
                   menuAlign="right"
+                />
+                <NavEntry
+                  item={galleryNav}
+                  openDropdown={openDropdown}
+                  setOpenDropdown={setOpenDropdown}
+                  navLinkClass={navLinkClass}
                 />
               </ul>
               <ButtonLink
