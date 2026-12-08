@@ -218,40 +218,34 @@ export default function HomePage() {
 
       <section id="inspiration-gallery" className="bg-coconut py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="scroll-mt-28 text-center font-serif text-3xl text-primary sm:text-5xl">
-            Inspiration Gallery
+          <h2 className="scroll-mt-28 max-w-lg font-serif text-3xl leading-tight text-primary sm:text-4xl lg:text-[2.75rem]">
+            <span className="block">Inspiration</span>
+            <span className="block">Gallery</span>
           </h2>
-          <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
+          <div className="mt-10 grid grid-cols-2 gap-2 sm:mt-12 sm:gap-3 lg:grid-cols-4">
             {rooms.map((room) => (
               <Link
                 key={room.slug}
                 href={`/gallery/?room=${room.slug}`}
-                className="on-dark group bg-linen p-2 shadow-[0_10px_28px_color-mix(in_srgb,var(--color-walnut)_12%,transparent)] sm:p-2.5"
+                className="group relative aspect-[3/4] overflow-hidden"
               >
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image
-                    src={room.photo.src}
-                    alt={room.photo.alt}
-                    fill
-                    sizes="(max-width: 1024px) 50vw, 25vw"
-                    className="object-cover transition duration-500 group-hover:scale-[1.04]"
-                  />
-                  <span className="absolute inset-0 bg-gradient-to-t from-walnut/85 via-walnut/25 to-transparent" />
-                  <span className="absolute bottom-3 left-3 font-serif text-lg leading-tight text-on-dark drop-shadow-[0_1px_10px_var(--color-walnut)] sm:text-xl lg:text-[1.35rem]">
-                    {room.label}
-                  </span>
-                </div>
+                <Image
+                  src={room.photo.src}
+                  alt={room.photo.alt}
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 25vw"
+                  className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                />
               </Link>
             ))}
           </div>
-          <div className="mt-10 flex justify-center">
-            <ButtonLink
+          <div className="mt-8 flex items-center justify-between gap-4">
+            <Link
               href="/gallery/"
-              variant="secondary"
-              className="min-h-11 px-8 text-xs uppercase tracking-[0.22em]"
+              className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-foreground-muted transition-colors duration-200 hover:text-gold"
             >
               View Gallery
-            </ButtonLink>
+            </Link>
           </div>
         </div>
       </section>
