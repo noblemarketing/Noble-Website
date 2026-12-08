@@ -92,10 +92,9 @@ export default function HomePage() {
           <ButtonLink href="/about/" className="mt-8 self-start">
             About Us
           </ButtonLink>
+          <AwardsBand />
         </div>
       </section>
-
-      <AwardsBand />
 
       <section className="on-dark relative min-h-[70vh] w-full text-on-dark sm:min-h-[78vh]">
         <Image
