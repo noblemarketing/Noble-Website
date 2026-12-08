@@ -46,7 +46,7 @@ export default function HomePage() {
       <section className="on-dark relative min-h-[70vh] w-full text-on-dark sm:min-h-[85vh]">
         <HeroVideo src={heroVideo.src} poster={heroVideo.poster} />
         <div className="relative z-10 mx-auto flex min-h-[70vh] max-w-4xl flex-col items-center justify-center px-4 py-20 text-center sm:min-h-[85vh] sm:px-6">
-          <p className="eyebrow">{site.tagline}</p>
+          <p className="eyebrow text-on-dark">{site.tagline}</p>
           <h1 className="mt-5 font-serif text-4xl leading-tight text-on-dark sm:text-6xl lg:text-7xl">
             Experienced Central PA home builder
           </h1>
@@ -101,7 +101,7 @@ export default function HomePage() {
           />
           <Link
             href={aboutBandCopy.href}
-            className="mt-8 inline-flex items-center border border-gold bg-gold/20 px-6 py-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-on-dark transition-colors duration-200 hover:bg-gold/35 hover:text-on-dark"
+            className="mt-8 inline-flex items-center border border-gold bg-gold/35 px-6 py-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-on-dark transition-colors duration-200 hover:bg-gold/50 hover:text-on-dark"
           >
             {aboutBandCopy.cta}
           </Link>

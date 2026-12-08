@@ -51,7 +51,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${nunito.variable} ${garamond.variable}`}>
+    <html
+      lang="en"
+      className={`${nunito.variable} ${garamond.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <HomeAndConstructionBusinessJsonLd />
         <script

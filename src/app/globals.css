@@ -263,3 +263,7 @@ body {
 .on-dark .eyebrow {
   color: var(--color-gold);
 }
+
+.on-dark .eyebrow.text-on-dark {
+  color: var(--color-on-dark);
+}
