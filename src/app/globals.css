@@ -63,8 +63,8 @@ html.phbc-splash-pending::before {
 .splash-stroke {
   fill: none;
   stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   animation-name: splash-draw;
@@ -72,13 +72,11 @@ html.phbc-splash-pending::before {
   animation-fill-mode: forwards;
 }
 
-.splash-sketch {
-  animation: splash-sketch-out 0.5s ease 2.65s forwards;
-}
-
-.splash-logo-final {
-  opacity: 0;
-  animation: splash-logo-in 0.55s ease 2.55s forwards;
+.splash-shade {
+  fill: currentColor;
+  stroke: none;
+  clip-path: inset(0 0 100% 0);
+  animation: splash-shade 0.28s ease 0.72s forwards;
 }
 
 .splash-fade {
@@ -91,15 +89,9 @@ html.phbc-splash-pending::before {
   }
 }
 
-@keyframes splash-logo-in {
+@keyframes splash-shade {
   to {
-    opacity: 1;
-  }
-}
-
-@keyframes splash-sketch-out {
-  to {
-    opacity: 0;
+    clip-path: inset(0 0 0 0);
   }
 }
 
@@ -116,14 +108,9 @@ html.phbc-splash-pending::before {
     stroke-dashoffset: 0;
   }
 
-  .splash-sketch {
+  .splash-shade {
     animation: none;
-    opacity: 0;
-  }
-
-  .splash-logo-final {
-    animation: none;
-    opacity: 1;
+    clip-path: none;
   }
 }
 
