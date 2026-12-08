@@ -59,6 +59,8 @@ export type HomeDesign = {
   baths: number;
   sqft: number;
   garage?: string;
+  /** Confirm against each plan before relying on the Stories filter. */
+  stories?: 1 | 2;
   featured?: boolean;
   photo: { src: string; alt: string; width: number; height: number };
 };
@@ -957,6 +959,50 @@ export const findHomeBand = {
     width: 1024,
     height: 683,
   },
+};
+
+export const homeDesignsHowItWorks = {
+  title: "How It Works",
+  steps: [
+    {
+      number: "01",
+      title: "Browse",
+      body: "Look through the plans. Notice which ones you keep coming back to.",
+    },
+    {
+      number: "02",
+      title: "Choose",
+      body: "Pick a favorite, or a few. We'll walk through them with you.",
+    },
+    {
+      number: "03",
+      title: "Personalize",
+      body: "Adjust finishes, layouts, and details so it fits your life.",
+    },
+    {
+      number: "04",
+      title: "Build",
+      body: "We take it from paper to framing to front door.",
+    },
+  ],
+};
+
+export const homeDesignsListingCopy = {
+  filters: {
+    bedrooms: "Bedrooms",
+    bathrooms: "Bathrooms",
+    sqft: "Square Footage",
+    stories: "Stories",
+  },
+  viewPlan: "View Plan",
+  empty: "Nothing quite matches. Try loosening a filter, or ask us about a custom plan.",
+};
+
+export const homeDesignsCta = {
+  headline: "Not Sure Which One Fits?",
+  body: "Let's talk it through. Sometimes the right plan is two of them, combined.",
+  cta: "Talk to Our Team",
+  href: "/contact/",
 };
 
 export const introCopy = {
