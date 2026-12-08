@@ -3,7 +3,7 @@ import { findHomeBand } from "@/lib/data";
 import { ButtonLink } from "./Button";
 
 export function FindHomeBand() {
-  const { eyebrow, headline, photo } = findHomeBand;
+  const { headline, body, cta, href, photo } = findHomeBand;
 
   return (
     <section className="relative overflow-hidden py-12 sm:py-16 lg:py-20" aria-labelledby="find-home-heading">
@@ -19,15 +19,15 @@ export function FindHomeBand() {
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid overflow-hidden bg-walnut sm:grid-cols-[minmax(18rem,44%)_1fr]">
           <div className="on-dark flex flex-col justify-center px-8 py-12 text-on-dark sm:px-10 sm:py-16">
-            <p className="eyebrow text-gold">{eyebrow}</p>
             <h2
               id="find-home-heading"
-              className="mt-3 font-serif text-4xl leading-tight text-on-dark sm:text-5xl"
+              className="font-serif text-4xl leading-tight text-on-dark sm:text-5xl"
             >
               {headline}
             </h2>
-            <ButtonLink href="/contact/" className="mt-8 self-start">
-              Contact Us
+            <p className="mt-5 max-w-md text-lg text-on-dark/90">{body}</p>
+            <ButtonLink href={href} className="mt-8 self-start">
+              {cta}
             </ButtonLink>
           </div>
           <div className="relative min-h-[14rem] sm:min-h-[18rem] lg:min-h-[22rem]">

@@ -949,13 +949,15 @@ export const aboutBandCopy = {
 };
 
 export const findHomeBand = {
-  eyebrow: "Start here",
   headline: "Ready to find your home?",
+  body: "Not sure which one fits? Let's talk it through. Sometimes the right plan is two of them, combined.",
+  cta: "Talk to Our Team",
+  href: "/contact/",
   photo: {
-    src: img("2020/09/Family-Room-1-1024x683.jpg"),
-    alt: "Family room in a Pine Hill home",
+    src: "/images/homepage/find-home.jpg",
+    alt: "Primary bedroom with a wood tray ceiling in a Pine Hill home",
     width: 1024,
-    height: 683,
+    height: 682,
   },
 };
 
@@ -994,13 +996,6 @@ export const homeDesignsListingCopy = {
   },
   viewPlan: "View Plan",
   empty: "Nothing quite matches. Try loosening a filter, or ask us about a custom plan.",
-};
-
-export const homeDesignsCta = {
-  headline: "Not Sure Which One Fits?",
-  body: "Let's talk it through. Sometimes the right plan is two of them, combined.",
-  cta: "Talk to Our Team",
-  href: "/contact/",
 };
 
 export const awards = [

@@ -1,8 +1,7 @@
 import Image from "next/image";
-import { ButtonLink } from "@/components/Button";
 import { HomeDesignsListing } from "@/components/HomeDesignsListing";
 import { HowItWorks } from "@/components/HowItWorks";
-import { homeDesigns, homeDesignsCta } from "@/lib/data";
+import { homeDesigns } from "@/lib/data";
 
 export const metadata = { title: "Home Designs" };
 
@@ -33,16 +32,6 @@ export default function HomeDesignsPage() {
       <HomeDesignsListing designs={homeDesigns} />
 
       <HowItWorks />
-
-      <section className="bg-surface py-16 sm:py-20">
-        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
-          <h2 className="font-serif text-3xl text-primary sm:text-5xl">{homeDesignsCta.headline}</h2>
-          <p className="mt-5 text-lg text-foreground-muted">{homeDesignsCta.body}</p>
-          <ButtonLink href={homeDesignsCta.href} className="mt-8">
-            {homeDesignsCta.cta}
-          </ButtonLink>
-        </div>
-      </section>
     </>
   );
 }
