@@ -48,7 +48,7 @@ export default function HomePage() {
         <div className="relative z-10 mx-auto flex min-h-[70vh] max-w-4xl flex-col items-center justify-center px-4 py-20 text-center sm:min-h-[85vh] sm:px-6">
           <p className="eyebrow text-on-dark">{site.tagline}</p>
           <h1 className="mt-5 font-serif text-4xl leading-tight text-on-dark sm:text-6xl lg:text-7xl">
-            Experienced Central PA home builder
+            The Best Rooms Are Filled Long After They&apos;re Finished
           </h1>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <ButtonLink href="/new-homes/">View Available Homes</ButtonLink>
