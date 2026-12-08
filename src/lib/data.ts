@@ -20,6 +20,10 @@ export type Home = {
 export type Community = {
   slug: string;
   name: string;
+  /** Shorter label for header nav; falls back to name. */
+  navLabel?: string;
+  /** County / market used to group Communities nav. */
+  area: string;
   location: string;
   summary: string;
   photo: { src: string; alt: string; width: number; height: number };
@@ -48,6 +52,7 @@ export const communities: Community[] = [
   {
     slug: "balsam-lane",
     name: "Balsam Lane",
+    area: "Lancaster County",
     location: "Lititz, PA",
     summary: "Lititz, PA. Homes from $850k and up.",
     photo: {
@@ -60,6 +65,7 @@ export const communities: Community[] = [
   {
     slug: "hunsicker-road",
     name: "Hunsicker Road",
+    area: "Lancaster County",
     location: "Lancaster, PA",
     summary: "Lancaster, PA. $1.5M+ for lot and home.",
     photo: {
@@ -72,6 +78,7 @@ export const communities: Community[] = [
   {
     slug: "jamesfield",
     name: "Jamesfield",
+    area: "Lancaster County",
     location: "Lititz, PA",
     summary: "Lititz, PA. Homes from $800k+.",
     photo: {
@@ -84,6 +91,7 @@ export const communities: Community[] = [
   {
     slug: "pinebrooke",
     name: "Pinebrooke",
+    area: "Lebanon County",
     location: "Lebanon, PA",
     summary: "Lebanon, PA. Homes from the upper $600ks.",
     photo: {
@@ -96,6 +104,7 @@ export const communities: Community[] = [
   {
     slug: "the-cliffs-at-iron-valley",
     name: "The Cliffs at Iron Valley",
+    area: "Lebanon County",
     location: "Lebanon, PA",
     summary: "Lebanon, PA.",
     photo: {
@@ -108,6 +117,8 @@ export const communities: Community[] = [
   {
     slug: "cumberland-county-homesites",
     name: "Scattered Homesites in Cumberland County",
+    navLabel: "Cumberland County Homesites",
+    area: "Cumberland County",
     location: "Mechanicsburg, PA",
     summary: "Mechanicsburg, PA.",
     photo: {
@@ -118,6 +129,33 @@ export const communities: Community[] = [
     },
   },
 ];
+
+export type CommunityNavLink = { href: string; label: string };
+export type CommunityNavGroup = { area: string; items: CommunityNavLink[] };
+
+function communityNavLabel(community: Community) {
+  return community.navLabel ?? community.name;
+}
+
+export const communityNavGroups: CommunityNavGroup[] = [...communities]
+  .sort(
+    (a, b) =>
+      a.area.localeCompare(b.area) ||
+      communityNavLabel(a).localeCompare(communityNavLabel(b)),
+  )
+  .reduce<CommunityNavGroup[]>((groups, community) => {
+    const item = {
+      href: `/communities/${community.slug}/`,
+      label: communityNavLabel(community),
+    };
+    const last = groups[groups.length - 1];
+    if (last && last.area === community.area) {
+      last.items.push(item);
+    } else {
+      groups.push({ area: community.area, items: [item] });
+    }
+    return groups;
+  }, []);
 
 export const homes: Home[] = [
   {

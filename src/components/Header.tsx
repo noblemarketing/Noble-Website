@@ -4,9 +4,13 @@ import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { communitiesNav, site } from "@/lib/site";
+import { communityNavGroups, site } from "@/lib/site";
 import { Button, ButtonLink } from "./Button";
 import { TourForm } from "./TourForm";
+
+type NavLink = { href: string; label: string };
+type NavGroup = { heading: string; items: NavLink[] };
+type NavSub = NavLink | NavGroup;
 
 type NavItem =
   | { type: "link"; href: string; label: string }
@@ -15,8 +19,12 @@ type NavItem =
       id: string;
       label: string;
       href: string;
-      items: Array<{ href: string; label: string }>;
+      items: NavSub[];
     };
+
+function isNavGroup(item: NavSub): item is NavGroup {
+  return "heading" in item;
+}
 
 const leftNav: NavItem[] = [
   {
@@ -36,7 +44,10 @@ const leftNav: NavItem[] = [
     id: "communities",
     label: "Communities",
     href: "/communities/",
-    items: communitiesNav.map((item) => ({ href: item.href, label: item.label })),
+    items: communityNavGroups.map((group) => ({
+      heading: group.area,
+      items: group.items,
+    })),
   },
 ];
 
@@ -116,20 +127,40 @@ function NavEntry({
       </Link>
       {isOpen ? (
         <ul
-          className={`absolute top-full z-20 min-w-56 border border-border bg-linen py-2 shadow-[0_12px_32px_color-mix(in_srgb,var(--color-walnut)_12%,transparent)] ${
+          className={`absolute top-full z-20 min-w-64 border border-border bg-linen py-2 shadow-[0_12px_32px_color-mix(in_srgb,var(--color-walnut)_12%,transparent)] ${
             menuAlign === "right" ? "right-0" : "left-0"
           }`}
         >
-          {item.items.map((sub) => (
-            <li key={sub.href}>
-              <Link
-                href={sub.href}
-                className="block px-4 py-2.5 text-sm text-foreground-muted transition-colors duration-200 hover:bg-surface hover:text-gold"
-              >
-                {sub.label}
-              </Link>
-            </li>
-          ))}
+          {item.items.map((sub) =>
+            isNavGroup(sub) ? (
+              <li key={sub.heading} className="pt-1 first:pt-0">
+                <p className="px-4 pb-1 pt-2 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-gold">
+                  {sub.heading}
+                </p>
+                <ul>
+                  {sub.items.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="block px-4 py-2 text-sm text-foreground-muted transition-colors duration-200 hover:bg-surface hover:text-gold"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ) : (
+              <li key={sub.href}>
+                <Link
+                  href={sub.href}
+                  className="block px-4 py-2.5 text-sm text-foreground-muted transition-colors duration-200 hover:bg-surface hover:text-gold"
+                >
+                  {sub.label}
+                </Link>
+              </li>
+            ),
+          )}
         </ul>
       ) : null}
     </li>
@@ -331,17 +362,38 @@ export function Header() {
                     </button>
                     {open ? (
                       <ul className="pb-2 pl-3">
-                        {item.items.map((sub) => (
-                          <li key={sub.href}>
-                            <Link
-                              href={sub.href}
-                              className="flex min-h-11 items-center text-foreground-muted"
-                              onClick={closeAll}
-                            >
-                              {sub.label}
-                            </Link>
-                          </li>
-                        ))}
+                        {item.items.map((sub) =>
+                          isNavGroup(sub) ? (
+                            <li key={sub.heading} className="pt-2">
+                              <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-gold">
+                                {sub.heading}
+                              </p>
+                              <ul>
+                                {sub.items.map((link) => (
+                                  <li key={link.href}>
+                                    <Link
+                                      href={link.href}
+                                      className="flex min-h-11 items-center text-foreground-muted"
+                                      onClick={closeAll}
+                                    >
+                                      {link.label}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </li>
+                          ) : (
+                            <li key={sub.href}>
+                              <Link
+                                href={sub.href}
+                                className="flex min-h-11 items-center text-foreground-muted"
+                                onClick={closeAll}
+                              >
+                                {sub.label}
+                              </Link>
+                            </li>
+                          ),
+                        )}
                       </ul>
                     ) : null}
                   </li>

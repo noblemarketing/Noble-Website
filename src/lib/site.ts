@@ -59,14 +59,4 @@ export const site = {
 
 export const fullAddress = `${site.streetAddress}, ${site.addressLocality}, ${site.addressRegion} ${site.postalCode}`;
 
-export const communitiesNav = [
-  { href: "/communities/balsam-lane/", label: "Balsam Lane" },
-  { href: "/communities/hunsicker-road/", label: "Hunsicker Road" },
-  { href: "/communities/jamesfield/", label: "Jamesfield" },
-  { href: "/communities/pinebrooke/", label: "Pinebrooke" },
-  { href: "/communities/the-cliffs-at-iron-valley/", label: "The Cliffs at Iron Valley" },
-  {
-    href: "/communities/cumberland-county-homesites/",
-    label: "Cumberland County Homesites",
-  },
-] as const;
+export { communityNavGroups } from "./data";
