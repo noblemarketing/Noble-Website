@@ -11,8 +11,8 @@ export function PlanWatermark({
 }) {
   const sizeClass =
     size === "mission"
-      ? "w-[56rem] max-w-[calc(100vw-2rem)] max-h-none opacity-15"
-      : "w-[min(28rem,calc(100%-1.5rem))] max-h-[min(18rem,calc(100%-1.5rem))] max-w-[calc(100%-1.5rem)] opacity-90";
+      ? "w-[84rem] max-w-[calc(100vw-2rem)] max-h-none opacity-5"
+      : "w-[min(42rem,calc(100%-1.5rem))] max-h-[min(27rem,calc(100%-1.5rem))] max-w-[calc(100%-1.5rem)] opacity-80";
 
   return (
     <Image
