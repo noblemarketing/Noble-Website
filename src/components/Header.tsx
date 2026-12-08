@@ -70,9 +70,10 @@ const navItems: NavItem[] = [...leftNav, aboutNav];
 
 function MenuIcon() {
   return (
-    <svg className="h-4 w-5" viewBox="0 0 20 16" fill="none" aria-hidden>
-      <path d="M0 2h16" stroke="currentColor" strokeWidth="2.2" />
-      <path d="M0 14h16" stroke="currentColor" strokeWidth="2.2" />
+    <svg className="h-4 w-6" viewBox="0 0 24 16" fill="none" aria-hidden>
+      <path d="M4 2h16" stroke="currentColor" strokeWidth="2.2" />
+      <path d="M0 8h24" stroke="currentColor" strokeWidth="0.75" />
+      <path d="M4 14h16" stroke="currentColor" strokeWidth="2.2" />
     </svg>
   );
 }
@@ -229,11 +230,7 @@ export function Header() {
           menuOpen ? "bg-transparent" : overHero ? "bg-transparent" : "bg-linen"
         }`}
       >
-        <div
-          className="pointer-events-none absolute inset-x-0 top-1/2 z-[65] hidden h-px -translate-y-1/2 bg-gold max-lg:block group-data-[compact=true]/header:lg:block"
-          aria-hidden
-        />
-        <nav
+        <nav>
           className="relative mx-auto flex max-w-7xl items-center justify-between px-4 transition-[height] duration-300 lg:px-8 h-[var(--nav-height-compact)] lg:h-[var(--nav-height-desktop)] group-data-[compact=true]/header:lg:h-[var(--nav-height-compact)]"
           aria-label="Primary"
         >
