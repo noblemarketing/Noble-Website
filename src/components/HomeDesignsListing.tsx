@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useId, useMemo, useState, type ReactNode } from "react";
 import Image from "next/image";
-import { ButtonLink } from "./Button";
+import { Button, ButtonLink } from "./Button";
 import { type HomeDesign, homeDesignsListingCopy } from "@/lib/data";
 
 type BedsFilter = "" | "3" | "4" | "5+";
@@ -64,59 +64,84 @@ function Select({
 }
 
 export function HomeDesignsListing({ designs }: { designs: HomeDesign[] }) {
+  const [open, setOpen] = useState(false);
   const [beds, setBeds] = useState<BedsFilter>("");
   const [baths, setBaths] = useState<BathsFilter>("");
   const [sqft, setSqft] = useState<SqftFilter>("");
   const [stories, setStories] = useState<StoriesFilter>("");
   const copy = homeDesignsListingCopy;
+  const panelId = useId();
 
   const filtered = useMemo(
     () => designs.filter((design) => matches(design, beds, baths, sqft, stories)),
     [designs, beds, baths, sqft, stories],
   );
 
+  const activeCount = [beds, baths, sqft, stories].filter(Boolean).length;
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end">
-        <Select id="filter-bedrooms" label={copy.filters.bedrooms} value={beds} onChange={(v) => setBeds(v as BedsFilter)}>
-          <option value="">All</option>
-          <option value="3">3</option>
-          <option value="4">4</option>
-          <option value="5+">5+</option>
-        </Select>
-        <Select
-          id="filter-bathrooms"
-          label={copy.filters.bathrooms}
-          value={baths}
-          onChange={(v) => setBaths(v as BathsFilter)}
-        >
-          <option value="">All</option>
-          <option value="2+">2+</option>
-          <option value="3+">3+</option>
-          <option value="4+">4+</option>
-        </Select>
-        <Select
-          id="filter-sqft"
-          label={copy.filters.sqft}
-          value={sqft}
-          onChange={(v) => setSqft(v as SqftFilter)}
-        >
-          <option value="">All</option>
-          <option value="under-2500">Under 2,500</option>
-          <option value="2500-3500">2,500–3,500</option>
-          <option value="over-3500">Over 3,500</option>
-        </Select>
-        <Select
-          id="filter-stories"
-          label={copy.filters.stories}
-          value={stories}
-          onChange={(v) => setStories(v as StoriesFilter)}
-        >
-          <option value="">All</option>
-          <option value="1">1</option>
-          <option value="2">2</option>
-        </Select>
-      </div>
+      <Button
+        type="button"
+        className="w-full"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((value) => !value)}
+      >
+        <span className="inline-flex items-center gap-3">
+          Filter{activeCount > 0 ? ` (${activeCount})` : ""}
+          <svg
+            viewBox="0 0 12 8"
+            className={`h-2.5 w-3 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+            aria-hidden
+          >
+            <path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+          </svg>
+        </span>
+      </Button>
+
+      {open ? (
+        <div id={panelId} className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-end">
+          <Select id="filter-bedrooms" label={copy.filters.bedrooms} value={beds} onChange={(v) => setBeds(v as BedsFilter)}>
+            <option value="">All</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5+">5+</option>
+          </Select>
+          <Select
+            id="filter-bathrooms"
+            label={copy.filters.bathrooms}
+            value={baths}
+            onChange={(v) => setBaths(v as BathsFilter)}
+          >
+            <option value="">All</option>
+            <option value="2+">2+</option>
+            <option value="3+">3+</option>
+            <option value="4+">4+</option>
+          </Select>
+          <Select
+            id="filter-sqft"
+            label={copy.filters.sqft}
+            value={sqft}
+            onChange={(v) => setSqft(v as SqftFilter)}
+          >
+            <option value="">All</option>
+            <option value="under-2500">Under 2,500</option>
+            <option value="2500-3500">2,500–3,500</option>
+            <option value="over-3500">Over 3,500</option>
+          </Select>
+          <Select
+            id="filter-stories"
+            label={copy.filters.stories}
+            value={stories}
+            onChange={(v) => setStories(v as StoriesFilter)}
+          >
+            <option value="">All</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+          </Select>
+        </div>
+      ) : null}
 
       {filtered.length === 0 ? (
         <p className="mt-14 max-w-xl text-lg text-foreground-muted">{copy.empty}</p>
