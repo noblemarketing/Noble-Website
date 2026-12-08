@@ -1004,9 +1004,9 @@ export const homeDesignsCta = {
 };
 
 export const awards = [
-  "2021 Fulton Bank Award — Best Single-Family Home",
-  "2024 Fulton Bank Award — Best Single-Family Home",
-  "2025 Parade of Homes — Best of Show, Single-Family Division 3",
+  { year: "2021", name: "Fulton Bank Award", honor: "Best Single-Family Home" },
+  { year: "2024", name: "Fulton Bank Award", honor: "Best Single-Family Home" },
+  { year: "2025", name: "Parade of Homes", honor: "Best of Show, Single-Family Division 3" },
 ];
 
 export const introCopy = {
