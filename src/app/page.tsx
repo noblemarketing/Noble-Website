@@ -130,7 +130,11 @@ export default function HomePage() {
       </section>
 
       <section className="relative bg-background py-16 sm:py-24">
-        <PlanWatermark src={planWatermarks.front} className="left-1/2 top-4 -translate-x-1/2" />
+        <PlanWatermark
+          src={planWatermarks.front}
+          size="section"
+          className="inset-y-10 left-4 right-0"
+        />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-center font-serif text-3xl text-primary sm:text-5xl">Our Communities</h2>
           <p className="mx-auto mt-4 max-w-2xl text-center text-foreground-muted">
@@ -165,7 +169,11 @@ export default function HomePage() {
       </section>
 
       <section className="relative bg-background py-16 sm:py-24">
-        <PlanWatermark src={planWatermarks.right} className="bottom-6 left-4 lg:left-10" />
+        <PlanWatermark
+          src={planWatermarks.right}
+          size="section"
+          className="inset-y-10 left-4 right-0"
+        />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-center font-serif text-3xl text-primary sm:text-5xl">Available Homes</h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

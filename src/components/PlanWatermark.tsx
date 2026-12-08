@@ -7,12 +7,29 @@ export function PlanWatermark({
 }: {
   src: string;
   className?: string;
-  size?: "default" | "mission";
+  size?: "default" | "mission" | "section";
 }) {
+  if (size === "section") {
+    return (
+      <div
+        className={`pointer-events-none absolute z-0 overflow-hidden ${className}`}
+        aria-hidden
+      >
+        <Image
+          src={src}
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-contain object-left opacity-10"
+        />
+      </div>
+    );
+  }
+
   const sizeClass =
     size === "mission"
-      ? "w-[84rem] max-w-[calc(100vw-2rem)] max-h-none opacity-5"
-      : "w-[min(42rem,calc(100%-1.5rem))] max-h-[min(27rem,calc(100%-1.5rem))] max-w-[calc(100%-1.5rem)] opacity-80";
+      ? "h-auto w-[84rem] max-w-[calc(100vw-2rem)] max-h-none opacity-5"
+      : "h-auto w-[min(42rem,calc(100%-1.5rem))] max-h-[min(27rem,calc(100%-1.5rem))] max-w-[calc(100%-1.5rem)] opacity-80";
 
   return (
     <Image
@@ -21,7 +38,7 @@ export function PlanWatermark({
       width={1024}
       height={512}
       aria-hidden
-      className={`pointer-events-none absolute z-0 h-auto object-contain ${sizeClass} ${className}`}
+      className={`pointer-events-none absolute z-0 object-contain ${sizeClass} ${className}`}
     />
   );
 }
