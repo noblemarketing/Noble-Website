@@ -17,6 +17,29 @@ export type Home = {
   openHouse?: string;
 };
 
+/** Layout tags for inventory filters — confirm against each plan. */
+export type HomeLayoutFeature = "first-floor-living" | "first-floor-bedroom";
+
+export const homeLayoutFeatures: Record<string, HomeLayoutFeature[]> = {
+  "3-balsam-lane": ["first-floor-living"],
+  "1225-hunsicker-rd": ["first-floor-living", "first-floor-bedroom"],
+  "1233-hunsicker-rd": ["first-floor-living"],
+  "401-jamesfield-dr": ["first-floor-living", "first-floor-bedroom"],
+  "433-jamesfield-dr": ["first-floor-living"],
+  "836-wheatfield-ln": ["first-floor-bedroom"],
+  "837-wheatfield-ln": ["first-floor-living"],
+  "840-wheatfield-ln": ["first-floor-living"],
+  "407-cannon-way": ["first-floor-living", "first-floor-bedroom"],
+  "421-cannon-way": ["first-floor-bedroom"],
+};
+
+export function garageCars(home: Home): 2 | 3 | null {
+  if (!home.garage) return null;
+  if (home.garage.startsWith("3")) return 3;
+  if (home.garage.startsWith("2")) return 2;
+  return null;
+}
+
 export type Community = {
   slug: string;
   name: string;
