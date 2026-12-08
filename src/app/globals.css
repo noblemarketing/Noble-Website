@@ -6,7 +6,7 @@
   --color-gold: #b79963;
   --color-coconut: #e2ded2;
   --color-linen: #f8f6f1;
-  --color-walnut: #3a322d;
+  --color-walnut: #1a1614;
 }
 
 :root {
@@ -49,6 +49,43 @@ html {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+.splash-frame {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: splash-draw 0.9s ease forwards;
+}
+
+.splash-letters path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: splash-draw 1.15s ease 0.85s forwards;
+}
+
+.splash-fade {
+  animation: splash-out 0.7s ease forwards;
+}
+
+@keyframes splash-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes splash-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-frame,
+  .splash-letters path {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }
 

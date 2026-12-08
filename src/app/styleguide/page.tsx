@@ -10,7 +10,7 @@ const swatches = [
   { name: "Gold", token: "bg-gold", hex: "#B79963" },
   { name: "Coconut", token: "bg-coconut", hex: "#E2DED2" },
   { name: "Linen", token: "bg-linen", hex: "#F8F6F1" },
-  { name: "Walnut", token: "bg-walnut", hex: "#3A322D" },
+  { name: "Walnut", token: "bg-walnut", hex: "#1A1614" },
 ] as const;
 
 function TypeSample({

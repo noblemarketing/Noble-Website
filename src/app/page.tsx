@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/Button";
+import { HomeSplash } from "@/components/HomeSplash";
 import { ReviewsRotator } from "@/components/ReviewsRotator";
 import { ScheduleTourButton } from "@/components/ScheduleTourButton";
 import {
@@ -39,6 +40,7 @@ export default function HomePage() {
 
   return (
     <>
+      <HomeSplash />
       <section className="on-dark relative min-h-[70vh] w-full text-on-dark sm:min-h-[85vh]">
         <Image
           src={heroPhoto.src}
@@ -332,15 +334,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="on-dark bg-evergreen py-16 text-center text-on-dark sm:py-20">
-        <h2 className="font-serif text-3xl text-on-dark sm:text-5xl">Ready to find your home?</h2>
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <ScheduleTourButton />
-          <ButtonLink href={`tel:${site.phoneTel}`} variant="secondaryOnDark" external>
-            Call {site.phoneDisplay}
-          </ButtonLink>
-        </div>
-      </section>
     </>
   );
 }
