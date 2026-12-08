@@ -911,7 +911,7 @@ export const aboutBandPhoto = {
 
 export const aboutBandCopy = {
   eyebrow: "Integrity. Pride. Passion.",
-  headline: "About Pine Hill",
+  headline: "How We Build",
   body: "[placeholder] A Lititz hometown builder creating thoughtfully designed homes with innovative floorplans — work we stand behind, and a community we are proud to call home.",
   cta: "Explore Our Story",
   href: "/about/",

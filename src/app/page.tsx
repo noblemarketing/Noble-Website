@@ -208,28 +208,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="on-dark bg-walnut text-on-dark">
-        <div className="grid lg:grid-cols-2">
-          <div className="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-20">
-            <p className="eyebrow">Why Pine Hill</p>
-            <h2 className="mt-4 font-serif text-3xl text-on-dark sm:text-5xl">The Pine Hill Difference</h2>
-            <p className="mt-6 max-w-xl text-lg text-on-dark/90">{differenceCopy}</p>
-            <ButtonLink href="/the-difference/" className="mt-8 self-start">
-              The Difference
-            </ButtonLink>
-          </div>
-          <div className="relative min-h-[22rem] lg:min-h-[36rem]">
-            <Image
-              src={differencePhoto.src}
-              alt={differencePhoto.alt}
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-            />
-          </div>
-        </div>
-      </section>
-
       <section id="inspiration-gallery" className="bg-coconut py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="scroll-mt-28 text-center font-serif text-3xl text-primary sm:text-5xl">
@@ -301,6 +279,28 @@ export default function HomePage() {
           </div>
           <div className="mt-12 flex justify-center">
             <ButtonLink href="/home-designs/">Browse all 28 designs</ButtonLink>
+          </div>
+        </div>
+      </section>
+
+      <section className="on-dark bg-walnut text-on-dark">
+        <div className="grid lg:grid-cols-2">
+          <div className="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-20">
+            <p className="eyebrow">Why Pine Hill</p>
+            <h2 className="mt-4 font-serif text-3xl text-on-dark sm:text-5xl">The Pine Hill Difference</h2>
+            <p className="mt-6 max-w-xl text-lg text-on-dark/90">{differenceCopy}</p>
+            <ButtonLink href="/the-difference/" className="mt-8 self-start">
+              The Difference
+            </ButtonLink>
+          </div>
+          <div className="relative min-h-[22rem] lg:min-h-[36rem]">
+            <Image
+              src={differencePhoto.src}
+              alt={differencePhoto.alt}
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
           </div>
         </div>
       </section>
