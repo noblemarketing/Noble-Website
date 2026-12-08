@@ -316,7 +316,7 @@ export function Header() {
             </div>
             <ButtonLink
               href="/contact/"
-              className={`shrink-0 whitespace-nowrap px-4 text-[0.65rem] uppercase tracking-[0.18em] sm:px-6 sm:text-xs ${
+              className={`hidden shrink-0 whitespace-nowrap px-4 text-[0.65rem] uppercase tracking-[0.18em] sm:inline-flex sm:px-6 sm:text-xs ${
                 compact ? "" : "lg:hidden"
               }`}
             >
