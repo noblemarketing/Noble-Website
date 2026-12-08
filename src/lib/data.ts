@@ -918,8 +918,15 @@ export const aboutBandCopy = {
 };
 
 export const introCopy = {
-  headline: "[placeholder] Built in Lititz. Loved in Lancaster County.",
-  body: "[placeholder] Pine Hill Building Co. is a collaboration of experience, passion and belief, that if you take the time to build a home with innovative design and thoughtful floorplans it will be embraced and loved by the homeowner. We are a local, hometown builder in Lititz who takes pride in our work and our community.",
+  lines: [
+    "Built with Pride.",
+    "Designed with Thought.",
+    "In Lititz and Lancaster County.",
+  ],
+  paragraphs: [
+    "We are a local, hometown builder who takes pride in their work and their community. Our team has a common focus for our homes — we want them to look good, feel good and be a place that we would want to live with our families.",
+    "Collectively, we have been building homes for over 80 years in Central PA. We build in Lititz and across Lancaster County, as well as Lebanon and Cumberland County. When you build with Pine Hill, you become family.",
+  ],
 };
 
 export const landCopy =

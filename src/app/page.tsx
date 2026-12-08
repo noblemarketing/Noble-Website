@@ -70,13 +70,21 @@ export default function HomePage() {
           />
         </div>
         <div className="flex flex-col justify-center bg-background px-6 py-16 sm:px-12 lg:px-20">
-          <p className="eyebrow">Who we are</p>
-          <MarkedCopy
-            as="h2"
-            text={introCopy.headline}
-            className="mt-4 font-serif text-3xl leading-tight text-primary sm:text-5xl"
-          />
-          <MarkedCopy text={introCopy.body} className="mt-6 max-w-xl text-lg text-foreground-muted" />
+          <h2 className="font-serif text-3xl leading-[1.15] text-primary sm:text-5xl">
+            {introCopy.lines.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+          </h2>
+          {introCopy.paragraphs.map((paragraph, index) => (
+            <p
+              key={paragraph}
+              className={`max-w-xl text-lg text-foreground-muted ${index === 0 ? "mt-6" : "mt-4"}`}
+            >
+              {paragraph}
+            </p>
+          ))}
           <ButtonLink href="/about/" className="mt-8 self-start">
             About Us
           </ButtonLink>
