@@ -1,0 +1,74 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import { splashFramePaths, splashLogoViewBox, splashMonogramPath } from "@/data/splash-logo-paths";
+import { site } from "@/lib/site";
+
+function PhEmblem({ className }: { className?: string }) {
+  return (
+    <svg viewBox={splashLogoViewBox} className={className} aria-hidden>
+      {splashFramePaths.map((path) => (
+        <path key={path.d} d={path.d} fill="none" stroke="currentColor" strokeWidth={5.5} />
+      ))}
+      <path d={splashMonogramPath} fill="currentColor" />
+    </svg>
+  );
+}
+
+export function CallNicole() {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const panelId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    const onPointer = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointer);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
+
+  return (
+    <div
+      ref={rootRef}
+      className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-[45]"
+    >
+      <div className="flex h-14 items-center rounded-full bg-walnut text-on-dark shadow-[0_8px_24px_rgba(26,22,20,0.28)]">
+        <div
+          id={panelId}
+          aria-hidden={!open}
+          className={`overflow-hidden leading-tight transition-[max-width,opacity,padding] duration-300 ${
+            open ? "max-w-64 pl-5 pr-2 opacity-100" : "max-w-0 pl-0 pr-0 opacity-0"
+          }`}
+        >
+          <p className="whitespace-nowrap font-serif text-lg leading-tight text-on-dark">Nicole Enck</p>
+          <a
+            href={`tel:${site.phoneTel}`}
+            tabIndex={open ? 0 : -1}
+            className="whitespace-nowrap text-sm font-semibold tracking-wide text-gold underline-offset-2 hover:underline"
+          >
+            {site.phoneDisplay}
+          </a>
+        </div>
+        <button
+          type="button"
+          className="m-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-linen ring-2 ring-gold transition-colors duration-200 hover:bg-evergreen focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          aria-expanded={open}
+          aria-controls={panelId}
+          aria-label={open ? "Hide Nicole Enck’s phone number" : "Call Nicole Enck"}
+          onClick={() => setOpen((value) => !value)}
+        >
+          <PhEmblem className="h-7 w-7" />
+        </button>
+      </div>
+    </div>
+  );
+}
