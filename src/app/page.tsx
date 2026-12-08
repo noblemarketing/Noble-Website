@@ -73,8 +73,12 @@ export default function HomePage() {
             />
           </div>
         </div>
-        <div className="relative flex flex-col justify-center px-6 pb-16 pt-4 sm:px-12 lg:px-20 lg:py-16">
-          <PlanWatermark src={planWatermarks.floor} className="right-2 top-8 lg:right-6" />
+        <div className="relative flex flex-col justify-center overflow-visible px-6 pb-16 pt-4 sm:px-12 lg:px-20 lg:py-16">
+          <PlanWatermark
+            src={planWatermarks.floor}
+            size="mission"
+            className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 lg:left-[38%]"
+          />
           <div className="relative z-10">
             <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.35em] text-gold">
               {introCopy.eyebrow}
