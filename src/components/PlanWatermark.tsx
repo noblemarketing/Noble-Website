@@ -11,10 +11,10 @@ export function PlanWatermark({
     <Image
       src={src}
       alt=""
-      width={480}
-      height={240}
+      width={1024}
+      height={512}
       aria-hidden
-      className={`pointer-events-none absolute h-auto w-[min(14rem,36%)] max-w-none opacity-50 ${className}`}
+      className={`pointer-events-none absolute z-0 h-auto w-[min(28rem,calc(100%-1.5rem))] max-h-[min(18rem,calc(100%-1.5rem))] max-w-[calc(100%-1.5rem)] object-contain opacity-90 ${className}`}
     />
   );
 }

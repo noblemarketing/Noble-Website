@@ -61,8 +61,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative grid overflow-hidden bg-background lg:grid-cols-2">
-        <PlanWatermark src={planWatermarks.floor} className="right-4 top-1/4 lg:right-10" />
+      <section className="relative grid bg-background lg:grid-cols-2">
         <div className="relative z-10 flex h-full p-5 sm:p-8 lg:p-10 lg:pr-6">
           <div className="relative min-h-[20rem] w-full flex-1 overflow-hidden lg:min-h-0">
             <Image
@@ -74,25 +73,28 @@ export default function HomePage() {
             />
           </div>
         </div>
-        <div className="relative z-10 flex flex-col justify-center px-6 pb-16 pt-4 sm:px-12 lg:px-20 lg:py-16">
-          <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.35em] text-gold">
-            {introCopy.eyebrow}
-          </p>
-          <h2 className="mt-3 font-serif text-3xl leading-[1.15] text-primary sm:text-5xl">
-            {introCopy.headline}
-          </h2>
-          {introCopy.paragraphs.map((paragraph, index) => (
-            <p
-              key={paragraph}
-              className={`max-w-xl text-lg text-foreground-muted ${index === 0 ? "mt-6" : "mt-4"}`}
-            >
-              {paragraph}
+        <div className="relative flex flex-col justify-center px-6 pb-16 pt-4 sm:px-12 lg:px-20 lg:py-16">
+          <PlanWatermark src={planWatermarks.floor} className="right-2 top-8 lg:right-6" />
+          <div className="relative z-10">
+            <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.35em] text-gold">
+              {introCopy.eyebrow}
             </p>
-          ))}
-          <ButtonLink href="/about/" className="mt-8 self-start">
-            About Us
-          </ButtonLink>
-          <AwardsBand />
+            <h2 className="mt-3 font-serif text-3xl leading-[1.15] text-primary sm:text-5xl">
+              {introCopy.headline}
+            </h2>
+            {introCopy.paragraphs.map((paragraph, index) => (
+              <p
+                key={paragraph}
+                className={`max-w-xl text-lg text-foreground-muted ${index === 0 ? "mt-6" : "mt-4"}`}
+              >
+                {paragraph}
+              </p>
+            ))}
+            <ButtonLink href="/about/" className="mt-8 self-start">
+              About Us
+            </ButtonLink>
+            <AwardsBand />
+          </div>
         </div>
       </section>
 
@@ -123,8 +125,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-background py-16 sm:py-24">
-        <PlanWatermark src={planWatermarks.front} className="left-1/2 top-6 -translate-x-1/2" />
+      <section className="relative bg-background py-16 sm:py-24">
+        <PlanWatermark src={planWatermarks.front} className="left-1/2 top-4 -translate-x-1/2" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-center font-serif text-3xl text-primary sm:text-5xl">Our Communities</h2>
           <p className="mx-auto mt-4 max-w-2xl text-center text-foreground-muted">
@@ -158,8 +160,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-background py-16 sm:py-24">
-        <PlanWatermark src={planWatermarks.right} className="bottom-8 left-6 lg:left-16" />
+      <section className="relative bg-background py-16 sm:py-24">
+        <PlanWatermark src={planWatermarks.right} className="bottom-6 left-4 lg:left-10" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-center font-serif text-3xl text-primary sm:text-5xl">Available Homes</h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -213,8 +215,8 @@ export default function HomePage() {
             className="object-cover"
           />
         </div>
-        <div className="relative overflow-hidden bg-background px-6 py-16 sm:px-12 lg:px-20">
-          <PlanWatermark src={planWatermarks.floor} className="bottom-6 right-4" />
+        <div className="relative bg-background px-6 py-16 sm:px-12 lg:px-20">
+          <PlanWatermark src={planWatermarks.floor} className="bottom-4 right-2 lg:right-4" />
           <div className="relative z-10 flex flex-col justify-center">
             <p className="eyebrow">Build with us</p>
             <h2 className="mt-4 font-serif text-3xl text-primary sm:text-5xl">Build On Your Land</h2>
