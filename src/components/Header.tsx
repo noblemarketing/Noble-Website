@@ -57,19 +57,19 @@ const aboutNav: NavItem = {
 
 const navItems: NavItem[] = [...leftNav, aboutNav];
 
-function Chevron({ open }: { open: boolean }) {
+function PlusMark({ open }: { open: boolean }) {
   return (
     <svg
-      className={`h-3 w-3 transition-transform ${open ? "rotate-180" : ""}`}
-      viewBox="0 0 12 12"
+      className={`h-2.5 w-2.5 shrink-0 transition-transform duration-300 ease-out ${open ? "rotate-45" : ""}`}
+      viewBox="0 0 10 10"
       fill="none"
       aria-hidden
     >
       <path
-        d="M2 4l4 4 4-4"
+        d="M5 1v8M1 5h8"
         stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
+        strokeWidth="1.15"
+        strokeLinecap="square"
       />
     </svg>
   );
@@ -90,7 +90,7 @@ function NavEntry({
 }) {
   if (item.type === "link") {
     return (
-      <li>
+      <li className="group/nav">
         <Link href={item.href} className={navLinkClass}>
           {item.label}
         </Link>
@@ -100,7 +100,7 @@ function NavEntry({
   const isOpen = openDropdown === item.id;
   return (
     <li
-      className="relative"
+      className="group/nav relative"
       onMouseEnter={() => setOpenDropdown(item.id)}
       onMouseLeave={() => setOpenDropdown(null)}
     >
@@ -112,7 +112,7 @@ function NavEntry({
         onFocus={() => setOpenDropdown(item.id)}
       >
         {item.label}
-        <Chevron open={isOpen} />
+        <PlusMark open={isOpen} />
       </Link>
       {isOpen ? (
         <ul
@@ -124,7 +124,7 @@ function NavEntry({
             <li key={sub.href}>
               <Link
                 href={sub.href}
-                className="block px-4 py-2.5 text-sm text-foreground-muted hover:bg-surface hover:text-primary"
+                className="block px-4 py-2.5 text-sm text-foreground-muted transition-colors duration-200 hover:bg-surface hover:text-gold"
               >
                 {sub.label}
               </Link>
@@ -173,8 +173,8 @@ export function Header() {
   }, [menuOpen, tourOpen]);
 
   const navLinkClass = overHero
-    ? "inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-on-dark hover:opacity-80"
-    : "inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-foreground-muted hover:text-primary";
+    ? "inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-on-dark transition-colors duration-200 hover:text-gold group-hover/nav:text-gold"
+    : "inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-foreground-muted transition-colors duration-200 hover:text-gold group-hover/nav:text-gold";
 
   return (
     <>
@@ -256,7 +256,7 @@ export function Header() {
             />
           </Link>
 
-          <div className="relative z-10 flex flex-1 items-center justify-end gap-1 sm:gap-2 lg:pl-40">
+          <div className="relative z-10 flex min-w-0 flex-1 items-center justify-end gap-2 lg:pl-40">
             <a
               href={`tel:${site.phoneTel}`}
               className={`inline-flex min-h-11 min-w-11 items-center justify-center lg:hidden ${
@@ -273,18 +273,28 @@ export function Header() {
                 />
               </svg>
             </a>
-            <ul className="hidden items-center lg:flex group-data-[compact=true]/header:lg:hidden">
-              <NavEntry
-                item={aboutNav}
-                openDropdown={openDropdown}
-                setOpenDropdown={setOpenDropdown}
-                navLinkClass={navLinkClass}
-                menuAlign="right"
-              />
-            </ul>
+            <div className="hidden min-w-0 flex-1 items-center justify-evenly lg:flex group-data-[compact=true]/header:lg:hidden">
+              <ul className="flex items-center">
+                <NavEntry
+                  item={aboutNav}
+                  openDropdown={openDropdown}
+                  setOpenDropdown={setOpenDropdown}
+                  navLinkClass={navLinkClass}
+                  menuAlign="right"
+                />
+              </ul>
+              <ButtonLink
+                href="/contact/"
+                className="min-h-11 px-3 text-[0.65rem] uppercase tracking-[0.18em] sm:px-6 sm:text-xs"
+              >
+                Contact Us
+              </ButtonLink>
+            </div>
             <ButtonLink
               href="/contact/"
-              className="min-h-11 px-3 text-[0.65rem] uppercase tracking-[0.18em] sm:px-6 sm:text-xs"
+              className={`min-h-11 px-3 text-[0.65rem] uppercase tracking-[0.18em] sm:px-6 sm:text-xs ${
+                compact ? "" : "lg:hidden"
+              }`}
             >
               Contact Us
             </ButtonLink>
@@ -317,7 +327,7 @@ export function Header() {
                       onClick={() => setMenuAccordion(open ? null : item.id)}
                     >
                       {item.label}
-                      <Chevron open={open} />
+                      <PlusMark open={open} />
                     </button>
                     {open ? (
                       <ul className="pb-2 pl-3">
