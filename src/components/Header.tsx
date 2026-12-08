@@ -230,7 +230,7 @@ export function Header() {
           menuOpen ? "bg-transparent" : overHero ? "bg-transparent" : "bg-linen"
         }`}
       >
-        <nav>
+        <nav
           className="relative mx-auto flex max-w-7xl items-center justify-between px-4 transition-[height] duration-300 lg:px-8 h-[var(--nav-height-compact)] lg:h-[var(--nav-height-desktop)] group-data-[compact=true]/header:lg:h-[var(--nav-height-compact)]"
           aria-label="Primary"
         >
