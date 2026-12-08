@@ -2,7 +2,7 @@
 
 import { useId, useMemo, useState, type ReactNode } from "react";
 import Image from "next/image";
-import { Button, ButtonLink } from "./Button";
+import { ButtonLink } from "./Button";
 import { type HomeDesign, homeDesignsListingCopy } from "@/lib/data";
 
 type BedsFilter = "" | "3" | "4" | "5+";
@@ -33,6 +33,19 @@ function matches(
   if (stories === "2" && design.stories != null && design.stories !== 2) return false;
 
   return true;
+}
+
+function PlusMark({ open }: { open: boolean }) {
+  return (
+    <svg
+      className={`h-2.5 w-2.5 shrink-0 transition-transform duration-300 ease-out ${open ? "rotate-45" : ""}`}
+      viewBox="0 0 10 10"
+      fill="none"
+      aria-hidden
+    >
+      <path d="M5 1v8M1 5h8" stroke="currentColor" strokeWidth="1.15" strokeLinecap="square" />
+    </svg>
+  );
 }
 
 function Select({
@@ -81,24 +94,19 @@ export function HomeDesignsListing({ designs }: { designs: HomeDesign[] }) {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-      <Button
+      <button
         type="button"
-        className="w-full"
+        className="flex w-full min-h-11 items-center gap-4 text-foreground"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
       >
-        <span className="inline-flex items-center gap-3">
+        <span className="text-[0.78rem] font-semibold uppercase tracking-[0.14em]">
           Filter{activeCount > 0 ? ` (${activeCount})` : ""}
-          <svg
-            viewBox="0 0 12 8"
-            className={`h-2.5 w-3 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
-            aria-hidden
-          >
-            <path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-          </svg>
         </span>
-      </Button>
+        <span className="h-px min-w-8 flex-1 bg-gold" aria-hidden />
+        <PlusMark open={open} />
+      </button>
 
       {open ? (
         <div id={panelId} className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-end">
