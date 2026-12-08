@@ -70,8 +70,9 @@ const navItems: NavItem[] = [...leftNav, aboutNav];
 
 function MenuIcon() {
   return (
-    <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden>
-      <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    <svg className="h-4 w-5" viewBox="0 0 20 16" fill="none" aria-hidden>
+      <path d="M0 2h16" stroke="currentColor" strokeWidth="2.2" />
+      <path d="M0 14h16" stroke="currentColor" strokeWidth="2.2" />
     </svg>
   );
 }
@@ -228,6 +229,10 @@ export function Header() {
           menuOpen ? "bg-transparent" : overHero ? "bg-transparent" : "bg-linen"
         }`}
       >
+        <div
+          className="pointer-events-none absolute inset-x-0 top-1/2 z-[65] hidden h-px -translate-y-1/2 bg-gold max-lg:block group-data-[compact=true]/header:lg:block"
+          aria-hidden
+        />
         <nav
           className="relative mx-auto flex max-w-7xl items-center justify-between px-4 transition-[height] duration-300 lg:px-8 h-[var(--nav-height-compact)] lg:h-[var(--nav-height-desktop)] group-data-[compact=true]/header:lg:h-[var(--nav-height-compact)]"
           aria-label="Primary"
@@ -235,7 +240,7 @@ export function Header() {
           <div className="flex min-w-0 flex-1 items-center justify-start lg:pr-44">
             <button
               type="button"
-              className="relative z-[70] inline-flex h-11 w-11 items-center justify-center rounded-full bg-gold text-walnut lg:hidden group-data-[compact=true]/header:lg:inline-flex"
+              className="relative z-[70] inline-flex h-11 w-11 items-center justify-center text-gold lg:hidden group-data-[compact=true]/header:lg:inline-flex"
               aria-expanded={menuOpen}
               aria-controls="site-nav-panel"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
