@@ -287,20 +287,6 @@ export function Header() {
               menuOpen ? "invisible" : ""
             }`}
           >
-            <a
-              href={`tel:${site.phoneTel}`}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center text-foreground lg:hidden"
-              aria-label={`Call ${site.phoneDisplay}`}
-            >
-              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden>
-                <path
-                  d="M6.5 3.75h2.2l1.1 3.3-1.5 1.5a14 14 0 0 0 7.05 7.05l1.5-1.5 3.3 1.1v2.2c0 .97-.79 1.8-1.77 1.8C9.6 19.2 4.8 14.4 4.8 8.52c0-.98.83-1.77 1.7-1.77Z"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </a>
             <div className="hidden min-w-0 flex-1 items-center justify-evenly lg:flex group-data-[compact=true]/header:lg:hidden">
               <ul className="flex items-center">
                 <NavEntry
@@ -320,7 +306,7 @@ export function Header() {
             </div>
             <ButtonLink
               href="/contact/"
-              className={`min-h-11 px-3 text-[0.65rem] uppercase tracking-[0.18em] sm:px-6 sm:text-xs ${
+              className={`shrink-0 whitespace-nowrap px-4 text-[0.65rem] uppercase tracking-[0.18em] sm:px-6 sm:text-xs ${
                 compact ? "" : "lg:hidden"
               }`}
             >
