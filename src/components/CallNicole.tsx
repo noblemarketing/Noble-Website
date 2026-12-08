@@ -1,19 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { splashFramePaths, splashLogoViewBox, splashMonogramPath } from "@/data/splash-logo-paths";
 import { site } from "@/lib/site";
-
-function PhEmblem({ className }: { className?: string }) {
-  return (
-    <svg viewBox={splashLogoViewBox} className={className} aria-hidden>
-      {splashFramePaths.map((path) => (
-        <path key={path.d} d={path.d} fill="none" stroke="currentColor" strokeWidth={5.5} />
-      ))}
-      <path d={splashMonogramPath} fill="currentColor" />
-    </svg>
-  );
-}
 
 export function CallNicole() {
   const [open, setOpen] = useState(false);
@@ -49,7 +37,6 @@ export function CallNicole() {
             open ? "max-w-64 pl-5 pr-2 opacity-100" : "max-w-0 pl-0 pr-0 opacity-0"
           }`}
         >
-          <p className="whitespace-nowrap font-serif text-lg leading-tight text-on-dark">Nicole Enck</p>
           <a
             href={`tel:${site.phoneTel}`}
             tabIndex={open ? 0 : -1}
@@ -60,13 +47,15 @@ export function CallNicole() {
         </div>
         <button
           type="button"
-          className="m-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-linen ring-2 ring-gold transition-colors duration-200 hover:bg-evergreen focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          className="m-1 flex h-12 shrink-0 items-center justify-center rounded-full px-4 text-linen ring-2 ring-gold transition-colors duration-200 hover:bg-evergreen focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           aria-expanded={open}
           aria-controls={panelId}
           aria-label={open ? "Hide Nicole Enck’s phone number" : "Call Nicole Enck"}
           onClick={() => setOpen((value) => !value)}
         >
-          <PhEmblem className="h-7 w-7" />
+          <span className="whitespace-nowrap font-serif text-[15px] leading-none tracking-wide">
+            Call Nicole Enck
+          </span>
         </button>
       </div>
     </div>
