@@ -146,11 +146,11 @@ export function HomeDesignsListing({ designs }: { designs: HomeDesign[] }) {
       {filtered.length === 0 ? (
         <p className="mt-14 max-w-xl text-lg text-foreground-muted">{copy.empty}</p>
       ) : (
-        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((design) => (
             <article key={design.slug} className="flex flex-col">
               <div className="relative aspect-[4/3]">
-                <Image src={design.photo.src} alt={design.photo.alt} fill className="object-cover" sizes="25vw" />
+                <Image src={design.photo.src} alt={design.photo.alt} fill className="object-cover" sizes="(max-width: 1024px) 50vw, 33vw" />
               </div>
               <h2 className="mt-3 font-serif text-xl text-primary">{design.name}</h2>
               <p className="mt-1 text-sm text-foreground-muted">
