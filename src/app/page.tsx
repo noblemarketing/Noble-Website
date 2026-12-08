@@ -243,10 +243,10 @@ export default function HomePage() {
                   alt={room.photo.alt}
                   fill
                   sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                  className="object-cover transition duration-500 group-hover:scale-[1.03] group-focus-visible:scale-[1.03]"
                 />
-                <span className="absolute inset-0 bg-evergreen/55 transition-colors duration-300 group-hover:bg-evergreen/40" />
-                <span className="absolute inset-x-3 bottom-4 text-center font-serif text-lg leading-tight text-on-dark sm:bottom-5 sm:text-xl">
+                <span className="absolute inset-0 bg-evergreen/55 transition-opacity duration-300 group-hover:opacity-0 group-focus-visible:opacity-0" />
+                <span className="absolute inset-0 z-10 flex items-center justify-center px-3 text-center font-serif text-2xl leading-tight text-on-dark transition-colors duration-300 sm:text-3xl group-hover:text-walnut group-hover:drop-shadow-[0_2px_10px_rgba(248,246,241,0.95)] group-focus-visible:text-walnut group-focus-visible:drop-shadow-[0_2px_10px_rgba(248,246,241,0.95)]">
                   {room.label}
                 </span>
               </Link>
