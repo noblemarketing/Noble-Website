@@ -60,7 +60,7 @@ export function TourForm({ open, onClose }: TourFormProps) {
             }}
           >
             <h2 id="tour-form-title" className="pr-8 font-serif text-3xl text-primary">
-              Schedule a Tour
+              Contact Us
             </h2>
             <p className="text-sm text-foreground-muted">
               <span className="placeholder-mark">placeholder</span>

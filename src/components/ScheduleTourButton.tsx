@@ -7,7 +7,7 @@ import { TourForm } from "./TourForm";
 export function ScheduleTourButton({
   className = "",
   variant = "primary",
-  children = "Schedule a Tour",
+  children = "Contact Us",
 }: {
   className?: string;
   variant?: "primary" | "secondary" | "secondaryOnDark";
