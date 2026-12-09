@@ -5,43 +5,16 @@ import { usePathname } from "next/navigation";
 import { findHomeBand } from "@/lib/data";
 import { ButtonLink } from "./Button";
 
-const designsBand = {
-  headline: "Ready to build your dream home?",
-  photo: {
-    src: "/images/home-designs/ready-to-build.jpg",
-    alt: "A Pine Hill home as a line drawing beside the finished exterior",
-  },
+const designsPhoto = {
+  src: "/images/home-designs/ready-to-build.jpg",
+  alt: "A Pine Hill home as a line drawing beside the finished exterior",
 };
 
 export function FindHomeBand() {
   const pathname = usePathname();
   const isDesignsIndex = pathname === "/home-designs" || pathname === "/home-designs/";
-
-  if (isDesignsIndex) {
-    return (
-      <section className="bg-linen" aria-labelledby="find-home-heading">
-        <div className="mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 sm:py-16">
-          <h2
-            id="find-home-heading"
-            className="font-serif text-3xl leading-snug text-primary sm:text-4xl lg:text-5xl"
-          >
-            {designsBand.headline}
-          </h2>
-        </div>
-        <div className="relative aspect-[16/9] min-h-[16rem] w-full sm:min-h-[22rem] lg:min-h-[28rem]">
-          <Image
-            src={designsBand.photo.src}
-            alt={designsBand.photo.alt}
-            fill
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-        </div>
-      </section>
-    );
-  }
-
-  const { headline, body, cta, href, photo } = findHomeBand;
+  const { headline, body, cta, href, photo: defaultPhoto } = findHomeBand;
+  const photo = isDesignsIndex ? designsPhoto : defaultPhoto;
 
   return (
     <section className="relative overflow-hidden py-12 sm:py-16 lg:py-20" aria-labelledby="find-home-heading">
