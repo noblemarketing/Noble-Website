@@ -1,0 +1,65 @@
+export const instagramProfile = {
+  username: "phbchomes",
+  name: "Pine Hill Building Co.",
+  href: "https://www.instagram.com/phbchomes/",
+  avatar: {
+    src: "/images/instagram/profile.jpg",
+    alt: "Pine Hill Building Co. Instagram profile",
+    width: 548,
+    height: 548,
+  },
+  bio: [
+    "Integrity | Pride | Passion",
+    "» New Home Construction",
+    "» Building in Central Pa",
+    "Parade Home",
+  ],
+};
+
+export const instagramPosts = [
+  {
+    src: "/images/instagram/post-01.jpg",
+    alt: "Meet the Charleston II home design",
+    href: "https://www.instagram.com/phbchomes/",
+  },
+  {
+    src: "/images/instagram/post-02.jpg",
+    alt: "Meet the Aspen home design",
+    href: "https://www.instagram.com/phbchomes/",
+  },
+  {
+    src: "/images/instagram/post-03.jpg",
+    alt: "421 Cannon Way in Lebanon, awarded Best in Show at the Lebanon County Parade of Homes",
+    href: "https://www.instagram.com/phbchomes/p/De1q6jbkQPl/",
+  },
+  {
+    src: "/images/instagram/post-04.jpg",
+    alt: "Dining room with a round table, spindle chairs, and a circular chandelier",
+    href: "https://www.instagram.com/phbchomes/",
+  },
+  {
+    src: "/images/instagram/post-05.jpg",
+    alt: "Kitchen with lantern pendants and black-framed windows",
+    href: "https://www.instagram.com/phbchomes/",
+  },
+  {
+    src: "/images/instagram/post-06.jpg",
+    alt: "White kitchen range and brass fixtures in a Pine Hill home",
+    href: "https://www.instagram.com/phbchomes/",
+  },
+  {
+    src: "/images/instagram/post-07.jpg",
+    alt: "Primary bath with a freestanding tub and walk-in closet",
+    href: "https://www.instagram.com/phbchomes/",
+  },
+  {
+    src: "/images/instagram/post-08.jpg",
+    alt: "Kitchen with a wood hood and stone backsplash",
+    href: "https://www.instagram.com/phbchomes/",
+  },
+  {
+    src: "/images/instagram/post-09.jpg",
+    alt: "Kitchen island with a farmhouse sink and an arched opening to the dining room",
+    href: "https://www.instagram.com/phbchomes/",
+  },
+] as const;

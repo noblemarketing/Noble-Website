@@ -6,6 +6,7 @@ import { HeroVideo } from "@/components/HeroVideo";
 import { HomeSplash } from "@/components/HomeSplash";
 import { InspirationGallery } from "@/components/InspirationGallery";
 import { PlanWatermark } from "@/components/PlanWatermark";
+import { InstagramFeed } from "@/components/InstagramFeed";
 import { Testimonials } from "@/components/Testimonials";
 import { StatusBadge } from "@/components/StatusBadge";
 import {
@@ -291,6 +292,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <InstagramFeed />
 
     </>
   );
