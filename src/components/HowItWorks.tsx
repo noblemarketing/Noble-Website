@@ -2,9 +2,9 @@ import { homeDesignsHowItWorks } from "@/lib/data";
 
 const icons = [
   "/images/how-it-works/browse.png",
-  "/images/how-it-works/choose.png",
-  "/images/how-it-works/personalize.png",
   "/images/how-it-works/build.png",
+  "/images/how-it-works/personalize.png",
+  "/images/how-it-works/choose.png",
 ];
 
 function StepIcon({ src }: { src: string }) {
