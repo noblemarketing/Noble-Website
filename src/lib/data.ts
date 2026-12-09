@@ -869,10 +869,10 @@ export const aboutBandCopy = {
 
 export const aboutPage = {
   hero: {
-    src: "/images/homepage/hero-poster.jpg",
-    alt: "Kitchen in a Pine Hill Building Co. home",
-    width: 1280,
-    height: 720,
+    src: "/images/about/hero.jpg",
+    alt: "Exterior of a Pine Hill Building Co. home at dusk",
+    width: 1600,
+    height: 860,
   },
   body: [
     "Pine Hill Building Co. was built on experience, passion and a simple belief: when you take the time to get the design and floorplan right, you create a home that’s truly embraced and loved.",
