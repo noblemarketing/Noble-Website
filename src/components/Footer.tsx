@@ -13,7 +13,7 @@ const connect = [
   { href: "/about/", label: "About Us" },
   { href: "/our-process/", label: "Our Process" },
   { href: "/the-difference/", label: "The Difference" },
-  { href: "/options/", label: "Personal Choices" },
+  { href: "/personal-options/", label: "Personal Options" },
   { href: "/reviews/", label: "Reviews" },
   { href: "/gallery/", label: "Gallery" },
 ];
