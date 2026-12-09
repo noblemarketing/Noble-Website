@@ -6,7 +6,6 @@ import { HeroVideo } from "@/components/HeroVideo";
 import { HomeSplash } from "@/components/HomeSplash";
 import { InspirationGallery } from "@/components/InspirationGallery";
 import { PlanWatermark } from "@/components/PlanWatermark";
-import { ProcessSteps } from "@/components/ProcessSteps";
 import { Testimonials } from "@/components/Testimonials";
 import { StatusBadge } from "@/components/StatusBadge";
 import {
@@ -25,7 +24,6 @@ import {
   planWatermarks,
   reviews,
 } from "@/lib/data";
-import { ourProcessFallback } from "@/lib/our-process";
 import { site } from "@/lib/site";
 
 function MarkedCopy({ text, as: Tag = "p", className }: { text: string; as?: "p" | "h2"; className?: string }) {
@@ -130,8 +128,6 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
-
-      <ProcessSteps heading={ourProcessFallback.stepsHeading} steps={ourProcessFallback.steps} />
 
       <section className="relative bg-background py-16 sm:py-24">
         <PlanWatermark
