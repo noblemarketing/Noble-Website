@@ -269,11 +269,7 @@ body {
   color: var(--color-on-dark);
 }
 
-.footer-link {
-  color: var(--color-linen);
-  text-decoration: none;
-}
-
+.draw-underline,
 .footer-link-label {
   background-image: linear-gradient(var(--color-gold), var(--color-gold));
   background-position: 0 100%;
@@ -283,12 +279,20 @@ body {
   transition: background-size 0.35s cubic-bezier(0.33, 0, 0.2, 1);
 }
 
+.footer-link {
+  color: var(--color-linen);
+  text-decoration: none;
+}
+
 .footer-link:hover .footer-link-label,
-.footer-link:focus-visible .footer-link-label {
+.footer-link:focus-visible .footer-link-label,
+.draw-underline-host:hover .draw-underline,
+.draw-underline-host:focus-visible .draw-underline {
   background-size: 100% 1px;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .draw-underline,
   .footer-link-label {
     transition: none;
   }

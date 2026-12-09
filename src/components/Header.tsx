@@ -114,6 +114,24 @@ function PlusMark({ open }: { open: boolean }) {
   );
 }
 
+function DropdownLink({
+  href,
+  children,
+  className,
+  onClick,
+}: {
+  href: string;
+  children: string;
+  className: string;
+  onClick?: () => void;
+}) {
+  return (
+    <Link href={href} className={`draw-underline-host ${className}`} onClick={onClick}>
+      <span className="draw-underline">{children}</span>
+    </Link>
+  );
+}
+
 function NavEntry({
   item,
   openDropdown,
@@ -168,24 +186,24 @@ function NavEntry({
                 <ul>
                   {sub.items.map((link) => (
                     <li key={link.href}>
-                      <Link
+                      <DropdownLink
                         href={link.href}
-                        className="block px-4 py-2 text-sm text-foreground-muted transition-colors duration-200 hover:bg-surface hover:text-gold"
+                        className="block px-4 py-2 text-sm text-foreground-muted"
                       >
                         {link.label}
-                      </Link>
+                      </DropdownLink>
                     </li>
                   ))}
                 </ul>
               </li>
             ) : (
               <li key={sub.href}>
-                <Link
+                <DropdownLink
                   href={sub.href}
-                  className="block px-4 py-2.5 text-sm text-foreground-muted transition-colors duration-200 hover:bg-surface hover:text-gold"
+                  className="block px-4 py-2.5 text-sm text-foreground-muted"
                 >
                   {sub.label}
-                </Link>
+                </DropdownLink>
               </li>
             ),
           )}
@@ -391,26 +409,26 @@ export function Header() {
                               <ul className="flex flex-col gap-2.5">
                                 {sub.items.map((link) => (
                                   <li key={link.href}>
-                                    <Link
+                                    <DropdownLink
                                       href={link.href}
-                                      className="text-[0.95rem] leading-snug text-foreground transition-colors hover:text-gold"
+                                      className="text-[0.95rem] leading-snug text-foreground"
                                       onClick={closeAll}
                                     >
                                       {link.label}
-                                    </Link>
+                                    </DropdownLink>
                                   </li>
                                 ))}
                               </ul>
                             </li>
                           ) : (
                             <li key={sub.href}>
-                              <Link
+                              <DropdownLink
                                 href={sub.href}
-                                className="text-[0.95rem] leading-snug text-foreground transition-colors hover:text-gold"
+                                className="text-[0.95rem] leading-snug text-foreground"
                                 onClick={closeAll}
                               >
                                 {sub.label}
-                              </Link>
+                              </DropdownLink>
                             </li>
                           ),
                         )}
