@@ -960,10 +960,10 @@ export const findHomeBand = {
   cta: "Talk to Our Team",
   href: "/contact/",
   photo: {
-    src: "/images/homepage/find-home.jpg",
-    alt: "Primary bedroom with a wood tray ceiling in a Pine Hill home",
+    src: "/images/homepage/find-home.jpg?v=2",
+    alt: "Open kitchen, dining, and living space in a Pine Hill Building Co. home",
     width: 1024,
-    height: 682,
+    height: 683,
   },
 };
 
