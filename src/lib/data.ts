@@ -874,36 +874,29 @@ export const aboutPage = {
     width: 1280,
     height: 720,
   },
-  headline: "About",
   body: [
     "Pine Hill Building Co. was built on experience, passion and a simple belief: when you take the time to get the design and floorplan right, you create a home that’s truly embraced and loved.",
     "People often ask why they should choose Pine Hill over other area builders. Our answer is simple. We’re a local, hometown builder who takes pride in our work and our community. Together, our team has more than 80 years of experience building homes in Central PA.",
     "Every home we build has to look good, feel good and be a place we’d want to live with our own families. We value the relationship we build with each homeowner and make the whole process personal, from choosing your home and location, through construction, all the way to the day we proudly hand you the keys.",
   ],
   closer: "When you build with Pine Hill, you become family.",
-  story: {
-    headline: "Who We Are",
-    lines: "New Homes / Home Designs / Build on Your Land",
-    cta: "Learn More",
-    href: "/our-process/",
-    photo: {
-      src: "/images/about/who-we-are-team.jpg",
-      alt: "The Pine Hill Building Co. team standing in front of a home they built",
-      width: 1022,
-      height: 610,
-    },
+  photo: {
+    src: "/images/about/who-we-are-team.jpg",
+    alt: "The Pine Hill Building Co. team standing in front of a home they built",
+    width: 1022,
+    height: 610,
   },
 };
 
 export const aboutTeam = [
-  { name: "Nicole Enck", title: "Sales Manager", slug: "nicole-enck" },
-  { name: "Justin Brenneman", title: "Estimating & Purchasing", slug: "justin-brenneman" },
-  { name: "Becky Garman", title: "", slug: "becky-garman" },
   { name: "Michael Garman", title: "President", slug: "michael-garman" },
-  { name: "Paul Commero", title: "Home Designer", slug: "paul-commero" },
-  { name: "Matthew Garman", title: "Partner & Construction Manager", slug: "matthew-garman" },
-  { name: "Jake Garman", title: "", slug: "jake-garman" },
+  { name: "Becky Garman", title: "", slug: "becky-garman" },
   { name: "Charles Sensenig", title: "Partner & Director of Operations", slug: "charles-sensenig" },
+  { name: "Matthew Garman", title: "Partner & Construction Manager", slug: "matthew-garman" },
+  { name: "Nicole Enck", title: "Sales Manager", slug: "nicole-enck" },
+  { name: "Jake Garman", title: "", slug: "jake-garman" },
+  { name: "Paul Commero", title: "Home Designer", slug: "paul-commero" },
+  { name: "Justin Brenneman", title: "Estimating & Purchasing", slug: "justin-brenneman" },
 ];
 
 export const personalOptionsPage = {
