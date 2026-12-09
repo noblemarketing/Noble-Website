@@ -70,7 +70,7 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
         size="section"
         align="center"
         className="inset-0"
-        imageClassName="origin-center scale-90 !opacity-15"
+        imageClassName="origin-center scale-[1.35] !opacity-15 sm:scale-90"
       />
       <div className="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-8">
         <h2 className="text-[0.7rem] font-semibold uppercase tracking-[0.35em] text-gold sm:text-[0.75rem]">
