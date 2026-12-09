@@ -945,10 +945,10 @@ export const aboutPage = {
     cta: "Learn More",
     href: "/our-process/",
     photo: {
-      src: "/images/homepage/pine-hill-living.jpg",
-      alt: "Living room with arched bookcases, fireplace, and timber beams in a Pine Hill Building Co. home",
-      width: 1024,
-      height: 683,
+      src: "/images/about/who-we-are-team.jpg",
+      alt: "The Pine Hill Building Co. team standing in front of a home they built",
+      width: 600,
+      height: 454,
     },
   },
 };
