@@ -13,7 +13,6 @@ import {
 import { StatusBadge } from "./StatusBadge";
 
 type FilterId =
-  | "first-floor-living"
   | "first-floor-bedroom"
   | "2-car"
   | "3-car"
@@ -23,7 +22,6 @@ type FilterId =
   | `city:${string}`;
 
 const LAYOUT: { id: FilterId; label: string }[] = [
-  { id: "first-floor-living", label: "First-floor living" },
   { id: "first-floor-bedroom", label: "First-floor bedroom" },
 ];
 
@@ -43,11 +41,7 @@ function matches(home: Home, selected: Set<FilterId>) {
   const layout = homeLayoutFeatures[home.slug] ?? [];
   const cars = garageCars(home);
 
-  const layoutSelected = LAYOUT.filter((item) => selected.has(item.id)).map((item) => item.id);
-  if (layoutSelected.includes("first-floor-living") && !layout.includes("first-floor-living")) {
-    return false;
-  }
-  if (layoutSelected.includes("first-floor-bedroom") && !layout.includes("first-floor-bedroom")) {
+  if (selected.has("first-floor-bedroom") && !layout.includes("first-floor-bedroom")) {
     return false;
   }
 
@@ -96,14 +90,34 @@ function FilterCheck({
   onToggle: (id: FilterId) => void;
 }) {
   return (
-    <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-foreground">
+    <label className="group flex min-h-9 cursor-pointer items-center gap-2.5">
       <input
         type="checkbox"
-        className="h-4 w-4 accent-evergreen"
+        className="peer sr-only"
         checked={checked}
         onChange={() => onToggle(id)}
       />
-      {label}
+      <span
+        aria-hidden
+        className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center border transition-colors duration-200 ${
+          checked
+            ? "border-gold bg-gold"
+            : "border-walnut/25 bg-transparent group-hover:border-gold peer-focus-visible:ring-2 peer-focus-visible:ring-ring"
+        }`}
+      >
+        {checked ? (
+          <svg className="h-2 w-2.5 text-walnut" viewBox="0 0 10 8" fill="none">
+            <path d="M1 4.2 3.6 6.8 9 1.2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" />
+          </svg>
+        ) : null}
+      </span>
+      <span
+        className={`text-[0.8rem] tracking-[0.02em] transition-colors duration-200 ${
+          checked ? "text-foreground" : "text-foreground-muted group-hover:text-foreground"
+        }`}
+      >
+        {label}
+      </span>
     </label>
   );
 }
@@ -151,16 +165,13 @@ export function NewHomesFilter({ homes }: { homes: Home[] }) {
         <PlusMark open={open} />
       </button>
         {open ? (
-          <div
-            id={panelId}
-            className="mt-6 border border-border bg-linen p-6 shadow-[0_12px_32px_color-mix(in_srgb,var(--color-walnut)_12%,transparent)]"
-          >
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div id={panelId} className="mt-8">
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-12">
               <fieldset>
-                <legend className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-foreground-muted">
+                <legend className="text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-gold">
                   Layout
                 </legend>
-                <div className="mt-3 flex flex-col gap-1">
+                <div className="mt-4 flex flex-col gap-0.5">
                   {LAYOUT.map((item) => (
                     <FilterCheck
                       key={item.id}
@@ -173,10 +184,10 @@ export function NewHomesFilter({ homes }: { homes: Home[] }) {
                 </div>
               </fieldset>
               <fieldset>
-                <legend className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-foreground-muted">
+                <legend className="text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-gold">
                   Garage
                 </legend>
-                <div className="mt-3 flex flex-col gap-1">
+                <div className="mt-4 flex flex-col gap-0.5">
                   {GARAGE.map((item) => (
                     <FilterCheck
                       key={item.id}
@@ -189,10 +200,10 @@ export function NewHomesFilter({ homes }: { homes: Home[] }) {
                 </div>
               </fieldset>
               <fieldset>
-                <legend className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-foreground-muted">
+                <legend className="text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-gold">
                   Location
                 </legend>
-                <div className="mt-3 flex flex-col gap-1">
+                <div className="mt-4 flex flex-col gap-0.5">
                   {cities.map((city) => {
                     const id = `city:${city}` as const;
                     return (
@@ -208,10 +219,10 @@ export function NewHomesFilter({ homes }: { homes: Home[] }) {
                 </div>
               </fieldset>
               <fieldset>
-                <legend className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-foreground-muted">
+                <legend className="text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-gold">
                   More
                 </legend>
-                <div className="mt-3 flex flex-col gap-1">
+                <div className="mt-4 flex flex-col gap-0.5">
                   {MORE.map((item) => (
                     <FilterCheck
                       key={item.id}
@@ -224,17 +235,17 @@ export function NewHomesFilter({ homes }: { homes: Home[] }) {
                 </div>
               </fieldset>
             </div>
-            <div className="mt-6 flex flex-wrap items-center gap-4">
-              <p className="text-sm text-foreground-muted">
+            <div className="mt-8 flex flex-wrap items-center gap-5 border-t border-walnut/10 pt-5">
+              <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-foreground-muted">
                 {filtered.length} {filtered.length === 1 ? "home" : "homes"}
               </p>
               {count > 0 ? (
                 <button
                   type="button"
-                  className="text-sm font-semibold text-primary underline decoration-transparent underline-offset-4 transition-colors hover:decoration-primary"
+                  className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-gold transition-colors hover:text-primary"
                   onClick={() => setSelected(new Set())}
                 >
-                  Clear filters
+                  Clear
                 </button>
               ) : null}
             </div>
