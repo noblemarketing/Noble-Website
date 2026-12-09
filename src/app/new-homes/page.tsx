@@ -23,9 +23,8 @@ export default function NewHomesPage() {
           <h1 className="mt-5 font-serif text-4xl leading-snug text-on-dark sm:text-5xl lg:text-6xl">
             New Homes
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-on-dark/90">
-            Available homes, including homes not in a named community, plus featured designs from
-            Pine Hill Building Co.
+          <p className="mt-5 max-w-2xl text-lg text-on-dark/90">
+            Explore Pine Hill custom-built homes available now and move-in ready.
           </p>
         </div>
       </section>
