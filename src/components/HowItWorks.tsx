@@ -21,12 +21,15 @@ function Frame({ children }: { children: ReactNode }) {
 function BrowseIcon() {
   return (
     <Frame>
-      <path d="M18 22 h18 v22 h-18 z" />
-      <path d="M22 26 h10" />
-      <path d="M22 31 h10" />
-      <path d="M22 36 h6" />
-      <path d="M28 22 v8 h8" />
-      <path d="M24 18 h22 v22" />
+      <path d="M16 20 h24 v26 H16 z" />
+      <path d="M22 31 L28 25 L34 31" />
+      <path d="M24 31 v8 h8 v-8" />
+      <path d="M27 39 v-4 h2" />
+      <path d="M22 42 h12" />
+      <path d="M22 42 l2-1.6 M22 42 l2 1.6" />
+      <path d="M34 42 l-2-1.6 M34 42 l-2 1.6" />
+      <circle cx="44" cy="33" r="6.5" />
+      <circle cx="44" cy="33" r="2.4" />
     </Frame>
   );
 }
