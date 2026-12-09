@@ -1019,8 +1019,23 @@ export const introCopy = {
   ],
 };
 
-export const landCopy =
-  "Embark on the journey of crafting your dream home on your own land with our expert guidance. Building a home on your own land offers the unparalleled opportunity to tailor every aspect to your unique preferences.";
+export const landPage = {
+  eyebrow: "Your land. Your home.",
+  headline: "Build On Your Land",
+  subtitle: "We'll guide you from the homesite to the keys.",
+  hero: {
+    src: "/images/build-on-your-land/hero.jpg",
+    alt: "Aerial view of Pine Hill Building Co. homes and open homesites along a neighborhood street",
+    width: 1024,
+    height: 682,
+  },
+  body: [
+    "Building a home on your own land lets you tailor every part of it to how you live. From the homesite to the layout, our team guides you through each step of construction so the process stays personal and clear.",
+    "At Pine Hill Building Co., we know a home should reflect who you are. Designers, builders, and project managers work with you so the finished home is a place you'd be proud to live. Talk with our team to start building on your land. Your vision, our experience.",
+  ],
+};
+
+export const landCopy = landPage.body[0];
 
 export const differenceCopy =
   "We believe it is time to build a home that includes more than “basic”. We feel it is important to move into a home built by Pine Hill Building Co. that has hardwood floors, granite countertops, garage door openers, stainless steel appliances and more!";
