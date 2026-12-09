@@ -188,6 +188,7 @@ function NavEntry({
                       <DropdownLink
                         href={link.href}
                         className="block px-4 py-2 text-sm text-foreground-muted"
+                        onClick={() => setOpenDropdown(null)}
                       >
                         {link.label}
                       </DropdownLink>

@@ -1,11 +1,18 @@
 import Image from "next/image";
 import { NewHomesFilter } from "@/components/NewHomesFilter";
-import { availableHomes } from "@/lib/data";
+import { availableHomes, communities } from "@/lib/data";
 
 export const metadata = { title: "New Homes" };
 
-export default function NewHomesPage() {
+export default async function NewHomesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ community?: string }>;
+}) {
+  const { community } = await searchParams;
   const list = availableHomes(20);
+  const initialCommunity =
+    community && communities.some((item) => item.slug === community) ? community : undefined;
   return (
     <>
       <section className="on-dark relative min-h-[55vh] w-full text-on-dark sm:min-h-[70vh]">
@@ -29,7 +36,11 @@ export default function NewHomesPage() {
         </div>
       </section>
 
-      <NewHomesFilter homes={list} />
+      <NewHomesFilter
+        key={initialCommunity ?? "all"}
+        homes={list}
+        initialCommunity={initialCommunity}
+      />
     </>
   );
 }

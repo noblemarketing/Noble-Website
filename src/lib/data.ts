@@ -170,7 +170,7 @@ export const communityNavGroups: CommunityNavGroup[] = [...communities]
   )
   .reduce<CommunityNavGroup[]>((groups, community) => {
     const item = {
-      href: `/communities/${community.slug}/`,
+      href: `/new-homes/?community=${community.slug}`,
       label: communityNavLabel(community),
     };
     const last = groups[groups.length - 1];

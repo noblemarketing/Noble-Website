@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   type Home,
+  communities,
   formatPrice,
   garageCars,
   homeHoverPhoto,
@@ -19,7 +20,8 @@ type FilterId =
   | "open-house"
   | "beds-5"
   | "under-1m"
-  | `city:${string}`;
+  | `city:${string}`
+  | `community:${string}`;
 
 const LAYOUT: { id: FilterId; label: string }[] = [
   { id: "first-floor-bedroom", label: "First-floor bedroom" },
@@ -61,6 +63,16 @@ function matches(home: Home, selected: Set<FilterId>) {
     .filter((id): id is `city:${string}` => id.startsWith("city:"))
     .map((id) => id.slice(5));
   if (cities.length > 0 && !cities.includes(home.city)) return false;
+
+  const communitySlugs = [...selected]
+    .filter((id): id is `community:${string}` => id.startsWith("community:"))
+    .map((id) => id.slice("community:".length));
+  if (
+    communitySlugs.length > 0 &&
+    (!home.communitySlug || !communitySlugs.includes(home.communitySlug))
+  ) {
+    return false;
+  }
 
   return true;
 }
@@ -122,9 +134,17 @@ function FilterCheck({
   );
 }
 
-export function NewHomesFilter({ homes }: { homes: Home[] }) {
-  const [open, setOpen] = useState(false);
-  const [selected, setSelected] = useState<Set<FilterId>>(new Set());
+export function NewHomesFilter({
+  homes,
+  initialCommunity,
+}: {
+  homes: Home[];
+  initialCommunity?: string;
+}) {
+  const [open, setOpen] = useState(Boolean(initialCommunity));
+  const [selected, setSelected] = useState<Set<FilterId>>(
+    () => new Set(initialCommunity ? [`community:${initialCommunity}` as FilterId] : []),
+  );
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   const panelId = useId();
 
@@ -197,6 +217,25 @@ export function NewHomesFilter({ homes }: { homes: Home[] }) {
                       onToggle={toggle}
                     />
                   ))}
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend className="text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-gold">
+                  Community
+                </legend>
+                <div className="mt-4 flex flex-col gap-0.5">
+                  {communities.map((community) => {
+                    const id = `community:${community.slug}` as const;
+                    return (
+                      <FilterCheck
+                        key={id}
+                        id={id}
+                        label={community.navLabel ?? community.name}
+                        checked={selected.has(id)}
+                        onToggle={toggle}
+                      />
+                    );
+                  })}
                 </div>
               </fieldset>
               <fieldset>
