@@ -4,7 +4,7 @@ export function AwardsBand() {
   return (
     <ul className="mt-16 flex flex-wrap gap-x-5 gap-y-5" aria-label="Awards">
       {awards.map((award) => (
-        <li key={`${award.year}-${award.name}`} className="flex w-[6.75rem] flex-col items-center text-center">
+        <li key={`${award.year}-${award.honor}`} className="flex w-[6.75rem] flex-col items-center text-center">
           <div className="relative flex h-[5.25rem] w-[5.25rem] items-center justify-center">
             <span className="absolute inset-0 border border-gold" />
             <span className="absolute inset-[4px] border border-gold" />

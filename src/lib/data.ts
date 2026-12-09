@@ -1011,6 +1011,7 @@ export const awards = [
   { year: "2021", name: "Fulton Bank Award", honor: "Best Single-Family Home" },
   { year: "2024", name: "Fulton Bank Award", honor: "Best Single-Family Home" },
   { year: "2025", name: "Parade of Homes", honor: "Best of Show, Single-Family Division 3" },
+  { year: "2026", name: "Parade of Homes", honor: "Best in Show, Lebanon County" },
 ];
 
 export const introCopy = {
