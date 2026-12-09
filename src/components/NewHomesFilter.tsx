@@ -314,7 +314,7 @@ export function NewHomesFilter({
               {hover ? (
                 <Image
                   src={hover.src}
-                  alt=""
+                  alt={hover.alt}
                   fill
                   className={`object-cover transition-opacity duration-500 ${showHover ? "opacity-100" : "opacity-0"}`}
                   sizes="33vw"

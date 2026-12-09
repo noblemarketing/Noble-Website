@@ -8,7 +8,7 @@ export function MonogramBar() {
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-linen p-2">
         <Image
           src={site.monogram.src}
-          alt=""
+          alt={site.monogram.alt}
           width={site.monogram.width}
           height={site.monogram.height}
           className="h-20 w-20 object-contain sm:h-24 sm:w-24"

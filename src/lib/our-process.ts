@@ -140,14 +140,14 @@ export const ourProcessFallback: OurProcessPage = {
       icon: "Landmark",
       image: {
         src: "/images/process/financing.jpg",
-        alt: "A handshake in front of a home",
+        alt: "Handshake in front of a Pine Hill Building Co. home",
         width: 1024,
         height: 500,
       },
       photos: [
         {
           src: "/images/process/financing.jpg",
-          alt: "A handshake in front of a home",
+          alt: "Handshake in front of a Pine Hill Building Co. home",
         },
       ],
       body: [
@@ -182,14 +182,14 @@ export const ourProcessFallback: OurProcessPage = {
       icon: "KeyRound",
       image: {
         src: "/images/process/relationships.jpg",
-        alt: "A couple holding hands in front of a home",
+        alt: "Homeowners holding hands in front of a Pine Hill Building Co. home",
         width: 1024,
         height: 682,
       },
       photos: [
         {
           src: "/images/process/relationships.jpg",
-          alt: "A couple holding hands in front of a home",
+          alt: "Homeowners holding hands in front of a Pine Hill Building Co. home",
         },
       ],
       body: [
@@ -334,7 +334,7 @@ function mapPhoto(figure: SanityFigure | undefined, fallback: ProcessPhoto): Pro
   if (!url) return fallback;
   return {
     src: url,
-    alt: figure?.alt || fallback?.alt || "",
+    alt: figure?.alt || fallback?.alt || "Pine Hill Building Co. home",
     width: figure?.asset?.metadata?.dimensions?.width || fallback?.width || 1600,
     height: figure?.asset?.metadata?.dimensions?.height || fallback?.height || 900,
   };

@@ -85,7 +85,8 @@ function NavMonogram({ overHero }: { overHero: boolean }) {
       className={`h-10 w-10 lg:hidden group-data-[compact=true]/header:lg:block ${
         overHero ? "text-on-dark" : "text-foreground"
       }`}
-      aria-hidden
+      role="img"
+      aria-label="Pine Hill Building Co. monogram"
     >
       {splashFramePaths.map((path) => (
         <path key={path.d} d={path.d} fill="none" stroke="currentColor" strokeWidth={5.5} />
@@ -334,7 +335,7 @@ export function Header() {
             <NavMonogram overHero={overHero} />
             <Image
               src={site.logo.src}
-              alt=""
+              alt={site.logo.alt}
               width={site.logo.width}
               height={site.logo.height}
               className={`hidden h-12 w-auto object-contain lg:block group-data-[compact=true]/header:lg:hidden ${

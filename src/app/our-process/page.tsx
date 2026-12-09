@@ -41,7 +41,7 @@ export default async function ProcessPage() {
       <section className="on-dark relative min-h-[55vh] w-full text-on-dark sm:min-h-[70vh]">
         <Image
           src={page.hero.image?.src ?? ""}
-          alt={page.hero.image?.alt ?? ""}
+          alt={page.hero.image?.alt ?? "Pine Hill Building Co. home exterior"}
           fill
           priority
           sizes="100vw"

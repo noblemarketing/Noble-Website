@@ -7,11 +7,12 @@ const icons = [
   "/images/how-it-works/choose.png",
 ];
 
-function StepIcon({ src }: { src: string }) {
+function StepIcon({ src, label }: { src: string; label: string }) {
   const wide = src.includes("build.png");
   return (
     <span
-      aria-hidden
+      role="img"
+      aria-label={label}
       className={`block h-16 bg-primary ${wide ? "w-24" : "w-16"}`}
       style={{
         maskImage: `url(${src})`,
@@ -37,7 +38,10 @@ export function HowItWorks() {
         <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => (
             <li key={step.number} className="flex flex-col items-start">
-              <StepIcon src={icons[index]} />
+              <StepIcon
+                src={icons[index]}
+                label={`${step.title} icon for the Pine Hill Building Co. home building process`}
+              />
               <p className="mt-5 font-serif text-xl text-primary sm:text-2xl">
                 <span className="text-gold">{step.number} — </span>
                 {step.title}

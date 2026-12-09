@@ -68,7 +68,11 @@ export default function AboutPage() {
                     <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface">
                       <Image
                         src={`/images/about/team/${member.slug}.jpg`}
-                        alt={member.title ? `${member.name}, ${member.title}` : member.name}
+                        alt={
+                          member.title
+                            ? `${member.name}, ${member.title} at Pine Hill Building Co.`
+                            : `${member.name} of Pine Hill Building Co.`
+                        }
                         fill
                         sizes="(max-width: 1024px) 50vw, 33vw"
                         className="object-cover object-center"

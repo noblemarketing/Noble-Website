@@ -10,7 +10,12 @@ export function HomeAndConstructionBusinessJsonLd() {
     url: site.url,
     telephone: site.phoneDisplay,
     email: site.email,
-    image: heroPhoto.src,
+    image: {
+      "@type": "ImageObject",
+      url: heroPhoto.src,
+      caption: heroPhoto.alt,
+      description: heroPhoto.alt,
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: site.streetAddress,

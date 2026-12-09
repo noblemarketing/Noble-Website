@@ -128,7 +128,7 @@ export function Footer() {
             <Link href="/" className="inline-flex" aria-label={site.name}>
               <Image
                 src={site.logos.stackedLight.src}
-                alt=""
+                alt={site.logos.stackedLight.alt}
                 width={site.logos.stackedLight.width}
                 height={site.logos.stackedLight.height}
                 className="h-24 w-auto object-contain sm:h-28"

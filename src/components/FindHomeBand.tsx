@@ -7,7 +7,7 @@ import { ButtonLink } from "./Button";
 
 const designsPhoto = {
   src: "/images/home-designs/ready-to-build.jpg",
-  alt: "A Pine Hill home as a line drawing beside the finished exterior",
+  alt: "A Pine Hill Building Co. home as a line drawing beside the finished exterior",
 };
 
 export function FindHomeBand() {
@@ -20,7 +20,7 @@ export function FindHomeBand() {
     <section className="relative overflow-hidden py-12 sm:py-16 lg:py-20" aria-labelledby="find-home-heading">
       <Image
         src={photo.src}
-        alt=""
+        alt={photo.alt}
         fill
         sizes="100vw"
         aria-hidden

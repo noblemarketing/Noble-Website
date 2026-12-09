@@ -1,5 +1,21 @@
 import Image from "next/image";
 
+function watermarkAlt(src: string) {
+  if (src.includes("floor-plan") || src.includes("floor")) {
+    return "Floor plan drawing of a Pine Hill Building Co. home";
+  }
+  if (src.includes("elevation-front")) {
+    return "Front elevation drawing of a Pine Hill Building Co. home";
+  }
+  if (src.includes("elevation-right") || src.includes("elevation")) {
+    return "Side elevation drawing of a Pine Hill Building Co. home";
+  }
+  if (src.includes("office-sketch")) {
+    return "Line drawing of the Pine Hill Building Co. office";
+  }
+  return "Architectural drawing of a Pine Hill Building Co. home";
+}
+
 export function PlanWatermark({
   src,
   className = "right-6 top-8",
@@ -23,7 +39,7 @@ export function PlanWatermark({
       >
         <Image
           src={src}
-          alt=""
+          alt={watermarkAlt(src)}
           fill
           sizes="100vw"
           className={`object-contain ${objectAlign} opacity-10 ${imageClassName}`}
@@ -40,7 +56,7 @@ export function PlanWatermark({
   return (
     <Image
       src={src}
-      alt=""
+      alt={watermarkAlt(src)}
       width={1024}
       height={512}
       aria-hidden

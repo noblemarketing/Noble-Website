@@ -32,25 +32,25 @@ export const site = {
   logos: {
     wordmarkDark: {
       src: "/images/logos/wordmark-dark.png",
-      alt: "Pine Hill Building Co.",
+      alt: "Pine Hill Building Co. wordmark",
       width: 628,
       height: 157,
     },
     wordmarkLight: {
       src: "/images/logos/wordmark-light.png",
-      alt: "Pine Hill Building Co.",
+      alt: "Pine Hill Building Co. wordmark",
       width: 628,
       height: 157,
     },
     stackedLight: {
       src: "/images/logos/stacked-light.png",
-      alt: "Pine Hill Building Co.",
+      alt: "Pine Hill Building Co. stacked logo",
       width: 616,
       height: 616,
     },
     stackedDark: {
       src: "/images/logos/stacked-dark.png",
-      alt: "Pine Hill Building Co.",
+      alt: "Pine Hill Building Co. stacked logo",
       width: 616,
       height: 616,
     },

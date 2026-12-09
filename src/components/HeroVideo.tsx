@@ -5,9 +5,11 @@ import { useEffect, useRef } from "react";
 export function HeroVideo({
   src,
   poster,
+  label = "Kitchen interior of a Pine Hill Building Co. home",
 }: {
   src: string;
   poster: string;
+  label?: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -41,7 +43,8 @@ export function HeroVideo({
         playsInline
         preload="auto"
         poster={poster}
-        aria-hidden
+        title={label}
+        aria-label={label}
       >
         <source src={src} type="video/mp4" />
       </video>

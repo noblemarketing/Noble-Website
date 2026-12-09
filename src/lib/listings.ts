@@ -48,35 +48,35 @@ function room(
 }
 
 const balsamGallery: GalleryRoom[] = [
-  room("exterior", "Exterior", photo("2-web-or-mls-BSV-2-1024x683.jpeg", "Front exterior of 3 Balsam Lane", 1024, 683, "Front exterior"), [
-    photo("2-web-or-mls-BSV-2-1024x683.jpeg", "Front exterior of 3 Balsam Lane", 1024, 683, "Front exterior"),
-    photo("4-web-or-mls-BSV-4-1024x679.jpeg", "Covered entry at 3 Balsam Lane", 1024, 679, "Entry"),
-    photo("8-web-or-mls-BSV-8-1024x682.jpeg", "Rear covered patio at 3 Balsam Lane", 1024, 682, "Rear patio"),
-    photo("9-web-or-mls-BSV-9-1024x682.jpeg", "Side exterior of 3 Balsam Lane", 1024, 682, "Side exterior"),
-    photo("10-web-or-mls-BSV-10-1024x680.jpg", "Covered patio with sliding doors at 3 Balsam Lane", 1024, 680, "Covered patio"),
+  room("exterior", "Exterior", photo("2-web-or-mls-BSV-2-1024x683.jpeg", "Front exterior of 3 Balsam Lane by Pine Hill Building Co.", 1024, 683, "Front exterior"), [
+    photo("2-web-or-mls-BSV-2-1024x683.jpeg", "Front exterior of 3 Balsam Lane by Pine Hill Building Co.", 1024, 683, "Front exterior"),
+    photo("4-web-or-mls-BSV-4-1024x679.jpeg", "Covered entry at 3 Balsam Lane by Pine Hill Building Co.", 1024, 679, "Entry"),
+    photo("8-web-or-mls-BSV-8-1024x682.jpeg", "Rear covered patio at 3 Balsam Lane by Pine Hill Building Co.", 1024, 682, "Rear patio"),
+    photo("9-web-or-mls-BSV-9-1024x682.jpeg", "Side exterior of 3 Balsam Lane by Pine Hill Building Co.", 1024, 682, "Side exterior"),
+    photo("10-web-or-mls-BSV-10-1024x680.jpg", "Covered patio with sliding doors at 3 Balsam Lane by Pine Hill Building Co.", 1024, 680, "Covered patio"),
   ]),
-  room("kitchen", "Kitchen", photo("35-web-or-mls-BSV-35-1024x683.jpg", "Kitchen island at 3 Balsam Lane", 1024, 683, "Kitchen"), [
-    photo("35-web-or-mls-BSV-35-1024x683.jpg", "Kitchen island at 3 Balsam Lane", 1024, 683, "Kitchen"),
-    photo("31-web-or-mls-BSV-31-1024x683.jpg", "Kitchen sink and range at 3 Balsam Lane", 1024, 683, "Range"),
-    photo("41-web-or-mls-BSV-41-1024x683.jpg", "Kitchen opening to the covered patio", 1024, 683, "Kitchen to patio"),
-    photo("45-web-or-mls-BSV-45-1024x683.jpg", "Scullery and pantry at 3 Balsam Lane", 1024, 683, "Scullery"),
+  room("kitchen", "Kitchen", photo("35-web-or-mls-BSV-35-1024x683.jpg", "Kitchen island at 3 Balsam Lane by Pine Hill Building Co.", 1024, 683, "Kitchen"), [
+    photo("35-web-or-mls-BSV-35-1024x683.jpg", "Kitchen island at 3 Balsam Lane by Pine Hill Building Co.", 1024, 683, "Kitchen"),
+    photo("31-web-or-mls-BSV-31-1024x683.jpg", "Kitchen sink and range at 3 Balsam Lane by Pine Hill Building Co.", 1024, 683, "Range"),
+    photo("41-web-or-mls-BSV-41-1024x683.jpg", "Kitchen opening to the covered patio by Pine Hill Building Co.", 1024, 683, "Kitchen to patio"),
+    photo("45-web-or-mls-BSV-45-1024x683.jpg", "Scullery and pantry at 3 Balsam Lane by Pine Hill Building Co.", 1024, 683, "Scullery"),
   ]),
-  room("living", "Living", photo("21-web-or-mls-BSV-21-1024x683.jpg", "Family room and kitchen at 3 Balsam Lane", 1024, 683, "Family room"), [
-    photo("21-web-or-mls-BSV-21-1024x683.jpg", "Family room looking to the kitchen", 1024, 683, "Family room"),
-    photo("25-web-or-mls-BSV-25-1024x683.jpg", "Family room fireplace at 3 Balsam Lane", 1024, 683, "Fireplace"),
-    photo("15-web-or-mls-BSV-15-1024x683.jpg", "Foyer opening toward the family room", 1024, 683, "Toward family room"),
-    photo("11-web-or-mls-BSV-11-1024x683.jpg", "Foyer at 3 Balsam Lane", 1024, 683, "Foyer"),
-    photo("58-web-or-mls-BSV-58-1024x683.jpg", "Stair hall at 3 Balsam Lane", 1024, 683, "Stair hall"),
+  room("living", "Living", photo("21-web-or-mls-BSV-21-1024x683.jpg", "Family room and kitchen at 3 Balsam Lane by Pine Hill Building Co.", 1024, 683, "Family room"), [
+    photo("21-web-or-mls-BSV-21-1024x683.jpg", "Family room looking to the kitchen by Pine Hill Building Co.", 1024, 683, "Family room"),
+    photo("25-web-or-mls-BSV-25-1024x683.jpg", "Family room fireplace at 3 Balsam Lane by Pine Hill Building Co.", 1024, 683, "Fireplace"),
+    photo("15-web-or-mls-BSV-15-1024x683.jpg", "Foyer opening toward the family room by Pine Hill Building Co.", 1024, 683, "Toward family room"),
+    photo("11-web-or-mls-BSV-11-1024x683.jpg", "Foyer at 3 Balsam Lane by Pine Hill Building Co.", 1024, 683, "Foyer"),
+    photo("58-web-or-mls-BSV-58-1024x683.jpg", "Stair hall at 3 Balsam Lane by Pine Hill Building Co.", 1024, 683, "Stair hall"),
   ]),
-  room("primary", "Primary suite", photo("79-web-or-mls-BSV-79-1024x683.jpg", "Owner bath at 3 Balsam Lane", 1024, 683, "Owner bath"), [
-    photo("79-web-or-mls-BSV-79-1024x683.jpg", "Owner bath at 3 Balsam Lane", 1024, 683, "Owner bath"),
-    photo("72-web-or-mls-BSV-72-1024x683.jpg", "Owner bedroom at 3 Balsam Lane", 1024, 683, "Owner bedroom"),
-    photo("primary-WIC-1024x683.jpg", "Owner walk-in closet at 3 Balsam Lane", 1024, 683, "Walk-in closet"),
+  room("primary", "Primary suite", photo("79-web-or-mls-BSV-79-1024x683.jpg", "Owner bath at 3 Balsam Lane by Pine Hill Building Co.", 1024, 683, "Owner bath"), [
+    photo("79-web-or-mls-BSV-79-1024x683.jpg", "Owner bath at 3 Balsam Lane by Pine Hill Building Co.", 1024, 683, "Owner bath"),
+    photo("72-web-or-mls-BSV-72-1024x683.jpg", "Owner bedroom at 3 Balsam Lane by Pine Hill Building Co.", 1024, 683, "Owner bedroom"),
+    photo("primary-WIC-1024x683.jpg", "Owner walk-in closet at 3 Balsam Lane by Pine Hill Building Co.", 1024, 683, "Walk-in closet"),
   ]),
-  room("outdoor", "Outdoor", photo("8-web-or-mls-BSV-8-1024x682.jpeg", "Rear covered patio at 3 Balsam Lane", 1024, 682, "Rear patio"), [
-    photo("8-web-or-mls-BSV-8-1024x682.jpeg", "Rear covered patio at 3 Balsam Lane", 1024, 682, "Rear patio"),
-    photo("10-web-or-mls-BSV-10-1024x680.jpg", "Covered patio with farm views", 1024, 680, "Covered patio"),
-    photo("6-web-or-mls-BSV-6-1024x683.jpeg", "Preserved farmland behind 3 Balsam Lane", 1024, 683, "Farm views"),
+  room("outdoor", "Outdoor", photo("8-web-or-mls-BSV-8-1024x682.jpeg", "Rear covered patio at 3 Balsam Lane by Pine Hill Building Co.", 1024, 682, "Rear patio"), [
+    photo("8-web-or-mls-BSV-8-1024x682.jpeg", "Rear covered patio at 3 Balsam Lane by Pine Hill Building Co.", 1024, 682, "Rear patio"),
+    photo("10-web-or-mls-BSV-10-1024x680.jpg", "Covered patio with farm views by Pine Hill Building Co.", 1024, 680, "Covered patio"),
+    photo("6-web-or-mls-BSV-6-1024x683.jpeg", "Preserved farmland behind 3 Balsam Lane by Pine Hill Building Co.", 1024, 683, "Farm views"),
   ]),
 ];
 
@@ -100,14 +100,14 @@ export const listingDetails: Record<string, ListingDetails> = {
     plans: [
       {
         src: "/images/homes/3-balsam-lane/first-floor.png",
-        alt: "First floor plan of The Charlotte at 3 Balsam Lane",
+        alt: "First floor plan of The Charlotte at 3 Balsam Lane by Pine Hill Building Co.",
         label: "First floor · 1,709 sqft · 10' ceilings",
         width: 1186,
         height: 1186,
       },
       {
         src: "/images/homes/3-balsam-lane/second-floor.png",
-        alt: "Second floor plan of The Charlotte at 3 Balsam Lane",
+        alt: "Second floor plan of The Charlotte at 3 Balsam Lane by Pine Hill Building Co.",
         label: "Second floor · 1,570 sqft · 9' ceilings",
         width: 1186,
         height: 1186,

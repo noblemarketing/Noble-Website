@@ -82,7 +82,7 @@ export const communities: Community[] = [
     summary: "Lititz, PA. Homes from $850k and up.",
     photo: {
       src: img("2026/01/Wilmington-final-rendering-600x456.jpg"),
-      alt: "Home rendering at Balsam Lane in Lititz, Pennsylvania",
+      alt: "Pine Hill Building Co. home rendering at Balsam Lane in Lititz, Pennsylvania",
       width: 600,
       height: 456,
     },
@@ -95,7 +95,7 @@ export const communities: Community[] = [
     summary: "Lancaster, PA. $1.5M+ for lot and home.",
     photo: {
       src: img("2025/11/HS-003-Rendering-website-600x338.jpg"),
-      alt: "Home rendering at Hunsicker Road in Lancaster, Pennsylvania",
+      alt: "Pine Hill Building Co. home rendering at Hunsicker Road in Lancaster, Pennsylvania",
       width: 600,
       height: 338,
     },
@@ -108,7 +108,7 @@ export const communities: Community[] = [
     summary: "Lititz, PA. Homes from $800k+.",
     photo: {
       src: img("2025/11/519-Cedar-Ave-600x456.jpg"),
-      alt: "Pine Hill home at Jamesfield in Lititz, Pennsylvania",
+      alt: "Pine Hill Building Co. home at Jamesfield in Lititz, Pennsylvania",
       width: 600,
       height: 456,
     },
@@ -121,7 +121,7 @@ export const communities: Community[] = [
     summary: "Lebanon, PA. Homes from the upper $600ks.",
     photo: {
       src: img("2023/08/Charlotte-rendering-e1727795765127-600x456.jpg"),
-      alt: "Charlotte plan rendering at Pinebrooke in Lebanon, Pennsylvania",
+      alt: "Pine Hill Building Co. Charlotte plan rendering at Pinebrooke in Lebanon, Pennsylvania",
       width: 600,
       height: 456,
     },
@@ -134,7 +134,7 @@ export const communities: Community[] = [
     summary: "Lebanon, PA.",
     photo: {
       src: img("2025/09/Hartsville-preliminary-rendering-600x455.jpg"),
-      alt: "Hartsville rendering at The Cliffs at Iron Valley in Lebanon, Pennsylvania",
+      alt: "Pine Hill Building Co. Hartsville rendering at The Cliffs at Iron Valley in Lebanon, Pennsylvania",
       width: 600,
       height: 455,
     },
@@ -148,7 +148,7 @@ export const communities: Community[] = [
     summary: "Mechanicsburg, PA.",
     photo: {
       src: img("2024/03/8-Sailfish-Final-Rendering-600x456.jpg"),
-      alt: "8 Sailfish plan rendering for Cumberland County homesites",
+      alt: "Pine Hill Building Co. 8 Sailfish plan rendering for Cumberland County homesites",
       width: 600,
       height: 456,
     },
@@ -198,7 +198,7 @@ export const homes: Home[] = [
     communitySlug: "balsam-lane",
     photo: {
       src: img("2026/01/2-web-or-mls-BSV-2-1024x683.jpeg"),
-      alt: "The Charlotte at 3 Balsam Lane, Lititz, PA",
+      alt: "The Charlotte by Pine Hill Building Co. at 3 Balsam Lane, Lititz, PA",
       width: 1024,
       height: 683,
     },
@@ -218,7 +218,7 @@ export const homes: Home[] = [
     communitySlug: "hunsicker-road",
     photo: {
       src: img("2026/01/006-Vincent-Morgan-RE-Media_1225-Hunsicker-Rd-006-600x400.jpg"),
-      alt: "The Charleston II at 1225 Hunsicker Road, Lancaster, PA",
+      alt: "The Charleston II by Pine Hill Building Co. at 1225 Hunsicker Road, Lancaster, PA",
       width: 600,
       height: 400,
     },
@@ -238,7 +238,7 @@ export const homes: Home[] = [
     communitySlug: "hunsicker-road",
     photo: {
       src: img("2025/11/HS-003-Rendering-website-600x338.jpg"),
-      alt: "The Palisade at 1233 Hunsicker Road, Lancaster, PA",
+      alt: "The Palisade by Pine Hill Building Co. at 1233 Hunsicker Road, Lancaster, PA",
       width: 600,
       height: 338,
     },
@@ -259,7 +259,7 @@ export const homes: Home[] = [
     openHouse: "Open house Saturday & Sunday 12–4pm",
     photo: {
       src: img("2026/06/JF-100-Front-Elevation-website-size-600x351.jpg"),
-      alt: "The Charleston II at 401 Jamesfield Drive, Lititz, PA",
+      alt: "The Charleston II by Pine Hill Building Co. at 401 Jamesfield Drive, Lititz, PA",
       width: 600,
       height: 351,
     },
@@ -280,7 +280,7 @@ export const homes: Home[] = [
     openHouse: "Open house Saturday & Sunday 12–4",
     photo: {
       src: img("2026/05/Charlotte-JF-092-600x456.jpg"),
-      alt: "The Charlotte at 433 Jamesfield Drive, Lititz, PA",
+      alt: "The Charlotte by Pine Hill Building Co. at 433 Jamesfield Drive, Lititz, PA",
       width: 600,
       height: 456,
     },
@@ -300,7 +300,7 @@ export const homes: Home[] = [
     communitySlug: null,
     photo: {
       src: img("2024/02/website-1-600x403.jpg"),
-      alt: "The Ashburn at 836 Wheatfield Lane, Lebanon, PA",
+      alt: "The Ashburn by Pine Hill Building Co. at 836 Wheatfield Lane, Lebanon, PA",
       width: 600,
       height: 403,
     },
@@ -321,7 +321,7 @@ export const homes: Home[] = [
     openHouse: "Open house Saturday & Sunday 12–4",
     photo: {
       src: img("2025/06/Front-mAIN-600x544.jpg"),
-      alt: "The Charlotte at 837 Wheatfield Lane, Lebanon, PA",
+      alt: "The Charlotte by Pine Hill Building Co. at 837 Wheatfield Lane, Lebanon, PA",
       width: 600,
       height: 544,
     },
@@ -341,7 +341,7 @@ export const homes: Home[] = [
     communitySlug: null,
     photo: {
       src: img("2024/02/Front-of-home-600x400.jpg"),
-      alt: "The Breckenridge at 840 Wheatfield Lane, Lebanon, PA",
+      alt: "The Breckenridge by Pine Hill Building Co. at 840 Wheatfield Lane, Lebanon, PA",
       width: 600,
       height: 400,
     },
@@ -362,7 +362,7 @@ export const homes: Home[] = [
     openHouse: "Open house Sunday 1–3pm",
     photo: {
       src: img("2025/11/CL-003-Raleigh-5-7-2026-600x451.png"),
-      alt: "The Raleigh at 407 Cannon Way, Lebanon, PA",
+      alt: "The Raleigh by Pine Hill Building Co. at 407 Cannon Way, Lebanon, PA",
       width: 600,
       height: 451,
     },
@@ -383,7 +383,7 @@ export const homes: Home[] = [
     openHouse: "Open house Sunday 1–3pm",
     photo: {
       src: img("2026/03/12-web-or-mls-BSV-12-600x400.jpeg"),
-      alt: "The Westbrooke at 421 Cannon Way, Lebanon, PA",
+      alt: "The Westbrooke by Pine Hill Building Co. at 421 Cannon Way, Lebanon, PA",
       width: 600,
       height: 400,
     },
@@ -829,6 +829,7 @@ export const heroPhoto = {
 export const heroVideo = {
   src: "/videos/hero.mp4?v=2",
   poster: "/images/homepage/hero-poster.jpg?v=2",
+  alt: "Kitchen interior of a Pine Hill Building Co. home",
 };
 
 export const introPhoto = {
@@ -840,7 +841,7 @@ export const introPhoto = {
 
 export const landPhoto = {
   src: img("2023/09/1014-Valley-Crossing-Dr-Exterior-website-1600x860.jpg"),
-  alt: "Pine Hill home exterior along a landscaped lot",
+  alt: "Pine Hill Building Co. home exterior along a landscaped lot",
   width: 1600,
   height: 860,
 };
@@ -927,26 +928,26 @@ export const personalOptionsPage = {
   selections: [
     {
       src: img("2020/09/LB-060-Aspen-1024x683.jpg"),
-      alt: "Bathroom finishes in a Pine Hill home",
+      alt: "Bathroom finishes in a Pine Hill Building Co. home",
       width: 1024,
       height: 683,
     },
     {
       src: "/images/homepage/pine-hill-living.jpg?v=2",
-      alt: "Living finishes in a Pine Hill home",
+      alt: "Living finishes in a Pine Hill Building Co. home",
       width: 5808,
       height: 3872,
     },
     {
       src: img("2020/09/SL-029-Aspen-Kitchen-1-1024x683.jpg"),
-      alt: "Kitchen finishes in a Pine Hill home",
+      alt: "Kitchen finishes in a Pine Hill Building Co. home",
       width: 1024,
       height: 683,
     },
   ],
   lifestylePhoto: {
     src: "/images/home-designs/hero.jpg",
-    alt: "Reviewing finishes and a home design at the kitchen island",
+    alt: "Reviewing finishes and a home design at the kitchen island in a Pine Hill Building Co. home",
     width: 1600,
     height: 900,
   },
@@ -1082,19 +1083,19 @@ type Photo = Home["photo"];
 const homeHoverPhotos: Partial<Record<string, Photo>> = {
   "3-balsam-lane": {
     src: img("2026/01/3-web-or-mls-BSV-3-600x400.jpeg"),
-    alt: "Another view of 3 Balsam Lane, Lititz, PA",
+    alt: "Second exterior of a Pine Hill Building Co. home at 3 Balsam Lane, Lititz, PA",
     width: 600,
     height: 400,
   },
   "1225-hunsicker-rd": {
     src: img("2026/01/001-Vincent-Morgan-RE-Media_1225-Hunsicker-Rd-001-600x400.jpg"),
-    alt: "Another view of 1225 Hunsicker Road, Lancaster, PA",
+    alt: "Second exterior of a Pine Hill Building Co. home at 1225 Hunsicker Road, Lancaster, PA",
     width: 600,
     height: 400,
   },
   "421-cannon-way": {
     src: img("2026/03/13-web-or-mls-BSV-13-600x400.jpeg"),
-    alt: "Another view of 421 Cannon Way, Lebanon, PA",
+    alt: "Second exterior of a Pine Hill Building Co. home at 421 Cannon Way, Lebanon, PA",
     width: 600,
     height: 400,
   },
@@ -1107,7 +1108,7 @@ export function homeHoverPhoto(home: Home): Photo | null {
   if (design && design.photo.src !== home.photo.src) {
     return {
       ...design.photo,
-      alt: `Another view of ${home.address}`,
+      alt: `Second exterior of a Pine Hill Building Co. home at ${home.address}`,
     };
   }
   return null;
