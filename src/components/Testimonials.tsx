@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PlanWatermark } from "@/components/PlanWatermark";
 import { planWatermarks, type Review } from "@/lib/data";
+
+const FADE_MS = 500;
 
 function splitAttribution(attribution: string) {
   const dash = attribution.split(" — ");
@@ -14,6 +16,12 @@ function splitAttribution(attribution: string) {
     return { name: attribution.slice(0, comma).trim(), detail: attribution.slice(comma + 2).trim() };
   }
   return { name: attribution, detail: "" };
+}
+
+function fadeClass(active: boolean) {
+  return `col-start-1 row-start-1 transition-opacity duration-500 ease-in-out motion-reduce:transition-none ${
+    active ? "relative z-10 opacity-100" : "pointer-events-none opacity-0"
+  }`;
 }
 
 function Arrow({ dir }: { dir: "left" | "right" }) {
@@ -31,10 +39,29 @@ function Arrow({ dir }: { dir: "left" | "right" }) {
 
 export function Testimonials({ reviews }: { reviews: Review[] }) {
   const [index, setIndex] = useState(0);
+  const [shown, setShown] = useState(true);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timer.current) clearTimeout(timer.current);
+    };
+  }, []);
+
   if (!reviews.length) return null;
 
-  const prev = () => setIndex((current) => (current + reviews.length - 1) % reviews.length);
-  const next = () => setIndex((current) => (current + 1) % reviews.length);
+  const go = (nextIndex: number) => {
+    if (!shown || nextIndex === index) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setShown(false);
+    timer.current = setTimeout(() => {
+      setIndex(nextIndex);
+      setShown(true);
+    }, reduced ? 0 : FADE_MS);
+  };
+
+  const prev = () => go((index + reviews.length - 1) % reviews.length);
+  const next = () => go((index + 1) % reviews.length);
 
   return (
     <section className="relative overflow-hidden bg-linen py-20 sm:py-28 lg:py-32">
@@ -53,8 +80,8 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
           {reviews.map((review, i) => (
             <blockquote
               key={review.attribution}
-              className={`col-start-1 row-start-1 ${i === index ? "" : "invisible"}`}
-              aria-hidden={i !== index}
+              className={fadeClass(shown && i === index)}
+              aria-hidden={!shown || i !== index}
             >
               <p className="font-serif text-xl leading-relaxed text-primary sm:text-2xl lg:text-[1.75rem] lg:leading-snug">
                 {review.quote}
@@ -68,10 +95,8 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
             return (
               <p
                 key={review.attribution}
-                className={`col-start-1 row-start-1 text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-gold sm:text-[0.7rem] ${
-                  i === index ? "" : "invisible"
-                }`}
-                aria-hidden={i !== index}
+                className={`${fadeClass(shown && i === index)} text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-gold sm:text-[0.7rem]`}
+                aria-hidden={!shown || i !== index}
               >
                 {name}
                 {detail ? ` — ${detail}` : ""}
