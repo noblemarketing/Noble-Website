@@ -853,10 +853,10 @@ export const differencePhoto = {
 };
 
 export const aboutBandPhoto = {
-  src: "/images/homepage/pine-hill-living.jpg",
+  src: "/images/homepage/pine-hill-living.jpg?v=2",
   alt: "Living room with arched bookcases, fireplace, and timber beams in a Pine Hill Building Co. home",
-  width: 1024,
-  height: 683,
+  width: 5808,
+  height: 3872,
 };
 
 export const aboutBandCopy = {
@@ -932,10 +932,10 @@ export const personalOptionsPage = {
       height: 683,
     },
     {
-      src: "/images/homepage/pine-hill-living.jpg",
+      src: "/images/homepage/pine-hill-living.jpg?v=2",
       alt: "Living finishes in a Pine Hill home",
-      width: 1024,
-      height: 683,
+      width: 5808,
+      height: 3872,
     },
     {
       src: img("2020/09/SL-029-Aspen-Kitchen-1-1024x683.jpg"),
