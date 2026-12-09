@@ -43,7 +43,7 @@ export function GalleryGrid({
 
   return (
     <>
-      <ul className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 lg:grid-cols-3">
+      <ul className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-3">
         {photos.map((photo, photoIndex) => (
           <li key={`${photo.src}-${photoIndex}`}>
             <button
