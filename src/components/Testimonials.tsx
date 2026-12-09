@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { PlanWatermark } from "@/components/PlanWatermark";
-import { planWatermarks, type Review } from "@/lib/data";
+import type { Review } from "@/lib/data";
 
 const FADE_MS = 500;
 
@@ -66,11 +66,11 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
   return (
     <section className="relative overflow-hidden bg-linen py-20 sm:py-28 lg:py-32">
       <PlanWatermark
-        src={planWatermarks.front}
+        src="/images/about/office-sketch.png"
         size="section"
         align="center"
         className="inset-0"
-        imageClassName="!opacity-[0.13] scale-[1.15]"
+        imageClassName="origin-center scale-90 !opacity-25"
       />
       <div className="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-8">
         <h2 className="text-[0.7rem] font-semibold uppercase tracking-[0.35em] text-gold sm:text-[0.75rem]">

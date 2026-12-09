@@ -3,7 +3,7 @@ import { InspirationGallery } from "@/components/InspirationGallery";
 import { MonogramBar } from "@/components/MonogramBar";
 import { PlanWatermark } from "@/components/PlanWatermark";
 import { Testimonials } from "@/components/Testimonials";
-import { aboutPage, aboutTeam, reviews } from "@/lib/data";
+import { aboutPage, aboutTeam, planWatermarks, reviews } from "@/lib/data";
 
 export const metadata = { title: "About Us" };
 
@@ -49,11 +49,11 @@ export default function AboutPage() {
 
       <section className="relative overflow-hidden bg-linen py-16 sm:py-24">
         <PlanWatermark
-          src="/images/about/office-sketch.png"
+          src={planWatermarks.front}
           size="section"
           align="center"
           className="inset-0"
-          imageClassName="origin-center scale-90 !opacity-25"
+          imageClassName="!opacity-[0.13] scale-[1.15]"
         />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex gap-5 sm:gap-6">
