@@ -44,7 +44,7 @@ export function ProcessSteps({ heading, steps }: { heading: string; steps: Proce
         <div role="tablist" aria-label={heading}>
           <div className="sm:hidden">
             <p className="text-center font-serif text-3xl text-primary">{current.navLabel}</p>
-            <div className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2">
+            <div className="mt-5 flex flex-wrap justify-center gap-x-4 gap-y-2 px-1">
               {steps.map((step, index) =>
                 index === active ? null : (
                   <TabButton
@@ -59,8 +59,8 @@ export function ProcessSteps({ heading, steps }: { heading: string; steps: Proce
           </div>
 
           <div className="relative hidden min-h-[4.75rem] sm:block lg:min-h-[5.25rem]">
-            <div className="flex items-start justify-between gap-8">
-              <div className="flex max-w-[28%] flex-wrap content-start gap-x-5 gap-y-2">
+            <div className="flex items-center justify-between gap-6">
+              <div className="flex max-w-[36%] flex-wrap content-center items-center gap-x-5 gap-y-1">
                 {before.map((step, index) => (
                   <TabButton
                     key={step.title}
@@ -70,7 +70,7 @@ export function ProcessSteps({ heading, steps }: { heading: string; steps: Proce
                   />
                 ))}
               </div>
-              <div className="flex max-w-[28%] flex-wrap content-start justify-end gap-x-5 gap-y-2">
+              <div className="flex max-w-[36%] flex-wrap content-center items-center justify-end gap-x-5 gap-y-1">
                 {after.map((step, index) => (
                   <TabButton
                     key={step.title}
@@ -86,7 +86,7 @@ export function ProcessSteps({ heading, steps }: { heading: string; steps: Proce
               id={`process-tab-${active}`}
               aria-selected
               aria-controls="process-panel"
-              className="pointer-events-none absolute left-1/2 top-0 max-w-[42%] -translate-x-1/2 text-center font-serif text-4xl text-primary lg:text-[2.75rem]"
+              className="pointer-events-none absolute left-1/2 top-1/2 max-w-[40%] -translate-x-1/2 -translate-y-1/2 text-center font-serif text-4xl text-primary lg:text-[2.75rem]"
             >
               {current.navLabel}
             </p>
@@ -108,7 +108,7 @@ export function ProcessSteps({ heading, steps }: { heading: string; steps: Proce
             {photos.map((photo) => (
               <div
                 key={photo.src}
-                className="relative aspect-[4/5] overflow-hidden border border-walnut/20 bg-surface"
+                className="relative aspect-[4/5] overflow-hidden border border-walnut/30 bg-surface"
               >
                 <Image
                   src={photo.src}
