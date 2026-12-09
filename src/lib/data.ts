@@ -953,6 +953,61 @@ export const aboutPage = {
   },
 };
 
+export const personalOptionsPage = {
+  heroLeft: {
+    src: img("2020/09/SL-029-Aspen-Kitchen-1-1024x683.jpg"),
+    alt: "Kitchen in a Pine Hill Building Co. home",
+    width: 1024,
+    height: 683,
+  },
+  titlePhoto: {
+    src: img("2020/09/Foyer-2-1024x1536.jpg"),
+    alt: "Foyer in a Pine Hill Building Co. home",
+    width: 1024,
+    height: 1536,
+  },
+  headline: "[placeholder] The details that make it yours.",
+  body: "[placeholder] This page is for Pine Hill homeowners choosing finishes — cabinets, counters, flooring, tile, and fixtures — with Nicole and the team.",
+  cta: "Talk with Nicole",
+  href: "/contact/",
+  bandPhoto: {
+    src: img("2020/09/Family-Room-1-1024x683.jpg"),
+    alt: "Family room in a Pine Hill Building Co. home",
+    width: 1024,
+    height: 683,
+  },
+  selectionsLabel: "Selections",
+  selectionsCaption: "[placeholder] Kitchens, baths, and living",
+  selections: [
+    {
+      src: img("2020/09/LB-060-Aspen-1024x683.jpg"),
+      alt: "Bathroom finishes in a Pine Hill home",
+      width: 1024,
+      height: 683,
+    },
+    {
+      src: "/images/homepage/pine-hill-living.jpg",
+      alt: "Living finishes in a Pine Hill home",
+      width: 1024,
+      height: 683,
+    },
+    {
+      src: img("2020/09/SL-029-Aspen-Kitchen-1-1024x683.jpg"),
+      alt: "Kitchen finishes in a Pine Hill home",
+      width: 1024,
+      height: 683,
+    },
+  ],
+  lifestylePhoto: {
+    src: "/images/home-designs/hero.jpg",
+    alt: "Reviewing finishes and a home design at the kitchen island",
+    width: 1600,
+    height: 900,
+  },
+  quote: "Mike Garman construction is extremely sound with the finish work very well done.",
+  attribution: "Mark Collins — homeowner",
+};
+
 export const findHomeBand = {
   headline: "Ready to find your home?",
   body: "Not sure which one fits? Let's talk it through. Sometimes the right plan is two of them, combined.",
