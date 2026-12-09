@@ -36,16 +36,21 @@ export function InstagramFeed() {
   const profile = instagramProfile;
 
   return (
-    <section className="relative min-h-[42rem] overflow-hidden sm:min-h-[50rem] lg:min-h-[62rem]" aria-labelledby="instagram-feed-heading">
-      <Image
-        src={aboutBandPhoto.src}
-        alt={aboutBandPhoto.alt}
-        fill
-        sizes="100vw"
-        className="object-cover object-center"
-      />
-      <div className="relative z-10 mx-auto flex min-h-[42rem] max-w-7xl items-end justify-end px-4 py-12 sm:min-h-[50rem] sm:px-6 lg:min-h-[62rem] lg:items-center lg:px-10 lg:py-16">
-        <div className="w-full max-w-[23.5rem] bg-linen/45 p-4 shadow-[0_20px_50px_color-mix(in_srgb,var(--color-walnut)_18%,transparent)] backdrop-blur-md sm:p-5">
+    <section className="relative overflow-hidden" aria-labelledby="instagram-feed-heading">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <div className="absolute -inset-[12%] blur-xl">
+          <Image
+            src={aboutBandPhoto.src}
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </div>
+        <div className="absolute inset-0 bg-walnut/25" />
+      </div>
+      <div className="relative z-10 mx-auto flex max-w-7xl justify-end px-4 py-10 sm:px-6 sm:py-12 lg:px-10 lg:py-14">
+        <div className="w-full max-w-[23.5rem] bg-linen/40 p-4 shadow-[0_20px_50px_color-mix(in_srgb,var(--color-walnut)_18%,transparent)] backdrop-blur-md sm:p-5">
           <div className="flex items-start gap-4">
             <a href={profile.href} className="shrink-0" target="_blank" rel="noreferrer">
               <span className="block overflow-hidden rounded-full ring-2 ring-gold/90 ring-offset-2 ring-offset-transparent">
