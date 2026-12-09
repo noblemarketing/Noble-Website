@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { InspirationGallery } from "@/components/InspirationGallery";
+import { PlanWatermark } from "@/components/PlanWatermark";
 import { Testimonials } from "@/components/Testimonials";
 import { aboutPage, aboutTeam, reviews } from "@/lib/data";
 
@@ -43,8 +44,15 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-linen py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden bg-linen py-16 sm:py-24">
+        <PlanWatermark
+          src="/images/about/office-sketch.png"
+          size="section"
+          align="center"
+          className="inset-0"
+          imageClassName="max-sm:object-top"
+        />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex gap-5 sm:gap-6">
             <span className="w-px shrink-0 self-stretch bg-gold" aria-hidden />
             <div className="min-w-0 flex-1">

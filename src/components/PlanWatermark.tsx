@@ -4,12 +4,18 @@ export function PlanWatermark({
   src,
   className = "right-6 top-8",
   size = "default",
+  align = "left",
+  imageClassName = "",
 }: {
   src: string;
   className?: string;
   size?: "default" | "mission" | "section";
+  align?: "left" | "center" | "right";
+  imageClassName?: string;
 }) {
   if (size === "section") {
+    const objectAlign =
+      align === "center" ? "object-center" : align === "right" ? "object-right" : "object-left";
     return (
       <div
         className={`pointer-events-none absolute z-0 overflow-hidden ${className}`}
@@ -20,7 +26,7 @@ export function PlanWatermark({
           alt=""
           fill
           sizes="100vw"
-          className="object-contain object-left opacity-10"
+          className={`object-contain ${objectAlign} opacity-10 ${imageClassName}`}
         />
       </div>
     );
