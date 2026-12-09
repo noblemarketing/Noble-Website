@@ -226,6 +226,7 @@ export function Header() {
   const isCommunitiesIndex = pathname === "/communities" || pathname === "/communities/";
   const isSoldHomesIndex = pathname === "/sold-homes" || pathname === "/sold-homes/";
   const isLandIndex = pathname === "/build-on-your-land" || pathname === "/build-on-your-land/";
+  const isProcessIndex = pathname === "/our-process" || pathname === "/our-process/";
   const isHomeListing = pathname.startsWith("/homes/");
   const overHero =
     (isHome ||
@@ -235,6 +236,7 @@ export function Header() {
       isCommunitiesIndex ||
       isSoldHomesIndex ||
       isLandIndex ||
+      isProcessIndex ||
       isHomeListing) &&
     !scrolled &&
     !menuOpen;
@@ -276,6 +278,7 @@ export function Header() {
       !isCommunitiesIndex &&
       !isSoldHomesIndex &&
       !isLandIndex &&
+      !isProcessIndex &&
       !isHomeListing ? (
         <div
           className={`h-[var(--nav-height-compact)] ${compact ? "" : "lg:h-[var(--nav-height-desktop)]"}`}

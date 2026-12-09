@@ -44,6 +44,7 @@ export type OurProcessPage = {
   };
   stepsHeading: string;
   steps: ProcessStep[];
+  homesImage: ProcessPhoto;
   faqEyebrow: string;
   faqHeading: string;
   faqIntro: string;
@@ -86,7 +87,7 @@ export const ourProcessFallback: OurProcessPage = {
       ),
     ],
   },
-  stepsHeading: "Five steps, side by side",
+  stepsHeading: "Our Process",
   steps: [
     {
       stepNumber: 1,
@@ -198,6 +199,12 @@ export const ourProcessFallback: OurProcessPage = {
       ],
     },
   ],
+  homesImage: {
+    src: "/images/new-homes/hero.jpg",
+    alt: "A completed Pine Hill Building Co. home with a front porch and lawn",
+    width: 5683,
+    height: 3789,
+  },
   faqEyebrow: "Questions",
   faqHeading: "Frequently asked questions",
   faqIntro: "Answers to what homeowners ask us most about building with Pine Hill.",
@@ -357,6 +364,7 @@ function mapPage(raw: Record<string, unknown>): OurProcessPage {
       body: (intro.body as PortableBlock[])?.length ? (intro.body as PortableBlock[]) : seed.intro.body,
     },
     stepsHeading: String(raw.stepsHeading || seed.stepsHeading),
+    homesImage: mapPhoto(raw.homesImage as SanityFigure, seed.homesImage),
     steps:
       steps.length > 0
         ? steps.map((step: Record<string, unknown>, index: number) => {
