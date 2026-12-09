@@ -48,9 +48,10 @@ export const instagramPreview = [
     href: "https://www.instagram.com/phbchomes/",
   },
   {
-    src: "/images/instagram/post-07.jpg",
-    alt: "Primary bath with a freestanding tub and walk-in closet in a Pine Hill Building Co. home",
-    href: "https://www.instagram.com/phbchomes/p/De_6y2UEi2k/",
+    src: "/images/social/holidays.jpg",
+    video: "/videos/social/holidays.mp4",
+    alt: "Interior of a Pine Hill Building Co. home with the line that you could be decorating this house for the holidays",
+    href: "https://www.instagram.com/phbchomes/",
   },
   {
     src: "/images/instagram/post-01.jpg",
