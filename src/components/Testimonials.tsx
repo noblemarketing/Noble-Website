@@ -35,8 +35,6 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
 
   const prev = () => setIndex((current) => (current + reviews.length - 1) % reviews.length);
   const next = () => setIndex((current) => (current + 1) % reviews.length);
-  const review = reviews[index];
-  const { name, detail } = splitAttribution(review.attribution);
 
   return (
     <section className="relative overflow-hidden bg-linen py-20 sm:py-28 lg:py-32">
@@ -51,15 +49,36 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
         <h2 className="text-[0.7rem] font-semibold uppercase tracking-[0.35em] text-gold sm:text-[0.75rem]">
           Testimonials
         </h2>
-        <blockquote aria-live="polite" className="mt-8 sm:mt-10">
-          <p className="font-serif text-xl leading-relaxed text-primary sm:text-2xl lg:text-[1.75rem] lg:leading-snug">
-            {review.quote}
-          </p>
-        </blockquote>
-        <p className="mt-8 text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-gold sm:mt-10 sm:text-[0.7rem]">
-          {name}
-          {detail ? ` — ${detail}` : ""}
-        </p>
+        <div className="mt-8 grid sm:mt-10">
+          {reviews.map((review, i) => (
+            <blockquote
+              key={review.attribution}
+              className={`col-start-1 row-start-1 ${i === index ? "" : "invisible"}`}
+              aria-hidden={i !== index}
+            >
+              <p className="font-serif text-xl leading-relaxed text-primary sm:text-2xl lg:text-[1.75rem] lg:leading-snug">
+                {review.quote}
+              </p>
+            </blockquote>
+          ))}
+        </div>
+        <div className="mt-8 grid sm:mt-10">
+          {reviews.map((review, i) => {
+            const { name, detail } = splitAttribution(review.attribution);
+            return (
+              <p
+                key={review.attribution}
+                className={`col-start-1 row-start-1 text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-gold sm:text-[0.7rem] ${
+                  i === index ? "" : "invisible"
+                }`}
+                aria-hidden={i !== index}
+              >
+                {name}
+                {detail ? ` — ${detail}` : ""}
+              </p>
+            );
+          })}
+        </div>
         {reviews.length > 1 ? (
           <div className="mt-8 flex items-center justify-center gap-1">
             <button
