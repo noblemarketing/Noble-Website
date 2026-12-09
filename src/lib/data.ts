@@ -1026,7 +1026,7 @@ export const landPage = {
   hero: {
     src: "/images/build-on-your-land/hero.jpg",
     alt: "Aerial view of Pine Hill Building Co. homes and open homesites along a neighborhood street",
-    width: 2400,
+    width: 1510,
     height: 1598,
   },
   body: [
