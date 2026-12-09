@@ -37,8 +37,9 @@ export const instagramPreview = [
     href: "https://www.instagram.com/phbchomes/p/De1q6jbkQPl/",
   },
   {
-    src: "/images/instagram/post-04.jpg",
-    alt: "Dining room with a round table, spindle chairs, and a circular chandelier in a Pine Hill Building Co. home",
+    src: "/images/social/never-basic.jpg",
+    video: "/videos/social/never-basic.mp4",
+    alt: "Montage of Pine Hill Building Co. homes with the line that a home should never feel basic",
     href: "https://www.instagram.com/phbchomes/",
   },
   {
