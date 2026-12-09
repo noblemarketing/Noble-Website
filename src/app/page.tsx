@@ -6,7 +6,7 @@ import { HeroVideo } from "@/components/HeroVideo";
 import { HomeSplash } from "@/components/HomeSplash";
 import { InspirationGallery } from "@/components/InspirationGallery";
 import { PlanWatermark } from "@/components/PlanWatermark";
-import { ReviewsRotator } from "@/components/ReviewsRotator";
+import { Testimonials } from "@/components/Testimonials";
 import { StatusBadge } from "@/components/StatusBadge";
 import {
   aboutBandCopy,
@@ -266,19 +266,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-surface py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center font-serif text-3xl text-primary sm:text-5xl">Reviews</h2>
-          <div className="mt-12">
-            <ReviewsRotator reviews={reviews} />
-          </div>
-          <div className="mt-12 flex justify-center">
-            <ButtonLink href="/reviews/" variant="secondary">
-              Read more reviews
-            </ButtonLink>
-          </div>
-        </div>
-      </section>
+      <Testimonials reviews={reviews} />
 
     </>
   );

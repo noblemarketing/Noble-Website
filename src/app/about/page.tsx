@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { InspirationGallery } from "@/components/InspirationGallery";
-import { aboutPage, aboutTeam } from "@/lib/data";
+import { Testimonials } from "@/components/Testimonials";
+import { aboutPage, aboutTeam, reviews } from "@/lib/data";
 
 export const metadata = { title: "About Us" };
 
@@ -79,6 +80,8 @@ export default function AboutPage() {
       </section>
 
       <InspirationGallery />
+
+      <Testimonials reviews={reviews} />
     </>
   );
 }
