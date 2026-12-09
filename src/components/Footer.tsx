@@ -83,42 +83,36 @@ function SocialLink({
   );
 }
 
+function ColumnTitle({ children }: { children: string }) {
+  return (
+    <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-on-dark">{children}</p>
+  );
+}
+
 export function Footer() {
   return (
     <footer className="on-dark bg-walnut text-on-dark">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-10 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:px-12 lg:py-12">
-        <div className="flex shrink-0 flex-col items-start">
-          <Link href="/" className="inline-flex" aria-label={site.name}>
-            <Image
-              src={site.logos.stackedLight.src}
-              alt={site.logos.stackedLight.alt}
-              width={site.logos.stackedLight.width}
-              height={site.logos.stackedLight.height}
-              className="-my-2 h-36 w-auto object-contain lg:-my-3 lg:h-44"
-            />
-          </Link>
-          <p className="mt-2 max-w-[13rem] text-[0.58rem] font-semibold uppercase tracking-[0.2em] text-on-dark/65">
-            {site.tagline}
-          </p>
-          <p className="mt-3 max-w-[16rem] text-[0.65rem] leading-5 text-on-dark/50">
-            © {new Date().getFullYear()} {site.name}
-            <br />
-            <FooterLink href="/privacy-policy/" className="text-[0.65rem] text-on-dark/50">
-              Privacy Policy
-            </FooterLink>
-            {" · "}
-            Site designed by{" "}
-            <FooterLink href="https://www.thenoblemarketing.com/" external className="text-[0.65rem] text-on-dark/50">
-              Noble Marketing and Design
-            </FooterLink>
-          </p>
-        </div>
+      <div className="mx-auto max-w-7xl px-6 pt-10 sm:px-8 lg:px-12 lg:pt-12">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
+          <div className="flex shrink-0 flex-col items-start">
+            <Link href="/" className="inline-flex" aria-label={site.name}>
+              <Image
+                src={site.logos.stackedLight.src}
+                alt={site.logos.stackedLight.alt}
+                width={site.logos.stackedLight.width}
+                height={site.logos.stackedLight.height}
+                className="-my-2 h-36 w-auto object-contain lg:-my-3 lg:h-44"
+              />
+            </Link>
+            <p className="mt-2 max-w-[16rem] text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-gold">
+              {site.tagline}
+            </p>
+          </div>
 
-        <div className="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-end lg:gap-0">
-          <div className="flex flex-col gap-10 sm:flex-row sm:gap-14 lg:gap-16">
+          <div className="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-end lg:gap-16 xl:gap-20">
             <div className="text-[0.9rem] leading-7 text-on-dark/80">
-              <p className="font-medium text-on-dark">Contact</p>
-              <p>
+              <ColumnTitle>Contact</ColumnTitle>
+              <p className="mt-3">
                 <FooterLink href={`mailto:${site.email}`}>{site.email}</FooterLink>
               </p>
               <p>{site.streetAddress}</p>
@@ -128,8 +122,8 @@ export function Footer() {
             </div>
 
             <div className="text-[0.9rem] leading-7 text-on-dark/80">
-              <p className="font-medium text-on-dark">Call</p>
-              <p>
+              <ColumnTitle>Call</ColumnTitle>
+              <p className="mt-3">
                 <FooterLink href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</FooterLink>
               </p>
               <p>
@@ -139,33 +133,45 @@ export function Footer() {
                 <FooterLink href="/about/">About Us</FooterLink>
               </p>
             </div>
-          </div>
 
-          <div className="flex flex-col items-start sm:items-end lg:ml-20 xl:ml-28">
-            <nav
-              className="flex flex-col items-start gap-0.5 text-[0.9rem] leading-7 sm:items-end"
-              aria-label="Footer"
-            >
-              {nav.map((item) => (
-                <FooterLink key={item.href} href={item.href}>
-                  {item.label}
-                </FooterLink>
-              ))}
-            </nav>
-            <ul className="mt-5 flex items-center gap-2.5">
-              <li>
-                <SocialLink href={site.instagram} label="Pine Hill Building Co. on Instagram">
-                  <InstagramIcon />
-                </SocialLink>
-              </li>
-              <li>
-                <SocialLink href={site.facebook} label="Pine Hill Building Co. on Facebook">
-                  <FacebookIcon />
-                </SocialLink>
-              </li>
-            </ul>
+            <div className="flex flex-col items-start">
+              <ColumnTitle>Explore</ColumnTitle>
+              <nav className="mt-3 flex flex-col gap-0.5 text-[0.9rem] leading-7" aria-label="Explore">
+                {nav.map((item) => (
+                  <FooterLink key={item.href} href={item.href}>
+                    {item.label}
+                  </FooterLink>
+                ))}
+              </nav>
+              <ul className="mt-5 flex items-center gap-2.5">
+                <li>
+                  <SocialLink href={site.instagram} label="Pine Hill Building Co. on Instagram">
+                    <InstagramIcon />
+                  </SocialLink>
+                </li>
+                <li>
+                  <SocialLink href={site.facebook} label="Pine Hill Building Co. on Facebook">
+                    <FacebookIcon />
+                  </SocialLink>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
+
+        <p className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-on-dark/10 py-5 text-[0.65rem] leading-5 text-on-dark/50">
+          <span>© {new Date().getFullYear()} {site.name}</span>
+          <FooterLink href="/privacy-policy/" className="text-[0.65rem] text-on-dark/50">
+            Privacy Policy
+          </FooterLink>
+          <span aria-hidden>·</span>
+          <span>
+            Site designed by{" "}
+            <FooterLink href="https://www.thenoblemarketing.com/" external className="text-[0.65rem] text-on-dark/50">
+              Noble Marketing and Design
+            </FooterLink>
+          </span>
+        </p>
       </div>
     </footer>
   );
