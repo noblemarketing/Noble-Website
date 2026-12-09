@@ -49,13 +49,12 @@ function ChooseIcon() {
 function PersonalizeIcon() {
   return (
     <Frame>
-      <path d="M18 22 h28 v20 h-28 z" />
-      <path d="M18 34 h28" />
-      <path d="M27 22 v20" />
-      <path d="M22 38 h6" />
-      <rect x="20" y="25" width="5" height="5" />
-      <rect x="31" y="25" width="5" height="5" />
-      <rect x="38" y="38" width="5" height="5" />
+      <path d="M18 18 h28 v28 H18 z" />
+      <path d="M36 18 v28" />
+      <path d="M18 32 h18" />
+      <circle cx="25" cy="25" r="4" />
+      <circle cx="25" cy="25" r="1.6" />
+      <path d="M29 25 h6" />
     </Frame>
   );
 }
