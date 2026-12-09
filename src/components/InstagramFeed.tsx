@@ -29,53 +29,53 @@ export function InstagramFeed() {
   return (
     <section className="on-dark bg-walnut text-on-dark" aria-labelledby="instagram-feed-heading">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-        <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
+        <div className="flex flex-col gap-10 lg:grid lg:grid-cols-[minmax(16rem,0.34fr)_1fr] lg:items-center lg:gap-14 xl:gap-20">
+          <div className="max-w-sm">
             <p className="eyebrow text-gold">On Instagram</p>
-            <h2 id="instagram-feed-heading" className="mt-3 font-serif text-3xl text-on-dark sm:text-4xl">
+            <h2 id="instagram-feed-heading" className="mt-3 font-serif text-3xl text-on-dark sm:text-4xl lg:text-[2.75rem]">
               @{instagramProfile.username}
             </h2>
+            <ButtonLink
+              href={site.instagram}
+              external
+              target="_blank"
+              rel="noreferrer"
+              className="mt-8"
+            >
+              Follow
+            </ButtonLink>
           </div>
-          <ButtonLink
-            href={site.instagram}
-            external
-            target="_blank"
-            rel="noreferrer"
-            className="self-start sm:self-auto"
-          >
-            Follow
-          </ButtonLink>
-        </div>
 
-        <ul className="mt-10 grid grid-cols-2 gap-1.5 sm:mt-12 sm:grid-cols-3 sm:gap-2 max-sm:[&>li:nth-child(n+5)]:hidden">
-          {instagramPreview.map((post) => (
-            <li key={post.src}>
-              <a
-                href={post.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={post.alt}
-                className="group relative block aspect-square overflow-hidden bg-evergreen/40"
-              >
-                {"video" in post && post.video ? (
-                  <InstagramReelTile src={post.video} poster={post.src} />
-                ) : (
-                  <Image
-                    src={post.src}
-                    alt=""
-                    fill
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 22vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                  />
-                )}
-                {"video" in post && post.video ? <ReelBadge /> : null}
-                <span className="pointer-events-none absolute inset-0 hidden items-center justify-center bg-walnut/45 text-on-dark opacity-0 transition-opacity duration-200 md:flex md:group-hover:opacity-100">
-                  <InstagramGlyph />
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+          <ul className="grid grid-cols-2 gap-1.5 sm:gap-2 lg:grid-cols-3 max-sm:[&>li:nth-child(n+5)]:hidden">
+            {instagramPreview.map((post) => (
+              <li key={post.src}>
+                <a
+                  href={post.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={post.alt}
+                  className="group relative block aspect-[4/5] overflow-hidden bg-evergreen/40"
+                >
+                  {"video" in post && post.video ? (
+                    <InstagramReelTile src={post.video} poster={post.src} />
+                  ) : (
+                    <Image
+                      src={post.src}
+                      alt=""
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 22vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                  )}
+                  {"video" in post && post.video ? <ReelBadge /> : null}
+                  <span className="pointer-events-none absolute inset-0 hidden items-center justify-center bg-walnut/45 text-on-dark opacity-0 transition-opacity duration-200 md:flex md:group-hover:opacity-100">
+                    <InstagramGlyph />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
