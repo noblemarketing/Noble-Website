@@ -956,7 +956,7 @@ export const personalOptionsPage = {
 };
 
 export const findHomeBand = {
-  headline: "Ready to find your home?",
+  headline: "Ready to build your dream home?",
   body: "Not sure which one fits? Let's talk it through. Sometimes the right plan is two of them, combined.",
   cta: "Talk to Our Team",
   href: "/contact/",

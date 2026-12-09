@@ -12,9 +12,13 @@ const designsPhoto = {
 
 export function FindHomeBand() {
   const pathname = usePathname();
-  const isDesignsIndex = pathname === "/home-designs" || pathname === "/home-designs/";
+  const useBuildPhoto =
+    pathname === "/home-designs" ||
+    pathname === "/home-designs/" ||
+    pathname === "/build-on-your-land" ||
+    pathname === "/build-on-your-land/";
   const { headline, body, cta, href, photo: defaultPhoto } = findHomeBand;
-  const photo = isDesignsIndex ? designsPhoto : defaultPhoto;
+  const photo = useBuildPhoto ? designsPhoto : defaultPhoto;
 
   return (
     <section className="relative overflow-hidden py-12 sm:py-16 lg:py-20" aria-labelledby="find-home-heading">
