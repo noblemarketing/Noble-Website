@@ -20,7 +20,6 @@ type FilterId =
   | "open-house"
   | "beds-5"
   | "under-1m"
-  | `city:${string}`
   | `community:${string}`;
 
 const LAYOUT: { id: FilterId; label: string }[] = [
@@ -58,11 +57,6 @@ function matches(home: Home, selected: Set<FilterId>) {
   if (selected.has("open-house") && !home.openHouse) return false;
   if (selected.has("beds-5") && home.beds < 5) return false;
   if (selected.has("under-1m") && home.price >= 1000000) return false;
-
-  const cities = [...selected]
-    .filter((id): id is `city:${string}` => id.startsWith("city:"))
-    .map((id) => id.slice(5));
-  if (cities.length > 0 && !cities.includes(home.city)) return false;
 
   const communitySlugs = [...selected]
     .filter((id): id is `community:${string}` => id.startsWith("community:"))
@@ -148,11 +142,6 @@ export function NewHomesFilter({
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   const panelId = useId();
 
-  const cities = useMemo(
-    () => [...new Set(homes.map((home) => home.city))].sort(),
-    [homes],
-  );
-
   const filtered = useMemo(
     () => homes.filter((home) => matches(home, selected)),
     [homes, selected],
@@ -231,25 +220,6 @@ export function NewHomesFilter({
                         key={id}
                         id={id}
                         label={community.navLabel ?? community.name}
-                        checked={selected.has(id)}
-                        onToggle={toggle}
-                      />
-                    );
-                  })}
-                </div>
-              </fieldset>
-              <fieldset>
-                <legend className="text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-gold">
-                  Location
-                </legend>
-                <div className="mt-4 flex flex-col gap-0.5">
-                  {cities.map((city) => {
-                    const id = `city:${city}` as const;
-                    return (
-                      <FilterCheck
-                        key={id}
-                        id={id}
-                        label={city}
                         checked={selected.has(id)}
                         onToggle={toggle}
                       />
