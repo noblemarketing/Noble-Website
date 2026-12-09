@@ -811,68 +811,7 @@ export const reviews: Review[] = [
   },
 ];
 
-export const rooms = [
-  {
-    slug: "bathrooms",
-    label: "Bathrooms",
-    photo: {
-      src: img("2020/09/LB-060-Aspen-1024x683.jpg"),
-      alt: "Bathroom in a Pine Hill home",
-      width: 1024,
-      height: 683,
-    },
-  },
-  {
-    slug: "front-exterior",
-    label: "Front Exterior",
-    photo: {
-      src: img("2023/02/BSV-1-1024x681.jpg"),
-      alt: "Front exterior of a Pine Hill Building Co. home",
-      width: 1024,
-      height: 681,
-    },
-  },
-  {
-    slug: "interior-style",
-    label: "Interior Style",
-    photo: {
-      src: img("2020/09/Family-Room-1-1024x683.jpg"),
-      alt: "Interior of a Pine Hill home",
-      width: 1024,
-      height: 683,
-    },
-  },
-  {
-    slug: "kitchens-sculleries",
-    label: "Kitchens & Sculleries",
-    photo: {
-      src: img("2020/09/SL-029-Aspen-Kitchen-1-1024x683.jpg"),
-      alt: "Kitchen in a Pine Hill home",
-      width: 1024,
-      height: 683,
-    },
-  },
-  {
-    slug: "exterior-style",
-    label: "Exterior Style",
-    photo: {
-      src: "/images/homepage/difference-welcome.jpg",
-      alt: "Evening entry of a Pine Hill Building Co. home",
-      width: 1247,
-      height: 832,
-    },
-  },
-  {
-    slug: "fireplaces",
-    label: "Fireplaces",
-    photo: {
-      src: "/images/homepage/pine-hill-living.jpg",
-      alt: "Living room fireplace in a Pine Hill home",
-      width: 1024,
-      height: 683,
-    },
-  },
-] as const;
+export { rooms } from "./gallery";
 
 export const planWatermarks = {
   front: "/images/homepage/plans/elevation-front.png",

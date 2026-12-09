@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { rooms } from "@/lib/data";
+import { rooms } from "@/lib/gallery";
 import { ButtonLink } from "./Button";
 
 export function InspirationGallery() {
