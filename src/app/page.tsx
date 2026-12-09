@@ -46,9 +46,9 @@ export default function HomePage() {
   return (
     <>
       <HomeSplash />
-      <section className="on-dark relative min-h-[70vh] w-full text-on-dark sm:min-h-[85vh]">
+      <section className="on-dark relative h-dvh w-full overflow-hidden text-on-dark">
         <HeroVideo src={heroVideo.src} poster={heroVideo.poster} />
-        <div className="relative z-10 mx-auto flex min-h-[70vh] max-w-4xl flex-col items-center justify-center px-4 py-20 text-center sm:min-h-[85vh] sm:px-6">
+        <div className="relative z-10 mx-auto flex h-full max-w-4xl flex-col items-center justify-center px-4 py-20 text-center sm:px-6">
           <p className="eyebrow text-on-dark">{site.tagline}</p>
           <h1 className="mt-5 max-w-3xl font-serif text-3xl leading-snug text-on-dark sm:text-4xl lg:text-5xl">
             The Best Rooms Are Filled
