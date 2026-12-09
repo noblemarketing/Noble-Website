@@ -1,112 +1,81 @@
-"use client";
-
 import Image from "next/image";
-import { useEffect, useRef } from "react";
-import { socialPhones } from "@/lib/instagram";
+import { instagramPreview, instagramProfile } from "@/lib/instagram";
 import { site } from "@/lib/site";
+import { ButtonLink } from "./Button";
+import { InstagramReelTile } from "./InstagramReelTile";
 
-function PhoneVideo({ src, poster, alt }: { src: string; poster: string; alt: string }) {
-  const ref = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    node.muted = true;
-    const play = () => node.play().catch(() => undefined);
-    play();
-    node.addEventListener("canplay", play);
-    return () => node.removeEventListener("canplay", play);
-  }, []);
-
+function InstagramGlyph({ className = "h-6 w-6" }: { className?: string }) {
   return (
-    <video
-      ref={ref}
-      className="absolute inset-0 h-full w-full object-cover object-top"
-      src={src}
-      poster={poster}
-      autoPlay
-      muted
-      loop
-      playsInline
-      preload="auto"
-      aria-label={alt}
-    />
+    <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden>
+      <rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="17.4" cy="6.6" r="1.05" fill="currentColor" />
+    </svg>
   );
 }
 
-function Phone({
-  src,
-  alt,
-  crop,
-  video,
-}: {
-  src: string;
-  alt: string;
-  crop?: "left" | "right";
-  video?: string;
-}) {
+function ReelBadge() {
   return (
-    <article
-      className={`relative aspect-[390/844] w-[min(16.5rem,70vw)] shrink-0 sm:w-[15.5rem] lg:w-[17rem] ${
-        crop === "left" ? "lg:-ml-[9.5rem]" : ""
-      } ${crop === "right" ? "lg:-mr-[9.5rem]" : ""}`}
-    >
-      <div
-        aria-hidden
-        className="absolute -left-[3px] top-[18%] h-14 w-[3px] rounded-l-sm bg-[#c8c8cc]"
-      />
-      <div
-        aria-hidden
-        className="absolute -left-[3px] top-[28%] h-10 w-[3px] rounded-l-sm bg-[#c8c8cc]"
-      />
-      <div
-        aria-hidden
-        className="absolute -right-[3px] top-[24%] h-16 w-[3px] rounded-r-sm bg-[#c8c8cc]"
-      />
-      <div className="absolute inset-0 rounded-[2.55rem] bg-gradient-to-br from-[#f4f4f5] via-[#a1a1aa] to-[#3f3f46] p-[2px] shadow-[0_24px_50px_rgba(0,0,0,0.45)]">
-        <div className="h-full w-full rounded-[2.45rem] bg-[#0c0c0d] p-[7px]">
-          <div className="relative h-full w-full overflow-hidden rounded-[2.05rem] bg-walnut">
-            {video ? (
-              <PhoneVideo src={video} poster={src} alt={alt} />
-            ) : (
-              <Image
-                src={src}
-                alt={alt}
-                fill
-                sizes="(max-width: 640px) 60vw, 260px"
-                className="object-cover object-top"
-              />
-            )}
-            <div
-              aria-hidden
-              className="absolute left-1/2 top-3 z-10 h-[1.65rem] w-[6.4rem] -translate-x-1/2 rounded-full bg-black"
-            />
-          </div>
-        </div>
-      </div>
-    </article>
+    <span className="absolute right-2.5 top-2.5 z-10 text-on-dark" aria-hidden>
+      <svg viewBox="0 0 24 24" className="h-7 w-7 drop-shadow">
+        <circle cx="12" cy="12" r="10" fill="rgba(26,22,20,0.55)" />
+        <path d="M10 8.2v7.6L17 12 10 8.2Z" fill="currentColor" />
+      </svg>
+    </span>
   );
 }
 
 export function InstagramFeed() {
   return (
-    <section className="overflow-hidden bg-walnut py-16 sm:py-20 lg:py-24" aria-labelledby="instagram-feed-heading">
-      <h2 id="instagram-feed-heading" className="sr-only">
-        Follow along on Instagram
-      </h2>
-      <a href={site.instagram} target="_blank" rel="noreferrer" className="sr-only">
-        Pine Hill Building Co. on Instagram
-      </a>
-      <div className="flex items-center justify-start gap-5 overflow-x-auto px-6 pb-2 [scrollbar-width:none] sm:gap-6 sm:px-10 lg:justify-center lg:gap-10 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden">
-        {socialPhones.map((phone, index) => (
-          <Phone
-            key={phone.src}
-            src={phone.src}
-            alt={phone.alt}
-            video={"video" in phone ? phone.video : undefined}
-            crop={index === 0 ? "left" : index === socialPhones.length - 1 ? "right" : undefined}
-          />
-        ))}
+    <section className="on-dark bg-walnut text-on-dark" aria-labelledby="instagram-feed-heading">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="eyebrow text-gold">On Instagram</p>
+            <h2 id="instagram-feed-heading" className="mt-3 font-serif text-3xl text-on-dark sm:text-4xl">
+              @{instagramProfile.username}
+            </h2>
+          </div>
+          <ButtonLink
+            href={site.instagram}
+            external
+            target="_blank"
+            rel="noreferrer"
+            className="self-start sm:self-auto"
+          >
+            Follow
+          </ButtonLink>
+        </div>
+
+        <ul className="mt-10 grid grid-cols-2 gap-1.5 sm:mt-12 sm:grid-cols-3 sm:gap-2 max-sm:[&>li:nth-child(n+5)]:hidden">
+          {instagramPreview.map((post) => (
+            <li key={post.src}>
+              <a
+                href={post.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={post.alt}
+                className="group relative block aspect-square overflow-hidden bg-evergreen/40"
+              >
+                {"video" in post && post.video ? (
+                  <InstagramReelTile src={post.video} poster={post.src} />
+                ) : (
+                  <Image
+                    src={post.src}
+                    alt=""
+                    fill
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 22vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
+                )}
+                {"video" in post && post.video ? <ReelBadge /> : null}
+                <span className="pointer-events-none absolute inset-0 hidden items-center justify-center bg-walnut/45 text-on-dark opacity-0 transition-opacity duration-200 md:flex md:group-hover:opacity-100">
+                  <InstagramGlyph />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
