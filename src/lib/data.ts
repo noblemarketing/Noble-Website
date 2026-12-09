@@ -197,10 +197,10 @@ export const homes: Home[] = [
     designSlug: "charlotte",
     communitySlug: "balsam-lane",
     photo: {
-      src: img("2026/01/2-web-or-mls-BSV-2-600x400.jpeg"),
+      src: img("2026/01/2-web-or-mls-BSV-2-1024x683.jpeg"),
       alt: "The Charlotte at 3 Balsam Lane, Lititz, PA",
-      width: 600,
-      height: 400,
+      width: 1024,
+      height: 683,
     },
   },
   {

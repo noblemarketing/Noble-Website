@@ -1,8 +1,7 @@
 import { notFound } from "next/navigation";
-import Image from "next/image";
-import Link from "next/link";
-import { StatusBadge } from "@/components/StatusBadge";
-import { communityBySlug, designBySlug, formatPrice, homeBySlug, homes } from "@/lib/data";
+import { HomeListing } from "@/components/HomeListing";
+import { communityBySlug, designBySlug, homeBySlug, homes } from "@/lib/data";
+import { listingBySlug } from "@/lib/listings";
 
 export function generateStaticParams() {
   return homes.map((home) => ({ slug: home.slug }));
@@ -11,7 +10,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const home = homeBySlug(slug);
-  return { title: home ? home.address : "Home" };
+  if (!home) return { title: "Home" };
+  return { title: `${home.address}, ${home.city}` };
 }
 
 export default async function HomeDetailPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -19,43 +19,10 @@ export default async function HomeDetailPage({ params }: { params: Promise<{ slu
   const home = homeBySlug(slug);
   if (!home) notFound();
   const design = designBySlug(home.designSlug);
-  const community = home.communitySlug ? communityBySlug(home.communitySlug) : null;
+  const community = home.communitySlug ? communityBySlug(home.communitySlug) ?? null : null;
+  const listing = listingBySlug(home.slug);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
-      <h1 className="font-serif text-4xl">{home.address}</h1>
-      <p className="mt-2 text-foreground-muted">
-        {home.city}, {home.state} · {formatPrice(home.price)}
-      </p>
-      <p className="mt-1 text-foreground-muted">
-        {home.beds} beds · {home.baths} baths · {home.sqft.toLocaleString()} sqft
-        {home.garage ? ` · ${home.garage}` : ""}
-      </p>
-      {home.openHouse ? <p className="mt-2 font-semibold text-primary">{home.openHouse}</p> : null}
-      <div className="relative mt-8 aspect-[16/10]">
-        <Image src={home.photo.src} alt={home.photo.alt} fill className="object-cover" sizes="100vw" />
-        <StatusBadge status={home.status} />
-      </div>
-      <div className="mt-6 space-y-2 text-sm">
-        {design ? (
-          <p>
-            Design:{" "}
-            <Link className="link" href={`/home-designs/${design.slug}/`}>
-              The {design.name}
-            </Link>
-          </p>
-        ) : null}
-        {community ? (
-          <p>
-            Community:{" "}
-            <Link className="link" href={`/communities/${community.slug}/`}>
-              {community.name}
-            </Link>
-          </p>
-        ) : (
-          <p>Not in a named community — listed on New Homes only.</p>
-        )}
-      </div>
-    </div>
+    <HomeListing home={home} design={design} community={community} listing={listing} />
   );
 }
