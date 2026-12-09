@@ -1,3 +1,26 @@
+export const socialGridPhotos = [
+  {
+    src: "/images/homepage/instagram-backdrop.jpg",
+    alt: "Open living room with a tufted sofa, wood coffee table, and brass chandelier looking through to the kitchen",
+    href: "https://www.instagram.com/phbchomes/",
+  },
+  {
+    src: "/images/instagram/post-05.jpg",
+    alt: "Kitchen with lantern pendants and black-framed windows",
+    href: "https://www.instagram.com/phbchomes/",
+  },
+  {
+    src: "/images/instagram/post-04.jpg",
+    alt: "Dining room with a round table, spindle chairs, and a circular chandelier",
+    href: "https://www.instagram.com/phbchomes/",
+  },
+  {
+    src: "/images/instagram/post-07.jpg",
+    alt: "Primary bath with a freestanding tub and walk-in closet",
+    href: "https://www.instagram.com/phbchomes/",
+  },
+] as const;
+
 export const instagramProfile = {
   username: "phbchomes",
   name: "Pine Hill Building Co.",
