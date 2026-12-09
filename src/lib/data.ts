@@ -901,10 +901,10 @@ export const aboutTeam = [
 
 export const personalOptionsPage = {
   heroLeft: {
-    src: img("2020/09/SL-029-Aspen-Kitchen-1-1024x683.jpg"),
+    src: img("2020/09/SL-029-Aspen-Kitchen-1.jpg"),
     alt: "Kitchen in a Pine Hill Building Co. home",
-    width: 1024,
-    height: 683,
+    width: 1600,
+    height: 1067,
   },
   titlePhoto: {
     src: img("2020/09/Foyer-2-1024x1536.jpg"),

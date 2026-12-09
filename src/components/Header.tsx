@@ -223,8 +223,18 @@ export function Header() {
   const isDesignsIndex = pathname === "/home-designs" || pathname === "/home-designs/";
   const isNewHomesIndex = pathname === "/new-homes" || pathname === "/new-homes/";
   const isAboutIndex = pathname === "/about" || pathname === "/about/";
+  const isGalleryIndex = pathname === "/gallery" || pathname === "/gallery/";
+  const isPersonalOptions =
+    pathname === "/personal-options" || pathname === "/personal-options/";
   const overHero =
-    (isHome || isDesignsIndex || isNewHomesIndex || isAboutIndex) && !scrolled && !menuOpen;
+    (isHome ||
+      isDesignsIndex ||
+      isNewHomesIndex ||
+      isAboutIndex ||
+      isGalleryIndex ||
+      isPersonalOptions) &&
+    !scrolled &&
+    !menuOpen;
   const compact = scrolled || menuOpen;
 
   const closeAll = useCallback(() => {
@@ -256,7 +266,12 @@ export function Header() {
 
   return (
     <>
-      {!isHome && !isDesignsIndex && !isNewHomesIndex && !isAboutIndex ? (
+      {!isHome &&
+      !isDesignsIndex &&
+      !isNewHomesIndex &&
+      !isAboutIndex &&
+      !isGalleryIndex &&
+      !isPersonalOptions ? (
         <div
           className={`h-[var(--nav-height-compact)] ${compact ? "" : "lg:h-[var(--nav-height-desktop)]"}`}
           aria-hidden
