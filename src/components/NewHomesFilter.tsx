@@ -8,8 +8,8 @@ import {
   formatPrice,
   garageCars,
   homeLayoutFeatures,
-  statusLabel,
 } from "@/lib/data";
+import { StatusBadge } from "./StatusBadge";
 
 type FilterId =
   | "first-floor-living"
@@ -244,9 +244,9 @@ export function NewHomesFilter({ homes }: { homes: Home[] }) {
           <Link key={home.slug} href={`/homes/${home.slug}/`} className="block border border-border">
             <div className="relative aspect-[4/3]">
               <Image src={home.photo.src} alt={home.photo.alt} fill className="object-cover" sizes="33vw" />
+              <StatusBadge status={home.status} />
             </div>
             <div className="p-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-primary">{statusLabel(home.status)}</p>
               <h2 className="font-serif text-2xl">{home.address}</h2>
               <p className="text-sm text-foreground-muted">
                 {home.city}, {home.state}

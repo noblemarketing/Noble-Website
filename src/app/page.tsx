@@ -6,6 +6,7 @@ import { HeroVideo } from "@/components/HeroVideo";
 import { HomeSplash } from "@/components/HomeSplash";
 import { PlanWatermark } from "@/components/PlanWatermark";
 import { ReviewsRotator } from "@/components/ReviewsRotator";
+import { StatusBadge } from "@/components/StatusBadge";
 import {
   aboutBandCopy,
   aboutBandPhoto,
@@ -22,7 +23,6 @@ import {
   planWatermarks,
   reviews,
   rooms,
-  statusLabel,
 } from "@/lib/data";
 import { site } from "@/lib/site";
 
@@ -191,9 +191,7 @@ export default function HomePage() {
                     sizes="(max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition duration-500 group-hover:scale-[1.03]"
                   />
-                  <span className="absolute left-3 top-3 bg-evergreen px-2 py-1 text-[0.7rem] font-bold uppercase tracking-wider text-on-dark">
-                    {statusLabel(home.status)}
-                  </span>
+                  <StatusBadge status={home.status} />
                 </div>
                 <div className="p-4">
                   <p className="font-serif text-xl text-primary">{home.address}</p>
