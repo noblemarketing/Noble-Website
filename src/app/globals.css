@@ -268,3 +268,28 @@ body {
 .on-dark .eyebrow.text-on-dark {
   color: var(--color-on-dark);
 }
+
+.footer-link {
+  color: var(--color-linen);
+  text-decoration: none;
+}
+
+.footer-link-label {
+  background-image: linear-gradient(var(--color-gold), var(--color-gold));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  padding-bottom: 0.12em;
+  transition: background-size 0.35s cubic-bezier(0.33, 0, 0.2, 1);
+}
+
+.footer-link:hover .footer-link-label,
+.footer-link:focus-visible .footer-link-label {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-link-label {
+    transition: none;
+  }
+}

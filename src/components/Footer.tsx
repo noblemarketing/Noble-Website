@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { fullAddress, site } from "@/lib/site";
 
@@ -17,6 +18,58 @@ const connect = [
   { href: "/gallery/", label: "Gallery" },
 ];
 
+function FooterLink({
+  href,
+  children,
+  external,
+  className = "text-base",
+  label,
+}: {
+  href: string;
+  children: ReactNode;
+  external?: boolean;
+  className?: string;
+  label?: string;
+}) {
+  const classes = `footer-link inline-flex min-h-11 items-center ${className}`;
+  const inner = <span className="footer-link-label">{children}</span>;
+  if (external || href.startsWith("tel:") || href.startsWith("mailto:")) {
+    return (
+      <a
+        href={href}
+        className={classes}
+        aria-label={label}
+        {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+      >
+        {inner}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={classes} aria-label={label}>
+      {inner}
+    </Link>
+  );
+}
+
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden>
+      <rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="17.4" cy="6.6" r="1.05" fill="currentColor" />
+    </svg>
+  );
+}
+
+function FacebookIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden>
+      <path d="M14.2 8.8h3.1V5.5h-3.1c-2.4 0-4.3 1.9-4.3 4.3v1.6H7.6v3.2h2.3V22h3.4v-7.4h2.9l.6-3.2h-3.5V9.8c0-.6.5-1 1-1Z" />
+    </svg>
+  );
+}
+
 export function Footer() {
   return (
     <footer className="on-dark bg-walnut text-on-dark">
@@ -26,9 +79,7 @@ export function Footer() {
           <ul className="mt-5 space-y-1">
             {explore.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="link-on-dark inline-flex min-h-11 items-center text-base">
-                  {item.label}
-                </Link>
+                <FooterLink href={item.href}>{item.label}</FooterLink>
               </li>
             ))}
           </ul>
@@ -38,55 +89,41 @@ export function Footer() {
           <ul className="mt-5 space-y-1">
             {connect.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="link-on-dark inline-flex min-h-11 items-center text-base">
-                  {item.label}
-                </Link>
+                <FooterLink href={item.href}>{item.label}</FooterLink>
               </li>
             ))}
           </ul>
         </div>
         <div className="border-b border-on-dark/15 px-4 py-10 sm:px-6 lg:border-b-0 lg:border-r lg:px-8">
           <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Follow</h2>
-          <ul className="mt-5 space-y-2">
+          <ul className="mt-5 flex items-center gap-3">
             <li>
-              <a
-                href={site.instagram}
-                className="link-on-dark inline-flex min-h-12 items-center text-lg"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Instagram
-              </a>
+              <FooterLink href={site.instagram} external className="h-11 w-11 justify-center" label="Instagram">
+                <InstagramIcon />
+              </FooterLink>
             </li>
             <li>
-              <a
-                href={site.facebook}
-                className="link-on-dark inline-flex min-h-12 items-center text-lg"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Facebook
-              </a>
+              <FooterLink href={site.facebook} external className="h-11 w-11 justify-center" label="Facebook">
+                <FacebookIcon />
+              </FooterLink>
             </li>
           </ul>
         </div>
         <div className="px-4 py-10 sm:border-l sm:border-on-dark/15 sm:px-6 lg:border-l-0 lg:px-8">
           <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Visit</h2>
           <p className="mt-5">
-            <a className="link-on-dark inline-flex min-h-11 items-center text-lg" href={`tel:${site.phoneTel}`}>
+            <FooterLink href={`tel:${site.phoneTel}`} className="text-lg">
               {site.phoneDisplay}
-            </a>
+            </FooterLink>
           </p>
           <p className="mt-2 max-w-xs text-sm text-on-dark/80">{fullAddress}</p>
           <p className="mt-2">
-            <a className="link-on-dark inline-flex min-h-11 items-center" href={`mailto:${site.email}`}>
-              {site.email}
-            </a>
+            <FooterLink href={`mailto:${site.email}`}>{site.email}</FooterLink>
           </p>
           <p className="mt-6">
-            <Link href="/privacy-policy/" className="link-on-dark inline-flex min-h-11 items-center text-sm">
+            <FooterLink href="/privacy-policy/" className="text-sm">
               Privacy Policy
-            </Link>
+            </FooterLink>
           </p>
           <p className="mt-2 text-xs text-on-dark/70">Site designed by Noble Marketing and Design</p>
         </div>
