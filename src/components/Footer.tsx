@@ -125,7 +125,12 @@ export function Footer() {
               Privacy Policy
             </FooterLink>
           </p>
-          <p className="mt-2 text-xs text-on-dark/70">Site designed by Noble Marketing and Design</p>
+          <p className="mt-2 text-xs text-on-dark/70">
+            Site designed by{" "}
+            <FooterLink href="https://www.thenoblemarketing.com/" external className="text-xs">
+              Noble Marketing and Design
+            </FooterLink>
+          </p>
         </div>
       </div>
     </footer>
