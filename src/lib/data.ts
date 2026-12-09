@@ -947,8 +947,8 @@ export const aboutPage = {
     photo: {
       src: "/images/about/who-we-are-team.jpg",
       alt: "The Pine Hill Building Co. team standing in front of a home they built",
-      width: 600,
-      height: 454,
+      width: 1022,
+      height: 610,
     },
   },
 };

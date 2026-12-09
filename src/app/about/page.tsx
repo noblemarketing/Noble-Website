@@ -31,8 +31,8 @@ export default function AboutPage() {
         </p>
       </section>
 
-      <section className="grid lg:grid-cols-2">
-        <div className="on-dark flex flex-col justify-center bg-walnut px-8 py-16 text-on-dark sm:px-14 lg:px-16 lg:py-20">
+      <section className="grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <div className="on-dark flex flex-col justify-center bg-walnut px-8 py-14 text-on-dark sm:px-14 lg:px-16 lg:py-16">
           <h2 className="font-serif text-4xl leading-[1.1] sm:text-5xl lg:text-6xl">
             Who
             <br />
@@ -49,13 +49,13 @@ export default function AboutPage() {
             {story.cta}
           </Link>
         </div>
-        <div className="relative aspect-[3/2] min-h-[16rem] lg:aspect-auto lg:min-h-full">
+        <div className="relative aspect-[5/3] min-h-[16rem] lg:aspect-auto lg:min-h-full">
           <Image
             src={story.photo.src}
             alt={story.photo.alt}
             fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover object-[center_42%]"
+            sizes="(max-width: 1024px) 100vw, 60vw"
+            className="object-cover object-center"
           />
         </div>
       </section>
