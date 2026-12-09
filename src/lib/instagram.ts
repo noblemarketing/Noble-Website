@@ -8,6 +8,9 @@ export const instagramProfile = {
     width: 548,
     height: 548,
   },
+  posts: 123,
+  followers: 1690,
+  following: 142,
   bio: [
     "Integrity | Pride | Passion",
     "» New Home Construction",

@@ -62,22 +62,26 @@ export function InstagramFeed() {
               <p id="instagram-feed-heading" className="font-semibold tracking-wide text-foreground">
                 {profile.username}
               </p>
-              <p className="mt-0.5 font-serif text-lg text-primary">{profile.name}</p>
+              <p className="mt-0.5 text-sm text-foreground">{profile.name}</p>
             </div>
           </div>
 
-          <div className="mt-4 text-[0.8rem] leading-relaxed text-foreground">
+          <p className="mt-3 flex flex-wrap gap-x-4 text-[0.78rem] text-foreground">
+            <span>
+              <span className="font-semibold">{profile.posts}</span> posts
+            </span>
+            <span>
+              <span className="font-semibold">{profile.followers.toLocaleString("en-US")}</span> followers
+            </span>
+            <span>
+              <span className="font-semibold">{profile.following}</span> following
+            </span>
+          </p>
+
+          <div className="mt-3 text-[0.8rem] leading-relaxed text-foreground">
             {profile.bio.map((line) => (
               <p key={line}>{line}</p>
             ))}
-            <a
-              href={profile.href}
-              className="mt-2 inline-block font-semibold text-gold hover:text-primary"
-              target="_blank"
-              rel="noreferrer"
-            >
-              View on Instagram
-            </a>
           </div>
 
           <div className="mt-4 flex items-center justify-around border-y border-walnut/15 py-2.5 text-foreground-muted">
