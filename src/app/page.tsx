@@ -122,7 +122,7 @@ export default function HomePage() {
           />
           <Link
             href={aboutBandCopy.href}
-            className="mt-8 inline-flex items-center border border-gold bg-gold/35 px-6 py-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-on-dark transition-colors duration-200 hover:bg-gold/50 hover:text-on-dark"
+            className="mt-8 inline-flex items-center border border-gold bg-gold px-6 py-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-walnut transition-colors duration-200 hover:bg-gold hover:text-white"
           >
             {aboutBandCopy.cta}
           </Link>
