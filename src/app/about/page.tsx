@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { aboutPage, rooms } from "@/lib/data";
+import { InspirationGallery } from "@/components/InspirationGallery";
+import { aboutPage } from "@/lib/data";
 
 export const metadata = { title: "About Us" };
-
-const gallery = [rooms[0], rooms[2], rooms[3]];
 
 export default function AboutPage() {
   const { hero, quote, quoteBody, story } = aboutPage;
@@ -60,21 +59,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-background px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-3 sm:gap-5">
-          {gallery.map((room) => (
-            <div key={room.slug} className="relative aspect-[4/5] overflow-hidden">
-              <Image
-                src={room.photo.src}
-                alt={room.photo.alt}
-                fill
-                sizes="(max-width: 640px) 100vw, 33vw"
-                className="object-cover"
-              />
-            </div>
-          ))}
-        </div>
-      </section>
+      <InspirationGallery />
     </>
   );
 }
