@@ -3,10 +3,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
 
-const nav = [
+const explore = [
   { href: "/new-homes/", label: "New Homes" },
   { href: "/home-designs/", label: "Home Designs" },
+];
+
+const learnMore = [
+  { href: "/about/", label: "About Us" },
   { href: "/gallery/", label: "Gallery" },
+  { href: "/personal-options/", label: "Personal Choices" },
 ];
 
 function FooterLink({
@@ -110,34 +115,10 @@ export function Footer() {
           </div>
 
           <div className="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-end lg:gap-16 xl:gap-20">
-            <div className="text-[0.9rem] leading-7 text-on-dark/80">
-              <ColumnTitle>Contact</ColumnTitle>
-              <p className="mt-3">
-                <FooterLink href={`mailto:${site.email}`}>{site.email}</FooterLink>
-              </p>
-              <p>{site.streetAddress}</p>
-              <p>
-                {site.addressLocality}, {site.addressRegion} {site.postalCode}
-              </p>
-            </div>
-
-            <div className="text-[0.9rem] leading-7 text-on-dark/80">
-              <ColumnTitle>Call</ColumnTitle>
-              <p className="mt-3">
-                <FooterLink href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</FooterLink>
-              </p>
-              <p>
-                <FooterLink href="/contact/">Schedule a Tour</FooterLink>
-              </p>
-              <p>
-                <FooterLink href="/about/">About Us</FooterLink>
-              </p>
-            </div>
-
             <div className="flex flex-col items-start">
               <ColumnTitle>Explore</ColumnTitle>
               <nav className="mt-3 flex flex-col gap-0.5 text-[0.9rem] leading-7" aria-label="Explore">
-                {nav.map((item) => (
+                {explore.map((item) => (
                   <FooterLink key={item.href} href={item.href}>
                     {item.label}
                   </FooterLink>
@@ -155,6 +136,31 @@ export function Footer() {
                   </SocialLink>
                 </li>
               </ul>
+            </div>
+
+            <div className="text-[0.9rem] leading-7 text-on-dark/80">
+              <ColumnTitle>Contact</ColumnTitle>
+              <p className="mt-3">
+                <FooterLink href={`mailto:${site.email}`}>{site.email}</FooterLink>
+              </p>
+              <p>
+                <FooterLink href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</FooterLink>
+              </p>
+              <p className="mt-3">{site.streetAddress}</p>
+              <p>
+                {site.addressLocality}, {site.addressRegion} {site.postalCode}
+              </p>
+            </div>
+
+            <div className="flex flex-col items-start">
+              <ColumnTitle>Learn More</ColumnTitle>
+              <nav className="mt-3 flex flex-col gap-0.5 text-[0.9rem] leading-7" aria-label="Learn more">
+                {learnMore.map((item) => (
+                  <FooterLink key={item.href} href={item.href}>
+                    {item.label}
+                  </FooterLink>
+                ))}
+              </nav>
             </div>
           </div>
         </div>
