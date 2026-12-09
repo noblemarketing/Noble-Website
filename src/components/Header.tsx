@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -132,6 +132,30 @@ function DropdownLink({
   );
 }
 
+const sideNavLinkClass =
+  "inline-flex min-h-9 items-center text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:text-gold";
+
+function SideNavFold({
+  open,
+  id,
+  children,
+}: {
+  open: boolean;
+  id: string;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      id={id}
+      className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+        open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+      }`}
+    >
+      <div className="min-h-0 overflow-hidden">{children}</div>
+    </div>
+  );
+}
+
 function NavEntry({
   item,
   openDropdown,
@@ -218,6 +242,8 @@ export function Header() {
   const pathname = usePathname();
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuSection, setMenuSection] = useState<string | null>(null);
+  const [menuGroup, setMenuGroup] = useState<string | null>(null);
   const [tourOpen, setTourOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -247,6 +273,13 @@ export function Header() {
   const closeAll = useCallback(() => {
     setOpenDropdown(null);
     setMenuOpen(false);
+    setMenuSection(null);
+    setMenuGroup(null);
+  }, []);
+
+  const toggleMenuSection = useCallback((id: string) => {
+    setMenuSection((current) => (current === id ? null : id));
+    setMenuGroup(null);
   }, []);
 
   useEffect(() => {
@@ -266,6 +299,15 @@ export function Header() {
       document.body.style.overflow = "";
     };
   }, [menuOpen, tourOpen]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeAll();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen, closeAll]);
 
   const navLinkClass = overHero
     ? "inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-on-dark transition-colors duration-200 hover:text-gold group-hover/nav:text-gold"
@@ -385,93 +427,124 @@ export function Header() {
         </nav>
 
         {menuOpen ? (
-          <div
-            id="site-nav-panel"
-            className="fixed inset-0 z-[60] overflow-y-auto bg-white"
-          >
-            <nav className="mx-auto max-w-lg px-8 pb-16 pt-[5.5rem] sm:px-12" aria-label="Menu">
-              <ul className="flex flex-col gap-7">
-                <li>
-                  <Link
-                    href="/"
-                    className="text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:text-gold"
-                    onClick={closeAll}
-                  >
-                    Home
-                  </Link>
-                </li>
-                {navItems.map((item) => {
-                  if (item.type === "link") {
+          <>
+            <button
+              type="button"
+              className="fixed inset-0 z-[60] bg-walnut/35"
+              aria-label="Close menu"
+              onClick={closeAll}
+            />
+            <div
+              id="site-nav-panel"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Menu"
+              className="fixed inset-y-0 left-0 z-[61] flex h-dvh w-[min(20.5rem,85vw)] flex-col bg-white shadow-[8px_0_32px_color-mix(in_srgb,var(--color-walnut)_16%,transparent)] lg:w-1/4"
+            >
+              <nav
+                className="flex h-full min-h-0 flex-col overflow-y-auto px-6 pb-8 pt-[var(--nav-height-compact)] sm:px-8"
+                aria-label="Menu"
+              >
+                <ul className="flex flex-col gap-3 pt-2">
+                  <li>
+                    <Link href="/" className={sideNavLinkClass} onClick={closeAll}>
+                      Home
+                    </Link>
+                  </li>
+                  {navItems.map((item) => {
+                    if (item.type === "link") {
+                      return (
+                        <li key={item.href}>
+                          <Link href={item.href} className={sideNavLinkClass} onClick={closeAll}>
+                            {item.label}
+                          </Link>
+                        </li>
+                      );
+                    }
+                    const sectionOpen = menuSection === item.id;
                     return (
-                      <li key={item.href}>
-                        <Link
-                          href={item.href}
-                          className="text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:text-gold"
-                          onClick={closeAll}
-                        >
-                          {item.label}
-                        </Link>
+                      <li key={item.id}>
+                        <div className="flex items-center justify-between gap-2">
+                          <Link href={item.href} className={sideNavLinkClass} onClick={closeAll}>
+                            {item.label}
+                          </Link>
+                          <button
+                            type="button"
+                            className="inline-flex h-9 w-9 shrink-0 items-center justify-center text-foreground transition-colors hover:text-gold"
+                            aria-expanded={sectionOpen}
+                            aria-controls={`side-nav-${item.id}`}
+                            onClick={() => toggleMenuSection(item.id)}
+                          >
+                            <span className="sr-only">
+                              {sectionOpen ? `Collapse ${item.label}` : `Expand ${item.label}`}
+                            </span>
+                            <PlusMark open={sectionOpen} />
+                          </button>
+                        </div>
+                        <SideNavFold open={sectionOpen} id={`side-nav-${item.id}`}>
+                          <ul className="flex flex-col gap-0.5 pb-2 pl-3 pt-1">
+                            {item.items.map((sub) =>
+                              isNavGroup(sub) ? (
+                                <li key={sub.heading}>
+                                  <button
+                                    type="button"
+                                    className="flex w-full items-center justify-between gap-2 py-1.5 text-left text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-gold"
+                                    aria-expanded={menuGroup === sub.heading}
+                                    aria-controls={`side-nav-group-${sub.heading.replace(/\s+/g, "-").toLowerCase()}`}
+                                    onClick={() =>
+                                      setMenuGroup((current) =>
+                                        current === sub.heading ? null : sub.heading,
+                                      )
+                                    }
+                                  >
+                                    {sub.heading}
+                                    <PlusMark open={menuGroup === sub.heading} />
+                                  </button>
+                                  <SideNavFold
+                                    open={menuGroup === sub.heading}
+                                    id={`side-nav-group-${sub.heading.replace(/\s+/g, "-").toLowerCase()}`}
+                                  >
+                                    <ul className="flex flex-col gap-0.5 pb-1 pl-2">
+                                      {sub.items.map((link) => (
+                                        <li key={link.href}>
+                                          <DropdownLink
+                                            href={link.href}
+                                            className="block py-1.5 text-[0.9rem] leading-snug text-foreground"
+                                            onClick={closeAll}
+                                          >
+                                            {link.label}
+                                          </DropdownLink>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </SideNavFold>
+                                </li>
+                              ) : (
+                                <li key={sub.href}>
+                                  <DropdownLink
+                                    href={sub.href}
+                                    className="block py-1.5 text-[0.9rem] leading-snug text-foreground"
+                                    onClick={closeAll}
+                                  >
+                                    {sub.label}
+                                  </DropdownLink>
+                                </li>
+                              ),
+                            )}
+                          </ul>
+                        </SideNavFold>
                       </li>
                     );
-                  }
-                  return (
-                    <li key={item.id}>
-                      <Link
-                        href={item.href}
-                        className="text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:text-gold"
-                        onClick={closeAll}
-                      >
-                        {item.label}
-                      </Link>
-                      <ul className="mt-3 flex flex-col gap-2.5 pl-5">
-                        {item.items.map((sub) =>
-                          isNavGroup(sub) ? (
-                            <li key={sub.heading}>
-                              <p className="mb-2 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-gold">
-                                {sub.heading}
-                              </p>
-                              <ul className="flex flex-col gap-2.5">
-                                {sub.items.map((link) => (
-                                  <li key={link.href}>
-                                    <DropdownLink
-                                      href={link.href}
-                                      className="text-[0.95rem] leading-snug text-foreground"
-                                      onClick={closeAll}
-                                    >
-                                      {link.label}
-                                    </DropdownLink>
-                                  </li>
-                                ))}
-                              </ul>
-                            </li>
-                          ) : (
-                            <li key={sub.href}>
-                              <DropdownLink
-                                href={sub.href}
-                                className="text-[0.95rem] leading-snug text-foreground"
-                                onClick={closeAll}
-                              >
-                                {sub.label}
-                              </DropdownLink>
-                            </li>
-                          ),
-                        )}
-                      </ul>
-                    </li>
-                  );
-                })}
-                <li>
-                  <Link
-                    href="/contact/"
-                    className="text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:text-gold"
-                    onClick={closeAll}
-                  >
-                    Contact
-                  </Link>
-                </li>
-              </ul>
-            </nav>
-          </div>
+                  })}
+                  <li>
+                    <Link href="/contact/" className={sideNavLinkClass} onClick={closeAll}>
+                      Contact
+                    </Link>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+          </>
         ) : null}
       </header>
       <TourForm open={tourOpen} onClose={() => setTourOpen(false)} />
