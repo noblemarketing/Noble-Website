@@ -1061,6 +1061,18 @@ export function availableHomes(limit = 6) {
     .slice(0, limit);
 }
 
+function isForSale(home: Home) {
+  return home.status === "available" || home.status === "under-contract";
+}
+
+/** Other for-sale homes in the same community, only when two or more are listed. */
+export function neighboringForSaleHomes(home: Home) {
+  if (!home.communitySlug) return [];
+  const listed = homes.filter((item) => item.communitySlug === home.communitySlug && isForSale(item));
+  if (listed.length < 2) return [];
+  return listed.filter((item) => item.slug !== home.slug);
+}
+
 export function featuredDesigns() {
   return homeDesigns.filter((design) => design.featured);
 }

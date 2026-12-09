@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Community, Home, HomeDesign } from "@/lib/data";
-import { formatPrice, statusLabel } from "@/lib/data";
+import { formatPrice, neighboringForSaleHomes, statusLabel } from "@/lib/data";
 import type { ListingDetails } from "@/lib/listings";
 import { site } from "@/lib/site";
 import { ButtonLink } from "./Button";
@@ -57,6 +57,7 @@ export function HomeListing({
   const fullAddress = listing.zip
     ? `${home.address}, ${home.city}, ${home.state} ${listing.zip}`
     : `${home.address}, ${home.city}, ${home.state}`;
+  const neighbors = neighboringForSaleHomes(home);
 
   const facts = [
     { label: "Bedrooms", value: String(home.beds) },
@@ -271,6 +272,47 @@ export function HomeListing({
                 </a>
               </div>
             ) : null}
+          </div>
+        </section>
+      ) : null}
+
+      {community && neighbors.length > 0 ? (
+        <section className="bg-background py-16 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="font-serif text-3xl text-primary sm:text-4xl lg:text-[2.75rem]">
+              Discover neighboring homes in <span className="italic">{community.name}</span>
+            </h2>
+            <div className="mt-10 grid gap-8 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
+              {neighbors.map((neighbor) => (
+                <Link
+                  key={neighbor.slug}
+                  href={`/homes/${neighbor.slug}/`}
+                  className="group block border border-border bg-background"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <Image
+                      src={neighbor.photo.src}
+                      alt={neighbor.photo.alt}
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 33vw"
+                      className="object-cover"
+                    />
+                    <StatusBadge status={neighbor.status} />
+                  </div>
+                  <div className="p-4">
+                    <p className="font-serif text-2xl text-primary">{neighbor.address}</p>
+                    <p className="text-sm text-foreground-muted">
+                      {neighbor.city}, {neighbor.state}
+                    </p>
+                    <p className="mt-1">{formatPrice(neighbor.price)}</p>
+                    <p className="mt-1 text-sm text-foreground-muted">
+                      {neighbor.beds} beds · {neighbor.baths} baths
+                      {neighbor.garage ? ` · ${neighbor.garage}` : ""}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
       ) : null}
