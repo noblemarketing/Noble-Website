@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { splashFramePaths, splashLogoViewBox, splashMonogramPath } from "@/data/splash-logo-paths";
 import { fullAddress, site } from "@/lib/site";
 
 const explore = [
@@ -53,17 +53,6 @@ function FooterLink({
   );
 }
 
-function FooterMonogram() {
-  return (
-    <svg viewBox={splashLogoViewBox} className="h-20 w-20 text-on-dark" aria-hidden>
-      {splashFramePaths.map((path) => (
-        <path key={path.d} d={path.d} fill="none" stroke="currentColor" strokeWidth={5.5} />
-      ))}
-      <path d={splashMonogramPath} fill="currentColor" />
-    </svg>
-  );
-}
-
 function InstagramIcon() {
   return (
     <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" aria-hidden>
@@ -88,7 +77,13 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl sm:grid-cols-2 lg:grid-cols-5">
         <div className="flex items-center border-b border-on-dark/15 px-4 py-10 sm:col-span-2 sm:px-6 lg:col-span-1 lg:border-b-0 lg:border-r lg:px-8">
           <Link href="/" className="inline-flex" aria-label={site.name}>
-            <FooterMonogram />
+            <Image
+              src={site.logos.stackedLight.src}
+              alt=""
+              width={site.logos.stackedLight.width}
+              height={site.logos.stackedLight.height}
+              className="h-36 w-auto object-contain sm:h-40"
+            />
           </Link>
         </div>
         <div className="border-b border-on-dark/15 px-4 py-10 sm:px-6 lg:border-b-0 lg:border-r lg:px-8">
