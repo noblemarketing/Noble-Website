@@ -79,9 +79,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <InspirationGallery />
-
       <Testimonials reviews={reviews} />
+
+      <InspirationGallery />
     </>
   );
 }
