@@ -20,17 +20,21 @@ export function InstagramFeed() {
     <section className="on-dark bg-walnut text-on-dark" aria-labelledby="instagram-feed-heading">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <div className="flex flex-col gap-10 lg:grid lg:grid-cols-[minmax(16rem,0.34fr)_1fr] lg:items-center lg:gap-14 xl:gap-20">
-          <div className="max-w-sm">
-            <p className="eyebrow text-gold">On Instagram</p>
-            <h2 id="instagram-feed-heading" className="mt-3 font-serif text-3xl text-on-dark sm:text-4xl lg:text-[2.75rem]">
-              @{instagramProfile.username}
+          <div className="flex items-center gap-2 sm:block sm:max-w-sm">
+            <p className="eyebrow hidden text-gold sm:block">On Instagram</p>
+            <h2
+              id="instagram-feed-heading"
+              className="min-w-0 whitespace-nowrap font-serif text-[0.95rem] leading-none text-on-dark sm:mt-3 sm:whitespace-normal sm:text-4xl sm:leading-tight lg:text-[2.75rem]"
+            >
+              <span className="sm:hidden">On Instagram at {site.shortName}</span>
+              <span className="hidden sm:inline">@{instagramProfile.username}</span>
             </h2>
             <ButtonLink
               href={site.instagram}
               external
               target="_blank"
               rel="noreferrer"
-              className="mt-8"
+              className="shrink-0 !min-h-9 !px-3 !text-[0.7rem] sm:mt-8 sm:!min-h-12 sm:!px-6 sm:!text-[0.875rem]"
             >
               Follow
             </ButtonLink>
