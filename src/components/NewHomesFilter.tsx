@@ -1,9 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Button } from "./Button";
 import {
   type Home,
   formatPrice,
@@ -71,6 +70,19 @@ function matches(home: Home, selected: Set<FilterId>) {
   return true;
 }
 
+function PlusMark({ open }: { open: boolean }) {
+  return (
+    <svg
+      className={`h-2.5 w-2.5 shrink-0 transition-transform duration-300 ease-out ${open ? "rotate-45" : ""}`}
+      viewBox="0 0 10 10"
+      fill="none"
+      aria-hidden
+    >
+      <path d="M5 1v8M1 5h8" stroke="currentColor" strokeWidth="1.15" strokeLinecap="square" />
+    </svg>
+  );
+}
+
 function FilterCheck({
   id,
   label,
@@ -98,6 +110,7 @@ function FilterCheck({
 export function NewHomesFilter({ homes }: { homes: Home[] }) {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<Set<FilterId>>(new Set());
+  const panelId = useId();
 
   const cities = useMemo(
     () => [...new Set(homes.map((home) => home.city))].sort(),
@@ -121,21 +134,24 @@ export function NewHomesFilter({ homes }: { homes: Home[] }) {
   const count = selected.size;
 
   return (
-    <>
-      <div className="mt-8">
-        <Button
-          type="button"
-          variant={open || count > 0 ? "primary" : "secondary"}
-          aria-expanded={open}
-          aria-controls="homes-filter-panel"
-          onClick={() => setOpen((value) => !value)}
-        >
+    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <button
+        type="button"
+        className="flex w-full min-h-11 items-center gap-4 text-foreground"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((value) => !value)}
+      >
+        <span className="text-[0.78rem] font-semibold uppercase tracking-[0.14em]">
           Filter{count > 0 ? ` (${count})` : ""}
-        </Button>
+        </span>
+        <span className="h-px min-w-8 flex-1 bg-gold" aria-hidden />
+        <PlusMark open={open} />
+      </button>
         {open ? (
           <div
-            id="homes-filter-panel"
-            className="mt-4 border border-border bg-linen p-6 shadow-[0_12px_32px_color-mix(in_srgb,var(--color-walnut)_12%,transparent)]"
+            id={panelId}
+            className="mt-6 border border-border bg-linen p-6 shadow-[0_12px_32px_color-mix(in_srgb,var(--color-walnut)_12%,transparent)]"
           >
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               <fieldset>
@@ -222,9 +238,8 @@ export function NewHomesFilter({ homes }: { homes: Home[] }) {
             </div>
           </div>
         ) : null}
-      </div>
 
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((home) => (
           <Link key={home.slug} href={`/homes/${home.slug}/`} className="block border border-border">
             <div className="relative aspect-[4/3]">
@@ -248,6 +263,6 @@ export function NewHomesFilter({ homes }: { homes: Home[] }) {
       {filtered.length === 0 ? (
         <p className="mt-8 text-foreground-muted">No homes match these filters. Try clearing one or two.</p>
       ) : null}
-    </>
+    </div>
   );
 }
