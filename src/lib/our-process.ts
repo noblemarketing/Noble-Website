@@ -95,11 +95,17 @@ export const ourProcessFallback: OurProcessPage = {
       gallerySlug: "front-exterior",
       icon: "MapPin",
       image: {
-        src: img("2020/09/RALEIGHREARSIGN-copy.jpg"),
-        alt: "Homesite sign for a Pine Hill Building Co. community",
-        width: 800,
-        height: 600,
+        src: "/images/process/location.jpg",
+        alt: "A couple looking at Pine Hill Building Co. homes on a laptop at a kitchen island",
+        width: 818,
+        height: 1024,
       },
+      photos: [
+        {
+          src: "/images/process/location.jpg",
+          alt: "A couple looking at Pine Hill Building Co. homes on a laptop at a kitchen island",
+        },
+      ],
       body: [
         block(
           "Finding the right neighborhood and location is the first step. Then it comes down to choosing the homesite. Location is the one thing you won't be able to change later, so we take the time to get it right with you. We're always looking for new locations and new neighborhoods, too.",
