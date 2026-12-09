@@ -7,6 +7,7 @@ import {
   type Home,
   formatPrice,
   garageCars,
+  homeHoverPhoto,
   homeLayoutFeatures,
 } from "@/lib/data";
 import { StatusBadge } from "./StatusBadge";
@@ -110,6 +111,7 @@ function FilterCheck({
 export function NewHomesFilter({ homes }: { homes: Home[] }) {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<Set<FilterId>>(new Set());
+  const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   const panelId = useId();
 
   const cities = useMemo(
@@ -240,10 +242,34 @@ export function NewHomesFilter({ homes }: { homes: Home[] }) {
         ) : null}
 
       <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((home) => (
-          <Link key={home.slug} href={`/homes/${home.slug}/`} className="block border border-border">
-            <div className="relative aspect-[4/3]">
-              <Image src={home.photo.src} alt={home.photo.alt} fill className="object-cover" sizes="33vw" />
+        {filtered.map((home) => {
+          const hover = homeHoverPhoto(home);
+          const showHover = Boolean(hover && hoveredSlug === home.slug);
+          return (
+          <Link
+            key={home.slug}
+            href={`/homes/${home.slug}/`}
+            className="group block border border-border"
+            onMouseEnter={() => setHoveredSlug(home.slug)}
+            onMouseLeave={() => setHoveredSlug(null)}
+          >
+            <div className="relative aspect-[4/3] overflow-hidden">
+              <Image
+                src={home.photo.src}
+                alt={home.photo.alt}
+                fill
+                className={`object-cover transition-opacity duration-500 ${showHover ? "opacity-0" : "opacity-100"}`}
+                sizes="33vw"
+              />
+              {hover ? (
+                <Image
+                  src={hover.src}
+                  alt=""
+                  fill
+                  className={`object-cover transition-opacity duration-500 ${showHover ? "opacity-100" : "opacity-0"}`}
+                  sizes="33vw"
+                />
+              ) : null}
               <StatusBadge status={home.status} />
             </div>
             <div className="p-4">
@@ -258,7 +284,8 @@ export function NewHomesFilter({ homes }: { homes: Home[] }) {
               </p>
             </div>
           </Link>
-        ))}
+          );
+        })}
       </div>
       {filtered.length === 0 ? (
         <p className="mt-8 text-foreground-muted">No homes match these filters. Try clearing one or two.</p>

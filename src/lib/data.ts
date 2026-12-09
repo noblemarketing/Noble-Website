@@ -1059,3 +1059,40 @@ export function homeBySlug(slug: string) {
 export function designBySlug(slug: string) {
   return homeDesigns.find((design) => design.slug === slug);
 }
+
+type Photo = Home["photo"];
+
+/** Second listing views for card hover — fall back to the plan photo when missing. */
+const homeHoverPhotos: Partial<Record<string, Photo>> = {
+  "3-balsam-lane": {
+    src: img("2026/01/3-web-or-mls-BSV-3-600x400.jpeg"),
+    alt: "Another view of 3 Balsam Lane, Lititz, PA",
+    width: 600,
+    height: 400,
+  },
+  "1225-hunsicker-rd": {
+    src: img("2026/01/001-Vincent-Morgan-RE-Media_1225-Hunsicker-Rd-001-600x400.jpg"),
+    alt: "Another view of 1225 Hunsicker Road, Lancaster, PA",
+    width: 600,
+    height: 400,
+  },
+  "421-cannon-way": {
+    src: img("2026/03/13-web-or-mls-BSV-13-600x400.jpeg"),
+    alt: "Another view of 421 Cannon Way, Lebanon, PA",
+    width: 600,
+    height: 400,
+  },
+};
+
+export function homeHoverPhoto(home: Home): Photo | null {
+  const extra = homeHoverPhotos[home.slug];
+  if (extra && extra.src !== home.photo.src) return extra;
+  const design = designBySlug(home.designSlug);
+  if (design && design.photo.src !== home.photo.src) {
+    return {
+      ...design.photo,
+      alt: `Another view of ${home.address}`,
+    };
+  }
+  return null;
+}
