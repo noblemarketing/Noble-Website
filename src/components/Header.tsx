@@ -67,7 +67,7 @@ const aboutNav: NavItem = {
 
 const galleryNav: NavItem = { type: "link", href: "/gallery/", label: "Gallery" };
 
-const navItems: NavItem[] = [...leftNav, aboutNav, galleryNav];
+const navItems: NavItem[] = [...leftNav, galleryNav, aboutNav];
 
 function MenuIcon() {
   return (
@@ -308,17 +308,17 @@ export function Header() {
             <div className="hidden min-w-0 flex-1 items-center justify-evenly lg:flex group-data-[compact=true]/header:lg:hidden">
               <ul className="flex items-center gap-5 xl:gap-7">
                 <NavEntry
+                  item={galleryNav}
+                  openDropdown={openDropdown}
+                  setOpenDropdown={setOpenDropdown}
+                  navLinkClass={navLinkClass}
+                />
+                <NavEntry
                   item={aboutNav}
                   openDropdown={openDropdown}
                   setOpenDropdown={setOpenDropdown}
                   navLinkClass={navLinkClass}
                   menuAlign="right"
-                />
-                <NavEntry
-                  item={galleryNav}
-                  openDropdown={openDropdown}
-                  setOpenDropdown={setOpenDropdown}
-                  navLinkClass={navLinkClass}
                 />
               </ul>
               <ButtonLink
