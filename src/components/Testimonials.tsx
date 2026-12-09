@@ -6,16 +6,28 @@ import type { Review } from "@/lib/data";
 
 const FADE_MS = 500;
 
+function hasMultipleNames(name: string) {
+  return /(?:^|\s)(?:and|&)(?:\s|$)/i.test(name);
+}
+
 function splitAttribution(attribution: string) {
   const dash = attribution.split(" — ");
+  let name = attribution;
+  let detail = "";
   if (dash.length >= 2) {
-    return { name: dash[0].trim(), detail: dash.slice(1).join(" — ").trim() };
+    name = dash[0].trim();
+    detail = dash.slice(1).join(" — ").trim();
+  } else {
+    const comma = attribution.lastIndexOf(", ");
+    if (comma > 0) {
+      name = attribution.slice(0, comma).trim();
+      detail = attribution.slice(comma + 2).trim();
+    }
   }
-  const comma = attribution.lastIndexOf(", ");
-  if (comma > 0) {
-    return { name: attribution.slice(0, comma).trim(), detail: attribution.slice(comma + 2).trim() };
+  if (detail && /^homeowners?$/i.test(detail) && hasMultipleNames(name)) {
+    detail = "homeowners";
   }
-  return { name: attribution, detail: "" };
+  return { name, detail };
 }
 
 function fadeClass(active: boolean) {

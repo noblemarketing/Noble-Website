@@ -792,12 +792,12 @@ export const reviews: Review[] = [
   {
     quote:
       "First encounter and lasting impressions added up to an excellent experience with New Home specialist Nicole Enck. As first-time home builders, we were naïve, anxious, and excited to begin the journey. Nicole put our anxieties to rest immediately with her personal skills, obvious expertise in the business, and positive relationship with the builder. We now live in our perfect home!",
-    attribution: "Wayne and Theresa Kern — homeowner",
+    attribution: "Wayne and Theresa Kern — homeowners",
   },
   {
     quote:
       "Working with Nicole was an absolute pleasure! She was very knowledgeable and always had time to listen and answer our questions. She made the purchase of our home very easy and stress free! Nicole made us feel comfortable from the outset.",
-    attribution: "Steve & Lisa Kristovensky — homeowner",
+    attribution: "Steve & Lisa Kristovensky — homeowners",
   },
   {
     quote:
