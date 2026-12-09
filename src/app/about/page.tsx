@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { InspirationGallery } from "@/components/InspirationGallery";
-import { aboutPage } from "@/lib/data";
+import { aboutPage, aboutTeam } from "@/lib/data";
 
 export const metadata = { title: "About Us" };
 
@@ -57,6 +57,30 @@ export default function AboutPage() {
             className="object-cover object-center"
           />
         </div>
+      </section>
+
+      <section className="bg-background px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-4 sm:gap-x-6 sm:gap-y-12">
+          {aboutTeam.map((member) => (
+            <li key={member.slug} className="text-center">
+              <div className="relative mx-auto aspect-[5/6] w-full max-w-[16rem] overflow-hidden">
+                <Image
+                  src={`/images/about/team/${member.slug}.jpg`}
+                  alt={member.title ? `${member.name}, ${member.title}` : member.name}
+                  fill
+                  sizes="(max-width: 640px) 50vw, 25vw"
+                  className="object-cover object-[center_18%]"
+                />
+              </div>
+              <p className="mt-4 font-serif text-lg text-primary sm:text-xl">{member.name}</p>
+              {member.title ? (
+                <p className="mt-1 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-foreground-muted">
+                  {member.title}
+                </p>
+              ) : null}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <InspirationGallery />

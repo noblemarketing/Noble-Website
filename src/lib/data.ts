@@ -953,6 +953,17 @@ export const aboutPage = {
   },
 };
 
+export const aboutTeam = [
+  { name: "Nicole Enck", title: "Sales Manager", slug: "nicole-enck" },
+  { name: "Justin Brenneman", title: "Estimating & Purchasing", slug: "justin-brenneman" },
+  { name: "Becky Garman", title: "", slug: "becky-garman" },
+  { name: "Michael Garman", title: "President", slug: "michael-garman" },
+  { name: "Paul Commero", title: "Home Designer", slug: "paul-commero" },
+  { name: "Matthew Garman", title: "Partner & Construction Manager", slug: "matthew-garman" },
+  { name: "Jake Garman", title: "", slug: "jake-garman" },
+  { name: "Charles Sensenig", title: "Partner & Director of Operations", slug: "charles-sensenig" },
+];
+
 export const personalOptionsPage = {
   heroLeft: {
     src: img("2020/09/SL-029-Aspen-Kitchen-1-1024x683.jpg"),
