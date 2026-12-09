@@ -1687,10 +1687,10 @@ export const rooms: GalleryRoom[] = [
     slug: "exterior-style",
     label: "Exterior Style",
     photo: {
-      src: img("2020/09/BSV-156-1024x683.jpg"),
-      alt: "Exterior of a Pine Hill home",
+      src: "/images/gallery/exterior-style.jpg",
+      alt: "Dusk exterior of a Pine Hill home with a lit stone entry and three-car garage",
       width: 1024,
-      height: 683,
+      height: 756,
     },
     photos: [
       {
