@@ -60,10 +60,17 @@ function PersonalizeIcon() {
 function BuildIcon() {
   return (
     <Frame>
-      <path d="M16 36 L32 20 L48 36" />
-      <path d="M20 36 v12 h24 v-12" />
-      <path d="M28 48 v-10 h8 v10" />
-      <path d="M36 26 h6 v6" />
+      <path d="M16 48 h32" />
+      <path d="M36 40 v8" />
+      <path d="M34.5 40 h3" />
+      <g transform="rotate(-40 29 30)">
+        <path d="M27.5 22 v20" />
+        <path d="M31.5 22 v20" />
+        <path d="M27.5 42 h4" />
+        <path d="M20 16 h19 v8 H20 z" />
+        <path d="M20 24 l-4 6" />
+        <path d="M24 24 l-3 6" />
+      </g>
     </Frame>
   );
 }
