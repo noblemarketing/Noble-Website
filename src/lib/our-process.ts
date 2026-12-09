@@ -139,14 +139,14 @@ export const ourProcessFallback: OurProcessPage = {
       icon: "Landmark",
       image: {
         src: "/images/process/financing.jpg",
-        alt: "Pine Hill Building Co. home under construction, white siding and stone, with graded earth in the foreground",
-        width: 1800,
-        height: 2400,
+        alt: "A handshake in front of a home",
+        width: 1024,
+        height: 500,
       },
       photos: [
         {
           src: "/images/process/financing.jpg",
-          alt: "Pine Hill Building Co. home under construction, white siding and stone, with graded earth in the foreground",
+          alt: "A handshake in front of a home",
         },
       ],
       body: [
@@ -180,11 +180,17 @@ export const ourProcessFallback: OurProcessPage = {
       gallerySlug: "fireplaces",
       icon: "KeyRound",
       image: {
-        src: img("2020/09/Family-Room-1-1024x683.jpg"),
-        alt: "Family room in a Pine Hill Building Co. home",
+        src: "/images/process/relationships.jpg",
+        alt: "A couple holding hands in front of a home",
         width: 1024,
-        height: 683,
+        height: 682,
       },
+      photos: [
+        {
+          src: "/images/process/relationships.jpg",
+          alt: "A couple holding hands in front of a home",
+        },
+      ],
       body: [
         block(
           "Once you become a Pine Hill Building Co. homeowner, you're considered family. We stand behind our homes with a 1-year home warranty. [check: warranty still offered as stated]",
