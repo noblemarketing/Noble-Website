@@ -19,6 +19,7 @@ export type ProcessStep = {
   image: ProcessPhoto;
   gallerySlug: string;
   galleryOffset?: number;
+  photos?: { src: string; alt: string }[];
 };
 
 export type ProcessFaq = {
@@ -130,7 +131,18 @@ export const ourProcessFallback: OurProcessPage = {
       gallerySlug: "front-exterior",
       galleryOffset: 4,
       icon: "Landmark",
-      image: null,
+      image: {
+        src: "/images/process/financing.jpg",
+        alt: "Pine Hill Building Co. home under construction, white siding and stone, with graded earth in the foreground",
+        width: 1800,
+        height: 2400,
+      },
+      photos: [
+        {
+          src: "/images/process/financing.jpg",
+          alt: "Pine Hill Building Co. home under construction, white siding and stone, with graded earth in the foreground",
+        },
+      ],
       body: [
         block(
           "With [check: years of experience] in new construction, we've built good working relationships with lenders who have proven reliable and professional. We'll give you a list of preferred lenders and ask you to talk with them about construction loans and getting pre-approved, so you can move forward with confidence.",
@@ -343,6 +355,7 @@ function mapPage(raw: Record<string, unknown>): OurProcessPage {
               navLabel: fallback.navLabel,
               gallerySlug: fallback.gallerySlug,
               galleryOffset: fallback.galleryOffset,
+              photos: fallback.photos,
               body: (step.body as PortableBlock[])?.length
                 ? (step.body as PortableBlock[])
                 : fallback.body,

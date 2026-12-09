@@ -7,6 +7,8 @@ import { roomBySlug } from "@/lib/gallery";
 import type { ProcessPhoto, ProcessStep } from "@/lib/our-process";
 
 function photosForStep(step: ProcessStep): { src: string; alt: string }[] {
+  if (step.photos?.length) return step.photos;
+
   const room = roomBySlug(step.gallerySlug);
   const seen = new Set<string>();
   const pool: { src: string; alt: string }[] = [];
@@ -104,17 +106,27 @@ export function ProcessSteps({ heading, steps }: { heading: string; steps: Proce
             className="mx-auto max-w-xl text-center text-sm leading-relaxed text-foreground-muted sm:text-base"
           />
 
-          <div className="mt-14 grid grid-cols-2 gap-3 sm:mt-20 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+          <div
+            className={
+              photos.length === 1
+                ? "mt-14 sm:mt-20"
+                : "mt-14 grid grid-cols-2 gap-3 sm:mt-20 sm:gap-4 lg:grid-cols-4 lg:gap-5"
+            }
+          >
             {photos.map((photo) => (
               <div
                 key={photo.src}
-                className="relative aspect-[4/5] overflow-hidden border border-walnut/30 bg-surface"
+                className={
+                  photos.length === 1
+                    ? "relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden border border-walnut/30 bg-surface sm:max-w-md"
+                    : "relative aspect-[4/5] overflow-hidden border border-walnut/30 bg-surface"
+                }
               >
                 <Image
                   src={photo.src}
                   alt={photo.alt}
                   fill
-                  sizes="(max-width: 1024px) 50vw, 25vw"
+                  sizes={photos.length === 1 ? "(max-width: 1024px) 90vw, 32rem" : "(max-width: 1024px) 50vw, 25vw"}
                   className="object-cover object-center"
                 />
               </div>
