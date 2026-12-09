@@ -1,7 +1,22 @@
 export const socialGridPhotos = [
   {
-    src: "/images/homepage/instagram-backdrop.jpg",
-    alt: "Open living room with a tufted sofa, wood coffee table, and brass chandelier looking through to the kitchen in a Pine Hill Building Co. home",
+    src: "/images/instagram/post-01.jpg",
+    alt: "Meet the Charleston II home design by Pine Hill Building Co.",
+    href: "https://www.instagram.com/phbchomes/p/DfvBtKFlNVv/",
+  },
+  {
+    src: "/images/instagram/post-02.jpg",
+    alt: "Meet the Aspen home design by Pine Hill Building Co.",
+    href: "https://www.instagram.com/phbchomes/",
+  },
+  {
+    src: "/images/instagram/post-03.jpg",
+    alt: "Pine Hill Building Co. home at 421 Cannon Way in Lebanon, awarded Best in Show at the Lebanon County Parade of Homes",
+    href: "https://www.instagram.com/phbchomes/p/De1q6jbkQPl/",
+  },
+  {
+    src: "/images/instagram/post-04.jpg",
+    alt: "Dining room with a round table, spindle chairs, and a circular chandelier in a Pine Hill Building Co. home",
     href: "https://www.instagram.com/phbchomes/",
   },
   {
@@ -10,14 +25,9 @@ export const socialGridPhotos = [
     href: "https://www.instagram.com/phbchomes/",
   },
   {
-    src: "/images/instagram/post-04.jpg",
-    alt: "Dining room with a round table, spindle chairs, and a circular chandelier in a Pine Hill Building Co. home",
-    href: "https://www.instagram.com/phbchomes/",
-  },
-  {
     src: "/images/instagram/post-07.jpg",
     alt: "Primary bath with a freestanding tub and walk-in closet in a Pine Hill Building Co. home",
-    href: "https://www.instagram.com/phbchomes/",
+    href: "https://www.instagram.com/phbchomes/p/De_6y2UEi2k/",
   },
 ] as const;
 
@@ -46,7 +56,7 @@ export const instagramPosts = [
   {
     src: "/images/instagram/post-01.jpg",
     alt: "Meet the Charleston II home design by Pine Hill Building Co.",
-    href: "https://www.instagram.com/phbchomes/",
+    href: "https://www.instagram.com/phbchomes/p/DfvBtKFlNVv/",
   },
   {
     src: "/images/instagram/post-02.jpg",
@@ -76,7 +86,7 @@ export const instagramPosts = [
   {
     src: "/images/instagram/post-07.jpg",
     alt: "Primary bath with a freestanding tub and walk-in closet in a Pine Hill Building Co. home",
-    href: "https://www.instagram.com/phbchomes/",
+    href: "https://www.instagram.com/phbchomes/p/De_6y2UEi2k/",
   },
   {
     src: "/images/instagram/post-08.jpg",
