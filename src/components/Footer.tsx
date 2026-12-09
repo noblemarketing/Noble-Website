@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { splashFramePaths, splashLogoViewBox, splashMonogramPath } from "@/data/splash-logo-paths";
 import { fullAddress, site } from "@/lib/site";
 
 const explore = [
@@ -52,9 +53,20 @@ function FooterLink({
   );
 }
 
+function FooterMonogram() {
+  return (
+    <svg viewBox={splashLogoViewBox} className="h-20 w-20 text-on-dark" aria-hidden>
+      {splashFramePaths.map((path) => (
+        <path key={path.d} d={path.d} fill="none" stroke="currentColor" strokeWidth={5.5} />
+      ))}
+      <path d={splashMonogramPath} fill="currentColor" />
+    </svg>
+  );
+}
+
 function InstagramIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden>
+    <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" aria-hidden>
       <rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5" stroke="currentColor" strokeWidth="1.5" />
       <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.5" />
       <circle cx="17.4" cy="6.6" r="1.05" fill="currentColor" />
@@ -64,7 +76,7 @@ function InstagramIcon() {
 
 function FacebookIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden>
+    <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor" aria-hidden>
       <path d="M14.2 8.8h3.1V5.5h-3.1c-2.4 0-4.3 1.9-4.3 4.3v1.6H7.6v3.2h2.3V22h3.4v-7.4h2.9l.6-3.2h-3.5V9.8c0-.6.5-1 1-1Z" />
     </svg>
   );
@@ -73,7 +85,12 @@ function FacebookIcon() {
 export function Footer() {
   return (
     <footer className="on-dark bg-walnut text-on-dark">
-      <div className="mx-auto grid max-w-7xl sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-7xl sm:grid-cols-2 lg:grid-cols-5">
+        <div className="flex items-center border-b border-on-dark/15 px-4 py-10 sm:col-span-2 sm:px-6 lg:col-span-1 lg:border-b-0 lg:border-r lg:px-8">
+          <Link href="/" className="inline-flex" aria-label={site.name}>
+            <FooterMonogram />
+          </Link>
+        </div>
         <div className="border-b border-on-dark/15 px-4 py-10 sm:px-6 lg:border-b-0 lg:border-r lg:px-8">
           <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Explore</h2>
           <ul className="mt-5 space-y-1">
@@ -96,14 +113,14 @@ export function Footer() {
         </div>
         <div className="border-b border-on-dark/15 px-4 py-10 sm:px-6 lg:border-b-0 lg:border-r lg:px-8">
           <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Follow</h2>
-          <ul className="mt-5 flex items-center gap-3">
+          <ul className="mt-5 flex items-center gap-4">
             <li>
-              <FooterLink href={site.instagram} external className="h-11 w-11 justify-center" label="Instagram">
+              <FooterLink href={site.instagram} external className="h-12 w-12 justify-center" label="Instagram">
                 <InstagramIcon />
               </FooterLink>
             </li>
             <li>
-              <FooterLink href={site.facebook} external className="h-11 w-11 justify-center" label="Facebook">
+              <FooterLink href={site.facebook} external className="h-12 w-12 justify-center" label="Facebook">
                 <FacebookIcon />
               </FooterLink>
             </li>
@@ -120,8 +137,8 @@ export function Footer() {
           <p className="mt-2">
             <FooterLink href={`mailto:${site.email}`}>{site.email}</FooterLink>
           </p>
-          <p className="mt-6">
-            <FooterLink href="/privacy-policy/" className="text-sm">
+          <p className="mt-6 text-xs text-on-dark/70">
+            <FooterLink href="/privacy-policy/" className="text-xs">
               Privacy Policy
             </FooterLink>
           </p>
