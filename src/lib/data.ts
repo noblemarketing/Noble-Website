@@ -1026,8 +1026,8 @@ export const landPage = {
   hero: {
     src: "/images/build-on-your-land/hero.jpg",
     alt: "Aerial view of Pine Hill Building Co. homes and open homesites along a neighborhood street",
-    width: 1024,
-    height: 682,
+    width: 2400,
+    height: 1598,
   },
   body: [
     "Building a home on your own land lets you tailor every part of it to how you live. From the homesite to the layout, our team guides you through each step of construction so the process stays personal and clear.",
