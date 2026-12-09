@@ -1,15 +1,49 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useRef } from "react";
 import { socialPhones } from "@/lib/instagram";
 import { site } from "@/lib/site";
+
+function PhoneVideo({ src, poster, alt }: { src: string; poster: string; alt: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    node.muted = true;
+    const play = () => node.play().catch(() => undefined);
+    play();
+    node.addEventListener("canplay", play);
+    return () => node.removeEventListener("canplay", play);
+  }, []);
+
+  return (
+    <video
+      ref={ref}
+      className="absolute inset-0 h-full w-full object-cover object-top"
+      src={src}
+      poster={poster}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="auto"
+      aria-label={alt}
+    />
+  );
+}
 
 function Phone({
   src,
   alt,
   crop,
+  video,
 }: {
   src: string;
   alt: string;
   crop?: "left" | "right";
+  video?: string;
 }) {
   return (
     <article
@@ -32,13 +66,17 @@ function Phone({
       <div className="absolute inset-0 rounded-[2.55rem] bg-gradient-to-br from-[#f4f4f5] via-[#a1a1aa] to-[#3f3f46] p-[2px] shadow-[0_24px_50px_rgba(0,0,0,0.45)]">
         <div className="h-full w-full rounded-[2.45rem] bg-[#0c0c0d] p-[7px]">
           <div className="relative h-full w-full overflow-hidden rounded-[2.05rem] bg-walnut">
-            <Image
-              src={src}
-              alt={alt}
-              fill
-              sizes="(max-width: 640px) 60vw, 260px"
-              className="object-cover object-top"
-            />
+            {video ? (
+              <PhoneVideo src={video} poster={src} alt={alt} />
+            ) : (
+              <Image
+                src={src}
+                alt={alt}
+                fill
+                sizes="(max-width: 640px) 60vw, 260px"
+                className="object-cover object-top"
+              />
+            )}
             <div
               aria-hidden
               className="absolute left-1/2 top-3 z-10 h-[1.65rem] w-[6.4rem] -translate-x-1/2 rounded-full bg-black"
@@ -65,6 +103,7 @@ export function InstagramFeed() {
             key={phone.src}
             src={phone.src}
             alt={phone.alt}
+            video={"video" in phone ? phone.video : undefined}
             crop={index === 0 ? "left" : index === socialPhones.length - 1 ? "right" : undefined}
           />
         ))}

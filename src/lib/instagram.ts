@@ -2,23 +2,24 @@
 export const socialPhones = [
   {
     src: "/images/social/phones/01.jpg",
-    alt: "Pine Hill Building Co. social screenshot one",
+    alt: "Wood kitchen with a plaster hood, lantern pendant, and cream island in a Pine Hill Building Co. home",
   },
   {
     src: "/images/social/phones/02.jpg",
-    alt: "Pine Hill Building Co. social screenshot two",
+    alt: "Wood cabinets, plaster range hood, and a gas cooktop in a Pine Hill Building Co. kitchen",
   },
   {
     src: "/images/social/phones/03.jpg",
-    alt: "Pine Hill Building Co. social screenshot three",
+    video: "/videos/social/kitchen-wood.mp4",
+    alt: "Kitchen reel of a wood-and-cream Pine Hill Building Co. kitchen",
   },
   {
     src: "/images/social/phones/04.jpg",
-    alt: "Pine Hill Building Co. social screenshot four",
+    alt: "Wood cabinets and a quartz counter in a Pine Hill Building Co. kitchen",
   },
   {
     src: "/images/social/phones/05.jpg",
-    alt: "Pine Hill Building Co. social screenshot five",
+    alt: "Floor-to-ceiling wood pantry cabinets in a Pine Hill Building Co. kitchen",
   },
 ] as const;
 
