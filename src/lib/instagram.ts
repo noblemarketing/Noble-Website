@@ -1,33 +1,24 @@
-export const socialGridPhotos = [
+/** Drop screenshots over public/images/social/phones/01.jpg through 05.jpg. */
+export const socialPhones = [
   {
-    src: "/images/instagram/post-01.jpg",
-    alt: "Meet the Charleston II home design by Pine Hill Building Co.",
-    href: "https://www.instagram.com/phbchomes/p/DfvBtKFlNVv/",
+    src: "/images/social/phones/01.jpg",
+    alt: "Pine Hill Building Co. social screenshot one",
   },
   {
-    src: "/images/instagram/post-02.jpg",
-    alt: "Meet the Aspen home design by Pine Hill Building Co.",
-    href: "https://www.instagram.com/phbchomes/",
+    src: "/images/social/phones/02.jpg",
+    alt: "Pine Hill Building Co. social screenshot two",
   },
   {
-    src: "/images/instagram/post-03.jpg",
-    alt: "Pine Hill Building Co. home at 421 Cannon Way in Lebanon, awarded Best in Show at the Lebanon County Parade of Homes",
-    href: "https://www.instagram.com/phbchomes/p/De1q6jbkQPl/",
+    src: "/images/social/phones/03.jpg",
+    alt: "Pine Hill Building Co. social screenshot three",
   },
   {
-    src: "/images/instagram/post-04.jpg",
-    alt: "Dining room with a round table, spindle chairs, and a circular chandelier in a Pine Hill Building Co. home",
-    href: "https://www.instagram.com/phbchomes/",
+    src: "/images/social/phones/04.jpg",
+    alt: "Pine Hill Building Co. social screenshot four",
   },
   {
-    src: "/images/instagram/post-05.jpg",
-    alt: "Kitchen with lantern pendants and black-framed windows in a Pine Hill Building Co. home",
-    href: "https://www.instagram.com/phbchomes/",
-  },
-  {
-    src: "/images/instagram/post-07.jpg",
-    alt: "Primary bath with a freestanding tub and walk-in closet in a Pine Hill Building Co. home",
-    href: "https://www.instagram.com/phbchomes/p/De_6y2UEi2k/",
+    src: "/images/social/phones/05.jpg",
+    alt: "Pine Hill Building Co. social screenshot five",
   },
 ] as const;
 
