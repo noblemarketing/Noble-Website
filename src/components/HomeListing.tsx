@@ -176,7 +176,7 @@ export function HomeListing({
       {listing.gallery?.length ? <ListingGallery rooms={listing.gallery} /> : null}
 
       {listing.plans?.length ? (
-        <section className="bg-background py-16 sm:py-24">
+        <section className="bg-surface py-16 sm:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="flex items-center gap-6">
               <h2 className="shrink-0 font-serif text-3xl uppercase tracking-[0.18em] text-primary sm:text-4xl">
@@ -192,7 +192,7 @@ export function HomeListing({
             <div className="mt-12 grid items-start gap-10 sm:grid-cols-2 sm:gap-8">
               {listing.plans.map((plan) => (
                 <figure key={plan.src} className="flex flex-col items-center">
-                  <div className="relative w-full">
+                  <div className="relative w-full overflow-hidden border border-walnut/10 bg-white shadow-[0_12px_32px_color-mix(in_srgb,var(--color-walnut)_10%,transparent)]">
                     <Image
                       src={plan.src}
                       alt={plan.alt}
