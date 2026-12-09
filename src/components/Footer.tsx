@@ -25,7 +25,7 @@ function FooterLink({
   href,
   children,
   external,
-  className = "text-base",
+  className = "text-[0.95rem]",
   label,
 }: {
   href: string;
@@ -73,90 +73,99 @@ function FacebookIcon() {
   );
 }
 
+function NavColumn({ title, items }: { title: string; items: { href: string; label: string }[] }) {
+  return (
+    <div>
+      <h2 className="font-serif text-sm uppercase tracking-[0.16em] text-gold">{title}</h2>
+      <ul className="mt-3 space-y-0.5">
+        {items.map((item) => (
+          <li key={item.href}>
+            <FooterLink href={item.href}>{item.label}</FooterLink>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function Footer() {
   return (
     <footer className="on-dark bg-walnut text-on-dark">
-      <div className="mx-auto grid max-w-7xl sm:grid-cols-2 lg:grid-cols-6">
-        <div className="flex items-center border-b border-on-dark/15 px-4 py-10 sm:col-span-2 sm:px-6 lg:col-span-1 lg:border-b-0 lg:border-r lg:px-8">
-          <Link href="/" className="inline-flex" aria-label={site.name}>
-            <Image
-              src={site.logos.stackedLight.src}
-              alt=""
-              width={site.logos.stackedLight.width}
-              height={site.logos.stackedLight.height}
-              className="h-36 w-auto object-contain sm:h-40"
-            />
-          </Link>
-        </div>
-        <div className="border-b border-on-dark/15 px-4 py-10 sm:px-6 lg:border-b-0 lg:border-r lg:px-8">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Explore</h2>
-          <ul className="mt-5 space-y-1">
-            {explore.map((item) => (
-              <li key={item.href}>
-                <FooterLink href={item.href}>{item.label}</FooterLink>
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+        <div className="grid items-stretch gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(15rem,18rem)_minmax(0,1fr)] lg:gap-10">
+          <div className="flex flex-col justify-center gap-6 text-center lg:text-left">
+            <p className="mx-auto max-w-md text-[0.95rem] leading-relaxed text-on-dark/90 lg:mx-0">
+              {site.description}
+            </p>
+            <ul className="flex items-center justify-center gap-3 lg:justify-start">
+              <li>
+                <FooterLink href={site.instagram} external className="h-12 w-12 justify-center !text-gold" label="Instagram">
+                  <InstagramIcon />
+                </FooterLink>
               </li>
-            ))}
-          </ul>
-        </div>
-        <div className="border-b border-on-dark/15 px-4 py-10 sm:border-l sm:px-6 lg:border-b-0 lg:border-l-0 lg:border-r lg:px-8">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Connect</h2>
-          <ul className="mt-5 space-y-1">
-            {connect.map((item) => (
-              <li key={item.href}>
-                <FooterLink href={item.href}>{item.label}</FooterLink>
+              <li>
+                <FooterLink href={site.facebook} external className="h-12 w-12 justify-center !text-gold" label="Facebook">
+                  <FacebookIcon />
+                </FooterLink>
               </li>
-            ))}
-          </ul>
-        </div>
-        <div className="border-b border-on-dark/15 px-4 py-10 sm:px-6 lg:border-b-0 lg:border-r lg:px-8">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">More</h2>
-          <ul className="mt-5 space-y-1">
-            {more.map((item) => (
-              <li key={item.href}>
-                <FooterLink href={item.href}>{item.label}</FooterLink>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="border-b border-on-dark/15 px-4 py-10 sm:border-l sm:border-on-dark/15 sm:px-6 lg:border-b-0 lg:border-l-0 lg:border-r lg:px-8">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Follow</h2>
-          <ul className="mt-5 flex items-center gap-4">
-            <li>
-              <FooterLink href={site.instagram} external className="h-12 w-12 justify-center" label="Instagram">
-                <InstagramIcon />
+            </ul>
+            <div className="space-y-1 text-sm text-on-dark/80">
+              <p>
+                <FooterLink href={`tel:${site.phoneTel}`} className="text-sm">
+                  {site.phoneDisplay}
+                </FooterLink>
+              </p>
+              <p>{fullAddress}</p>
+              <p>
+                <FooterLink href={`mailto:${site.email}`} className="text-sm">
+                  {site.email}
+                </FooterLink>
+              </p>
+            </div>
+          </div>
+
+          <div className="order-first flex flex-col items-center justify-center text-center lg:order-none">
+            <Link href="/" className="inline-flex" aria-label={site.name}>
+              <Image
+                src={site.logos.stackedLight.src}
+                alt=""
+                width={site.logos.stackedLight.width}
+                height={site.logos.stackedLight.height}
+                className="h-24 w-auto object-contain sm:h-28"
+              />
+            </Link>
+            <Link
+              href="/contact/"
+              className="mt-5 font-serif text-lg uppercase tracking-[0.14em] text-gold"
+            >
+              <span className="footer-link-label border-b border-gold/50 pb-1">Contact Us</span>
+            </Link>
+            <p className="mt-5 text-xs leading-relaxed text-on-dark/75">
+              © {new Date().getFullYear()} {site.name}
+              <br />
+              All rights reserved.
+            </p>
+            <p className="mt-3 text-xs text-on-dark/70">
+              <FooterLink href="/privacy-policy/" className="text-xs">
+                Privacy Policy
               </FooterLink>
-            </li>
-            <li>
-              <FooterLink href={site.facebook} external className="h-12 w-12 justify-center" label="Facebook">
-                <FacebookIcon />
+            </p>
+            <p className="mt-1 text-xs text-on-dark/70">
+              Site designed by{" "}
+              <FooterLink href="https://www.thenoblemarketing.com/" external className="text-xs">
+                Noble Marketing and Design
               </FooterLink>
-            </li>
-          </ul>
-        </div>
-        <div className="px-4 py-10 sm:px-6 lg:px-8">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Visit</h2>
-          <p className="mt-5">
-            <FooterLink href={`tel:${site.phoneTel}`} className="text-lg">
-              {site.phoneDisplay}
-            </FooterLink>
-          </p>
-          <p className="mt-2 max-w-xs text-sm text-on-dark/80">{fullAddress}</p>
-          <p className="mt-2">
-            <FooterLink href={`mailto:${site.email}`}>{site.email}</FooterLink>
-          </p>
-          <p className="mt-6 text-xs text-on-dark/70">
-            <FooterLink href="/privacy-policy/" className="text-xs">
-              Privacy Policy
-            </FooterLink>
-          </p>
-          <p className="mt-2 text-xs text-on-dark/70">
-            Site designed by{" "}
-            <FooterLink href="https://www.thenoblemarketing.com/" external className="text-xs">
-              Noble Marketing and Design
-            </FooterLink>
-          </p>
+            </p>
+          </div>
+
+          <nav className="grid grid-cols-3 gap-4 sm:gap-6" aria-label="Footer">
+            <NavColumn title="Explore" items={explore} />
+            <NavColumn title="Connect" items={connect} />
+            <NavColumn title="More" items={more} />
+          </nav>
         </div>
       </div>
     </footer>
   );
 }
+
