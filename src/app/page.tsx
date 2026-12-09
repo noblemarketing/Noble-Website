@@ -217,8 +217,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="grid lg:grid-cols-2">
-        <div className="relative min-h-[22rem] lg:min-h-[36rem]">
+      <section className="grid overflow-hidden lg:grid-cols-2">
+        <div className="relative z-10 min-h-[22rem] overflow-hidden lg:min-h-[36rem]">
           <Image
             src={landPhoto.src}
             alt={landPhoto.alt}
@@ -227,11 +227,12 @@ export default function HomePage() {
             className="object-cover"
           />
         </div>
-        <div className="relative bg-background px-6 py-16 sm:px-12 lg:px-20">
+        <div className="relative overflow-visible bg-background px-6 py-16 sm:px-12 lg:px-20">
           <PlanWatermark
             src={planWatermarks.floor}
             size="section"
-            className="inset-y-10 left-4 right-0"
+            className="inset-y-[-20%] -left-[20%] -right-[20%] lg:inset-y-[-8%] lg:-left-[40%] lg:right-[-8%]"
+            imageClassName="origin-center lg:origin-[28%_center]"
           />
           <div className="relative z-10 flex flex-col justify-center">
             <p className="eyebrow">Build with us</p>
