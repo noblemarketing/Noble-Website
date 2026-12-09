@@ -14,9 +14,11 @@ const connect = [
   { href: "/about/", label: "About Us" },
   { href: "/our-process/", label: "Our Process" },
   { href: "/the-difference/", label: "The Difference" },
-  { href: "/personal-options/", label: "Personal Options" },
-  { href: "/reviews/", label: "Reviews" },
+];
+
+const more = [
   { href: "/gallery/", label: "Gallery" },
+  { href: "/personal-options/", label: "Personal Options" },
 ];
 
 function FooterLink({
@@ -74,7 +76,7 @@ function FacebookIcon() {
 export function Footer() {
   return (
     <footer className="on-dark bg-walnut text-on-dark">
-      <div className="mx-auto grid max-w-7xl sm:grid-cols-2 lg:grid-cols-5">
+      <div className="mx-auto grid max-w-7xl sm:grid-cols-2 lg:grid-cols-6">
         <div className="flex items-center border-b border-on-dark/15 px-4 py-10 sm:col-span-2 sm:px-6 lg:col-span-1 lg:border-b-0 lg:border-r lg:px-8">
           <Link href="/" className="inline-flex" aria-label={site.name}>
             <Image
@@ -107,6 +109,16 @@ export function Footer() {
           </ul>
         </div>
         <div className="border-b border-on-dark/15 px-4 py-10 sm:px-6 lg:border-b-0 lg:border-r lg:px-8">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">More</h2>
+          <ul className="mt-5 space-y-1">
+            {more.map((item) => (
+              <li key={item.href}>
+                <FooterLink href={item.href}>{item.label}</FooterLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="border-b border-on-dark/15 px-4 py-10 sm:border-l sm:border-on-dark/15 sm:px-6 lg:border-b-0 lg:border-l-0 lg:border-r lg:px-8">
           <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Follow</h2>
           <ul className="mt-5 flex items-center gap-4">
             <li>
@@ -121,7 +133,7 @@ export function Footer() {
             </li>
           </ul>
         </div>
-        <div className="px-4 py-10 sm:border-l sm:border-on-dark/15 sm:px-6 lg:border-l-0 lg:px-8">
+        <div className="px-4 py-10 sm:px-6 lg:px-8">
           <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Visit</h2>
           <p className="mt-5">
             <FooterLink href={`tel:${site.phoneTel}`} className="text-lg">
