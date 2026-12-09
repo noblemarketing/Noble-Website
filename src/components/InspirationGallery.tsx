@@ -25,7 +25,7 @@ export function InspirationGallery() {
                       alt={room.photo.alt}
                       fill
                       sizes="(max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition duration-500 hover:scale-[1.03]"
+                      className="object-cover"
                     />
                   </Link>
                   <h3 className="mt-5 text-center font-serif text-lg uppercase tracking-[0.2em] text-primary sm:text-xl">

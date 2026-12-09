@@ -61,7 +61,7 @@ export function GalleryGrid({
                 alt={photo.alt}
                 fill
                 sizes="(max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                className="object-cover"
               />
               {photo.caption ? (
                 <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-walnut/70 px-3 py-2.5 text-left text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-on-dark opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">

@@ -41,7 +41,7 @@ export function ListingGallery({ rooms }: { rooms: GalleryRoom[] }) {
                         alt={item.photo.alt}
                         fill
                         sizes="(max-width: 1024px) 50vw, 20vw"
-                        className="object-cover transition duration-500 hover:scale-[1.03]"
+                        className="object-cover"
                       />
                     </button>
                     <h3 className="mt-4 text-center font-serif text-base uppercase tracking-[0.18em] text-primary sm:text-lg">

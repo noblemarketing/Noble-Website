@@ -191,7 +191,7 @@ export default function HomePage() {
                     alt={home.photo.alt}
                     fill
                     sizes="(max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                    className="object-cover"
                   />
                   <StatusBadge status={home.status} />
                 </div>
