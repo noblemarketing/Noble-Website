@@ -11,6 +11,7 @@ import { StatusBadge } from "@/components/StatusBadge";
 import {
   aboutBandCopy,
   aboutBandPhoto,
+  aboutPage,
   availableHomes,
   communities,
   differenceCopy,
@@ -267,6 +268,29 @@ export default function HomePage() {
       </section>
 
       <Testimonials reviews={reviews} />
+
+      <section className="on-dark bg-walnut text-on-dark">
+        <div className="grid lg:grid-cols-2">
+          <div className="relative min-h-[14rem] sm:min-h-[16rem] lg:min-h-[18rem]">
+            <Image
+              src={aboutPage.photo.src}
+              alt={aboutPage.photo.alt}
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover object-[center_28%]"
+            />
+          </div>
+          <div className="flex flex-col justify-center px-6 py-10 sm:px-12 lg:px-16 lg:py-12">
+            <h2 className="font-serif text-3xl text-on-dark sm:text-4xl">Meet Our Team</h2>
+            <p className="mt-4 max-w-md text-base text-gold">
+              Together, our team has more than 80 years of experience building homes in Central PA.
+            </p>
+            <ButtonLink href="/about/" className="mt-6 self-start">
+              About Us
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
 
     </>
   );
