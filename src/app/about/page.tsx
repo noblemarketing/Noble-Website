@@ -6,7 +6,7 @@ import { aboutPage, aboutTeam } from "@/lib/data";
 export const metadata = { title: "About Us" };
 
 export default function AboutPage() {
-  const { hero, quote, quoteBody, story } = aboutPage;
+  const { hero, headline, body, closer, story } = aboutPage;
 
   return (
     <>
@@ -21,13 +21,18 @@ export default function AboutPage() {
         />
       </section>
 
-      <section className="bg-background px-4 py-16 text-center sm:px-6 sm:py-24">
-        <h1 className="mx-auto max-w-3xl font-serif text-3xl leading-snug text-primary sm:text-4xl lg:text-[2.75rem]">
-          {quote}
-        </h1>
-        <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-foreground-muted sm:text-base">
-          {quoteBody}
-        </p>
+      <section className="bg-background px-4 py-16 sm:px-6 sm:py-24">
+        <div className="mx-auto max-w-2xl">
+          <h1 className="text-center font-serif text-4xl text-primary sm:text-5xl">{headline}</h1>
+          <div className="mt-8 space-y-5 text-center text-sm leading-relaxed text-foreground-muted sm:text-base">
+            {body.map((paragraph) => (
+              <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+            ))}
+          </div>
+          <p className="mt-10 text-center font-serif text-2xl leading-snug text-primary sm:text-3xl lg:text-[2.15rem]">
+            {closer}
+          </p>
+        </div>
       </section>
 
       <section className="grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
@@ -37,7 +42,6 @@ export default function AboutPage() {
             <br />
             We Are
           </h2>
-          <p className="mt-8 max-w-md text-sm leading-relaxed text-on-dark/85 sm:text-base">{story.body}</p>
           <p className="mt-8 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-on-dark/80">
             {story.lines}
           </p>

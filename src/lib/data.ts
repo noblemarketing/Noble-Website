@@ -935,12 +935,15 @@ export const aboutPage = {
     width: 1280,
     height: 720,
   },
-  quote: "When you build with Pine Hill, you become family.",
-  quoteBody:
-    "We are a local, hometown builder who takes pride in our work and our community. Collectively, we have been building homes for over 80 years in Central PA.",
+  headline: "About",
+  body: [
+    "Pine Hill Building Co. was built on experience, passion and a simple belief: when you take the time to get the design and floorplan right, you create a home that’s truly embraced and loved.",
+    "People often ask why they should choose Pine Hill over other area builders. Our answer is simple. We’re a local, hometown builder who takes pride in our work and our community. Together, our team has more than 80 years of experience building homes in Central PA.",
+    "Every home we build has to look good, feel good and be a place we’d want to live with our own families. We value the relationship we build with each homeowner and make the whole process personal, from choosing your home and location, through construction, all the way to the day we proudly hand you the keys.",
+  ],
+  closer: "When you build with Pine Hill, you become family.",
   story: {
     headline: "Who We Are",
-    body: "Pine Hill Building Co. is a collaboration of experience, passion and belief, that if you take the time to build a home with innovative design and thoughtful floorplans it will be embraced and loved by the homeowner. Every home we build starts with the same simple goal: it should look good, feel good, and be a place where we’d happily raise our own families.",
     lines: "New Homes / Home Designs / Build on Your Land",
     cta: "Learn More",
     href: "/our-process/",
