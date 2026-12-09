@@ -10,15 +10,25 @@ const designsPhoto = {
   alt: "A Pine Hill Building Co. home as a line drawing beside the finished exterior",
 };
 
+function pathWithoutSlash(pathname: string) {
+  return pathname.replace(/\/+$/, "") || "/";
+}
+
 export function FindHomeBand() {
   const pathname = usePathname();
+  const path = pathWithoutSlash(pathname);
+  const isNewHomes = path === "/new-homes" || path.startsWith("/homes/");
+  const isHomeDesigns = path === "/home-designs" || path.startsWith("/home-designs/");
   const useBuildPhoto =
-    pathname === "/home-designs" ||
-    pathname === "/home-designs/" ||
-    pathname === "/build-on-your-land" ||
-    pathname === "/build-on-your-land/";
-  const { headline, body, cta, href, photo: defaultPhoto } = findHomeBand;
+    isHomeDesigns || path === "/build-on-your-land";
+  const { headline, newHomesHeadline, homeDesignsHeadline, body, cta, href, photo: defaultPhoto } =
+    findHomeBand;
   const photo = useBuildPhoto ? designsPhoto : defaultPhoto;
+  const title = isNewHomes
+    ? newHomesHeadline
+    : isHomeDesigns
+      ? homeDesignsHeadline
+      : headline;
 
   return (
     <section className="relative overflow-hidden py-12 sm:py-16 lg:py-20" aria-labelledby="find-home-heading">
@@ -38,7 +48,7 @@ export function FindHomeBand() {
               id="find-home-heading"
               className="font-serif text-4xl leading-tight text-on-dark sm:text-5xl"
             >
-              {headline}
+              {title}
             </h2>
             <p className="mt-5 max-w-md text-lg text-on-dark/90">{body}</p>
             <ButtonLink href={href} className="mt-8 self-start">
