@@ -4,16 +4,6 @@ import { site } from "@/lib/site";
 import { ButtonLink } from "./Button";
 import { InstagramReelTile } from "./InstagramReelTile";
 
-function InstagramGlyph({ className = "h-6 w-6" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden>
-      <rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5" stroke="currentColor" strokeWidth="1.5" />
-      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.5" />
-      <circle cx="17.4" cy="6.6" r="1.05" fill="currentColor" />
-    </svg>
-  );
-}
-
 function ReelBadge() {
   return (
     <span className="absolute right-2.5 top-2.5 z-10 text-on-dark" aria-hidden>
@@ -54,7 +44,7 @@ export function InstagramFeed() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={post.alt}
-                  className="group relative block aspect-[4/5] overflow-hidden bg-evergreen/40"
+                  className="relative block aspect-[4/5] overflow-hidden bg-evergreen/40"
                 >
                   {"video" in post && post.video ? (
                     <InstagramReelTile src={post.video} poster={post.src} />
@@ -64,13 +54,10 @@ export function InstagramFeed() {
                       alt=""
                       fill
                       sizes="(max-width: 1024px) 50vw, 22vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      className="object-cover"
                     />
                   )}
                   {"video" in post && post.video ? <ReelBadge /> : null}
-                  <span className="pointer-events-none absolute inset-0 hidden items-center justify-center bg-walnut/45 text-on-dark opacity-0 transition-opacity duration-200 md:flex md:group-hover:opacity-100">
-                    <InstagramGlyph />
-                  </span>
                 </a>
               </li>
             ))}
