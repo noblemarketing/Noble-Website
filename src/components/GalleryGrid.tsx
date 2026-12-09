@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
+import { usePresence } from "@/components/CollapsibleSection";
 import type { GalleryPhoto } from "@/lib/gallery";
 
 export function GalleryGrid({
@@ -12,6 +13,12 @@ export function GalleryGrid({
   roomLabel: string;
 }) {
   const [index, setIndex] = useState<number | null>(null);
+  const [shownIndex, setShownIndex] = useState<number | null>(null);
+  const lightbox = usePresence(index !== null);
+
+  useEffect(() => {
+    if (index !== null) setShownIndex(index);
+  }, [index]);
 
   const close = useCallback(() => setIndex(null), []);
   const prev = useCallback(() => {
@@ -39,7 +46,7 @@ export function GalleryGrid({
     };
   }, [index, close, prev, next]);
 
-  const active = index === null ? null : photos[index];
+  const active = shownIndex === null ? null : photos[shownIndex];
 
   return (
     <>
@@ -73,9 +80,11 @@ export function GalleryGrid({
         ))}
       </ul>
 
-      {active ? (
+      {lightbox.mounted && active ? (
         <div
-          className="fixed inset-0 z-[210] flex flex-col bg-walnut"
+          className={`fixed inset-0 z-[210] flex flex-col bg-walnut transition-opacity duration-[550ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+            lightbox.visible ? "opacity-100" : "pointer-events-none opacity-0"
+          }`}
           role="dialog"
           aria-modal="true"
           aria-label={active.alt}
@@ -83,10 +92,10 @@ export function GalleryGrid({
         >
           <button
             type="button"
-            className="absolute right-4 top-4 z-10 min-h-11 px-3 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-on-dark hover:text-gold"
+            className="draw-underline-host draw-underline-slow absolute right-4 top-4 z-10 min-h-11 px-3 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-on-dark hover:text-gold"
             onClick={close}
           >
-            Close
+            <span className="draw-underline">Close</span>
           </button>
           <div className="flex min-h-0 flex-1 items-center justify-center gap-2 px-4 py-16 sm:gap-4 sm:px-8">
             <button

@@ -1,17 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/Button";
+import { CollapsibleSection } from "@/components/CollapsibleSection";
 import { GalleryGrid } from "@/components/GalleryGrid";
 import { rooms } from "@/lib/gallery";
 
 export function PhotoGallery({ initialRoom }: { initialRoom?: string }) {
-  const router = useRouter();
   const initial = rooms.find((room) => room.slug === initialRoom)?.slug ?? null;
   const [openSlug, setOpenSlug] = useState<string | null>(initial);
-  const openRoom = rooms.find((room) => room.slug === openSlug) ?? null;
+  const [displayedSlug, setDisplayedSlug] = useState<string | null>(initial);
+  const openRoom = rooms.find((room) => room.slug === displayedSlug) ?? null;
+
+  useEffect(() => {
+    if (openSlug) setDisplayedSlug(openSlug);
+  }, [openSlug]);
 
   useEffect(() => {
     if (!openSlug) return;
@@ -22,7 +26,8 @@ export function PhotoGallery({ initialRoom }: { initialRoom?: string }) {
   function selectRoom(slug: string) {
     const next = openSlug === slug ? null : slug;
     setOpenSlug(next);
-    router.replace(next ? `/gallery/?room=${next}` : "/gallery/", { scroll: false });
+    const url = next ? `/gallery/?room=${next}` : "/gallery/";
+    window.history.replaceState(null, "", url);
   }
 
   return (
@@ -70,21 +75,23 @@ export function PhotoGallery({ initialRoom }: { initialRoom?: string }) {
               })}
             </div>
 
-            {openRoom ? (
-              <div id="gallery-expanded" className="scroll-mt-28 mt-16 border-t border-border pt-12 sm:mt-20 sm:pt-16">
-                <div className="flex flex-wrap items-end justify-between gap-4">
-                  <h2 className="font-serif text-3xl text-primary sm:text-4xl">{openRoom.label}</h2>
-                  <button
-                    type="button"
-                    onClick={() => selectRoom(openRoom.slug)}
-                    className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-foreground-muted hover:text-primary"
-                  >
-                    Close gallery
-                  </button>
+            <CollapsibleSection open={Boolean(openSlug)} id="gallery-expanded">
+              {openRoom ? (
+                <div className="scroll-mt-28 border-t border-border pt-12 sm:pt-16">
+                  <div className="flex flex-wrap items-end justify-between gap-4">
+                    <h2 className="font-serif text-3xl text-primary sm:text-4xl">{openRoom.label}</h2>
+                    <button
+                      type="button"
+                      onClick={() => selectRoom(openRoom.slug)}
+                      className="draw-underline-host draw-underline-slow min-h-11 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-foreground-muted transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-primary"
+                    >
+                      <span className="draw-underline">Close gallery</span>
+                    </button>
+                  </div>
+                  <GalleryGrid photos={openRoom.photos} roomLabel={openRoom.label} />
                 </div>
-                <GalleryGrid photos={openRoom.photos} roomLabel={openRoom.label} />
-              </div>
-            ) : null}
+              ) : null}
+            </CollapsibleSection>
           </div>
         </div>
       </div>

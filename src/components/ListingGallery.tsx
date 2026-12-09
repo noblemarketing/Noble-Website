@@ -1,14 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { GalleryRoom } from "@/lib/gallery";
 import { Button } from "./Button";
+import { CollapsibleSection } from "./CollapsibleSection";
 import { GalleryGrid } from "./GalleryGrid";
 
 export function ListingGallery({ rooms }: { rooms: GalleryRoom[] }) {
   const [openSlug, setOpenSlug] = useState<string | null>(null);
-  const openRoom = rooms.find((room) => room.slug === openSlug) ?? null;
+  const [displayedSlug, setDisplayedSlug] = useState<string | null>(null);
+  const openRoom = rooms.find((room) => room.slug === displayedSlug) ?? null;
+
+  useEffect(() => {
+    if (openSlug) setDisplayedSlug(openSlug);
+  }, [openSlug]);
 
   function selectRoom(slug: string) {
     setOpenSlug((current) => (current === slug ? null : slug));
@@ -60,24 +66,23 @@ export function ListingGallery({ rooms }: { rooms: GalleryRoom[] }) {
               })}
             </div>
 
-            {openRoom ? (
-              <div
-                id="listing-gallery-expanded"
-                className="scroll-mt-28 mt-12 border-t border-border pt-10 sm:mt-16 sm:pt-14"
-              >
-                <div className="flex flex-wrap items-end justify-between gap-4">
-                  <h3 className="font-serif text-2xl text-primary sm:text-3xl">{openRoom.label}</h3>
-                  <button
-                    type="button"
-                    onClick={() => selectRoom(openRoom.slug)}
-                    className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-foreground-muted hover:text-primary"
-                  >
-                    Close gallery
-                  </button>
+            <CollapsibleSection open={Boolean(openSlug)} id="listing-gallery-expanded">
+              {openRoom ? (
+                <div className="scroll-mt-28 border-t border-border pt-10 sm:pt-14">
+                  <div className="flex flex-wrap items-end justify-between gap-4">
+                    <h3 className="font-serif text-2xl text-primary sm:text-3xl">{openRoom.label}</h3>
+                    <button
+                      type="button"
+                      onClick={() => selectRoom(openRoom.slug)}
+                      className="draw-underline-host draw-underline-slow min-h-11 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-foreground-muted transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-primary"
+                    >
+                      <span className="draw-underline">Close gallery</span>
+                    </button>
+                  </div>
+                  <GalleryGrid photos={openRoom.photos} roomLabel={openRoom.label} />
                 </div>
-                <GalleryGrid photos={openRoom.photos} roomLabel={openRoom.label} />
-              </div>
-            ) : null}
+              ) : null}
+            </CollapsibleSection>
           </div>
         </div>
       </div>

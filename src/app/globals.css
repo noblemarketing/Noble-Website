@@ -279,6 +279,11 @@ body {
   transition: background-size 0.35s cubic-bezier(0.33, 0, 0.2, 1);
 }
 
+.draw-underline-slow .draw-underline {
+  transition-duration: 0.55s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .footer-link {
   color: var(--color-linen);
   text-decoration: none;
