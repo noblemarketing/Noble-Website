@@ -50,7 +50,7 @@ export default function AboutPage() {
           size="section"
           align="center"
           className="inset-0"
-          imageClassName="max-sm:object-top"
+          imageClassName="max-sm:object-top !opacity-40"
         />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex gap-5 sm:gap-6">
