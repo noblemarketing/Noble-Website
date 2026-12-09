@@ -31,11 +31,11 @@ export function InspirationGallery() {
                   <h3 className="mt-5 text-center font-serif text-lg uppercase tracking-[0.2em] text-primary sm:text-xl">
                     {room.label}
                   </h3>
-                  <ButtonLink href={`/gallery/?room=${room.slug}`} className="mt-4">
-                    View Gallery
-                  </ButtonLink>
                 </article>
               ))}
+            </div>
+            <div className="mt-12 flex justify-center sm:mt-14">
+              <ButtonLink href="/gallery/">View Full Gallery</ButtonLink>
             </div>
           </div>
         </div>
