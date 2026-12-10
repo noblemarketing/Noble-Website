@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { EB_Garamond, Nunito_Sans } from "next/font/google";
+import { BackToTop } from "@/components/BackToTop";
 import { CallNicole } from "@/components/CallNicole";
 import { FindHomeBand } from "@/components/FindHomeBand";
 import { Footer } from "@/components/Footer";
@@ -76,6 +77,7 @@ export default function RootLayout({
         </main>
         <FindHomeBand />
         <Footer />
+        <BackToTop />
         <CallNicole />
       </body>
     </html>
