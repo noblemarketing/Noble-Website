@@ -83,10 +83,6 @@ export function HomeListing({
             {home.address}
           </h1>
           <p className="mt-4 font-serif text-2xl text-gold sm:text-3xl">{formatPrice(home.price)}</p>
-          <p className="mt-4 text-sm uppercase tracking-[0.16em] text-foreground-muted sm:text-base">
-            {home.beds} beds · {home.baths} baths · {home.sqft.toLocaleString()} sqft
-            {home.garage ? ` · ${home.garage}` : ""}
-          </p>
           {home.openHouse ? (
             <p className="mt-4 text-sm font-semibold text-gold">{home.openHouse}</p>
           ) : null}
