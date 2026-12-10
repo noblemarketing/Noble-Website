@@ -854,9 +854,9 @@ export const heroPhoto = {
 };
 
 export const heroVideo = {
-  src: "/videos/hero.mp4?v=2",
-  poster: "/images/homepage/hero-poster.jpg?v=2",
-  alt: "Kitchen interior of a Pine Hill Building Co. home",
+  src: "/videos/hero.mp4?v=3",
+  poster: "/images/homepage/hero-poster.jpg?v=3",
+  alt: "Walkthrough of a Pine Hill Building Co. home, from the kitchen through living rooms and baths",
 };
 
 export const introPhoto = {
