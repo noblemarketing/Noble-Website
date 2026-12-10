@@ -89,30 +89,22 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
           Testimonials
         </h2>
         <div className="mt-8 grid sm:mt-10">
-          {reviews.map((review, i) => (
-            <blockquote
-              key={review.attribution}
-              className={fadeClass(shown && i === index)}
-              aria-hidden={!shown || i !== index}
-            >
-              <p className="font-serif text-xl leading-relaxed text-primary sm:text-2xl lg:text-[1.75rem] lg:leading-snug">
-                {review.quote}
-              </p>
-            </blockquote>
-          ))}
-        </div>
-        <div className="mt-8 grid sm:mt-10">
           {reviews.map((review, i) => {
             const { name, detail } = splitAttribution(review.attribution);
             return (
-              <p
+              <figure
                 key={review.attribution}
-                className={`${fadeClass(shown && i === index)} text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-gold sm:text-[0.7rem]`}
+                className={`${fadeClass(shown && i === index)} flex flex-col`}
                 aria-hidden={!shown || i !== index}
               >
-                {name}
-                {detail ? ` — ${detail}` : ""}
-              </p>
+                <blockquote className="font-serif text-xl leading-relaxed text-walnut sm:text-2xl lg:text-[1.75rem] lg:leading-snug">
+                  {review.quote}
+                </blockquote>
+                <figcaption className="mt-5 text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-gold sm:mt-6 sm:text-[0.7rem]">
+                  {name}
+                  {detail ? ` — ${detail}` : ""}
+                </figcaption>
+              </figure>
             );
           })}
         </div>
