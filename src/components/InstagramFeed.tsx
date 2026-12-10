@@ -26,7 +26,7 @@ export function InstagramFeed() {
               alt="Pine Hill Building Co. stamp: Integrity. Pride. Passion."
               width={511}
               height={505}
-              className="h-28 w-28 object-contain sm:h-36 sm:w-36 lg:h-44 lg:w-44"
+              className="-translate-y-3 h-28 w-28 object-contain sm:-translate-y-4 sm:h-36 sm:w-36 lg:-translate-y-6 lg:h-44 lg:w-44"
             />
             <div className="flex w-full items-center gap-2 sm:block">
               <p className="eyebrow hidden text-gold sm:block">On Instagram</p>
