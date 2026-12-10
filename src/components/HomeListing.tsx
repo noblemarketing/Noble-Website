@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Community, Home, HomeDesign } from "@/lib/data";
 import { formatPrice, neighboringForSaleHomes, statusLabel } from "@/lib/data";
-import { listingPhotos, listingReel, type ListingDetails } from "@/lib/listings";
+import { listingMapEmbedSrc, listingPhotos, listingReel, type ListingDetails } from "@/lib/listings";
 import { site } from "@/lib/site";
 import { ButtonLink } from "./Button";
 import { ListingGallery } from "./ListingGallery";
@@ -220,9 +220,9 @@ export function HomeListing({
         </section>
       ) : null}
 
-      {listing.schools || listing.gpsAddress ? (
+      {listing.schools || listing.gpsAddress || listing.map ? (
         <section className="border-t border-border bg-linen py-14 sm:py-16">
-          <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-2">
+          <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
             {listing.schools ? (
               <div>
                 <h2 className="font-serif text-2xl text-primary sm:text-3xl">
@@ -250,21 +250,39 @@ export function HomeListing({
                 </dl>
               </div>
             ) : null}
-            {listing.gpsAddress ? (
-              <div>
-                <h2 className="font-serif text-2xl text-primary sm:text-3xl">Driving directions</h2>
-                <p className="mt-6 text-foreground">
-                  For GPS use: {listing.gpsAddress}.
-                </p>
-                <p className="mt-3 text-sm text-foreground-muted">{fullAddress}</p>
+            <div>
+              <div className="overflow-hidden border border-walnut/15 bg-walnut/5">
+                <iframe
+                  src={listingMapEmbedSrc(fullAddress, listing.map)}
+                  title={`Map of ${fullAddress}`}
+                  className="h-[18rem] w-full sm:h-[22rem]"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </div>
+              {listing.gpsAddress ? (
+                <div className="mt-4">
+                  <p className="text-sm text-foreground">
+                    For GPS use: {listing.gpsAddress}.
+                  </p>
+                  <p className="mt-1 text-sm text-foreground-muted">{fullAddress}</p>
+                  <a
+                    href={`https://maps.google.com/?q=${encodeURIComponent(listing.gpsAddress)}`}
+                    className="mt-3 inline-block text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-gold hover:text-primary"
+                  >
+                    Open in Maps
+                  </a>
+                </div>
+              ) : (
                 <a
-                  href={`https://maps.google.com/?q=${encodeURIComponent(listing.gpsAddress)}`}
-                  className="mt-5 inline-block text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-gold hover:text-primary"
+                  href={`https://maps.google.com/?q=${encodeURIComponent(fullAddress)}`}
+                  className="mt-4 inline-block text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-gold hover:text-primary"
                 >
                   Open in Maps
                 </a>
-              </div>
-            ) : null}
+              )}
+            </div>
           </div>
         </section>
       ) : null}

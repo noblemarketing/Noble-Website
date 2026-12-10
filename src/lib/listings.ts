@@ -17,6 +17,7 @@ export type ListingDetails = {
   stories?: string;
   masterFloor?: string;
   gpsAddress?: string;
+  map?: { lat: number; lng: number };
   description?: string[];
   schools?: { elementary: string; middle: string; high: string };
   gallery?: GalleryRoom[];
@@ -220,6 +221,7 @@ export const listingDetails: Record<string, ListingDetails> = {
       middle: "Manheim Township",
       high: "Manheim Township",
     },
+    map: { lat: 40.0924153, lng: -76.261114 },
     gallery: hunsickerGallery,
     planPdf: img("2026/01/Charleston-II.pdf"),
     matterport: "https://my.matterport.com/show/?m=eEcPN7M5VH1",
@@ -228,6 +230,16 @@ export const listingDetails: Record<string, ListingDetails> = {
 
 export function listingBySlug(slug: string): ListingDetails {
   return listingDetails[slug] ?? {};
+}
+
+export function listingMapEmbedSrc(
+  query: string,
+  map?: { lat: number; lng: number },
+): string {
+  if (map) {
+    return `https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d1800!2d${map.lng}!3d${map.lat}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus`;
+  }
+  return `https://www.google.com/maps/embed?origin=mfe&q=${encodeURIComponent(query)}`;
 }
 
 export function listingPhotos(home: Home, listing: ListingDetails): GalleryPhoto[] {
