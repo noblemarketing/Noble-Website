@@ -266,10 +266,10 @@ export const homes: Home[] = [
     communitySlug: "jamesfield",
     openHouse: "Open house Saturday & Sunday 12–4pm",
     photo: {
-      src: img("2026/06/JF-100-Front-Elevation-website-size-600x351.jpg"),
+      src: img("2026/01/011-Vincent-Morgan-RE-Media_1225-Hunsicker-Rd-011-1024x683.jpg"),
       alt: "The Charleston II by Pine Hill Building Co. at 401 Jamesfield Drive, Lititz, PA",
-      width: 600,
-      height: 351,
+      width: 1024,
+      height: 683,
     },
   },
   {
@@ -287,10 +287,10 @@ export const homes: Home[] = [
     communitySlug: "jamesfield",
     openHouse: "Open house Saturday & Sunday 12–4",
     photo: {
-      src: img("2026/05/Charlotte-JF-092-600x456.jpg"),
+      src: img("2026/05/87-web-or-mls-BSV-2-1024x682.jpeg"),
       alt: "The Charlotte by Pine Hill Building Co. at 433 Jamesfield Drive, Lititz, PA",
-      width: 600,
-      height: 456,
+      width: 1024,
+      height: 682,
     },
   },
   {
@@ -328,10 +328,10 @@ export const homes: Home[] = [
     communitySlug: "pinebrooke",
     openHouse: "Open house Saturday & Sunday 12–4",
     photo: {
-      src: img("2025/06/Front-mAIN-600x544.jpg"),
+      src: img("2025/06/Front-of-Home-2-1-1024x682.jpg"),
       alt: "The Charlotte by Pine Hill Building Co. at 837 Wheatfield Lane, Lebanon, PA",
-      width: 600,
-      height: 544,
+      width: 1024,
+      height: 682,
     },
   },
   {
@@ -369,10 +369,10 @@ export const homes: Home[] = [
     communitySlug: "the-cliffs-at-iron-valley",
     openHouse: "Open house Sunday 1–3pm",
     photo: {
-      src: img("2025/11/CL-003-Raleigh-5-7-2026-600x451.png"),
+      src: img("2025/11/33-1024x683.jpg"),
       alt: "The Raleigh by Pine Hill Building Co. at 407 Cannon Way, Lebanon, PA",
-      width: 600,
-      height: 451,
+      width: 1024,
+      height: 683,
     },
   },
   {
@@ -390,10 +390,10 @@ export const homes: Home[] = [
     communitySlug: "the-cliffs-at-iron-valley",
     openHouse: "Open house Sunday 1–3pm",
     photo: {
-      src: img("2026/03/12-web-or-mls-BSV-12-600x400.jpeg"),
+      src: img("2026/03/2-web-or-mls-BSV-2-1024x576.jpeg"),
       alt: "The Westbrooke by Pine Hill Building Co. at 421 Cannon Way, Lebanon, PA",
-      width: 600,
-      height: 400,
+      width: 1024,
+      height: 576,
     },
   },
 ];
@@ -1116,37 +1116,54 @@ export function designBySlug(slug: string) {
 
 type Photo = Home["photo"];
 
-/** Second listing views for card hover — fall back to the plan photo when missing. */
+/** Interior shot shown on listing-card hover. */
 const homeHoverPhotos: Partial<Record<string, Photo>> = {
   "3-balsam-lane": {
-    src: img("2026/01/3-web-or-mls-BSV-3-600x400.jpeg"),
-    alt: "Second exterior of a Pine Hill Building Co. home at 3 Balsam Lane, Lititz, PA",
-    width: 600,
-    height: 400,
+    src: img("2026/01/35-web-or-mls-BSV-35-1024x683.jpg"),
+    alt: "Kitchen at 3 Balsam Lane by Pine Hill Building Co.",
+    width: 1024,
+    height: 683,
   },
   "1225-hunsicker-rd": {
-    src: img("2026/01/001-Vincent-Morgan-RE-Media_1225-Hunsicker-Rd-001-600x400.jpg"),
-    alt: "Second exterior of a Pine Hill Building Co. home at 1225 Hunsicker Road, Lancaster, PA",
-    width: 600,
-    height: 400,
+    src: img("2026/01/048-Vincent-Morgan-RE-Media_1225-Hunsicker-Rd-048-1024x683.jpg"),
+    alt: "Kitchen at 1225 Hunsicker Rd by Pine Hill Building Co.",
+    width: 1024,
+    height: 683,
+  },
+  "401-jamesfield-dr": {
+    src: img("2025/08/BSV-57-1024x681.jpg"),
+    alt: "Kitchen in a similar Pine Hill Building Co. home to 401 Jamesfield Drive",
+    width: 1024,
+    height: 681,
+  },
+  "433-jamesfield-dr": {
+    src: img("2026/05/25-web-or-mls-BSV-34-1024x682.jpg"),
+    alt: "Kitchen at 433 Jamesfield Drive by Pine Hill Building Co.",
+    width: 1024,
+    height: 682,
+  },
+  "837-wheatfield-ln": {
+    src: img("2025/06/Kitchen-3-1024x683.jpg"),
+    alt: "Kitchen at 837 Wheatfield Lane by Pine Hill Building Co.",
+    width: 1024,
+    height: 683,
+  },
+  "407-cannon-way": {
+    src: img("2025/11/2-1024x684.jpg"),
+    alt: "Kitchen at 407 Cannon Way by Pine Hill Building Co.",
+    width: 1024,
+    height: 684,
   },
   "421-cannon-way": {
-    src: img("2026/03/13-web-or-mls-BSV-13-600x400.jpeg"),
-    alt: "Second exterior of a Pine Hill Building Co. home at 421 Cannon Way, Lebanon, PA",
-    width: 600,
-    height: 400,
+    src: img("2026/03/43-web-or-mls-BSV-43-1024x683.jpg"),
+    alt: "Kitchen at 421 Cannon Way by Pine Hill Building Co.",
+    width: 1024,
+    height: 683,
   },
 };
 
 export function homeHoverPhoto(home: Home): Photo | null {
   const extra = homeHoverPhotos[home.slug];
   if (extra && extra.src !== home.photo.src) return extra;
-  const design = designBySlug(home.designSlug);
-  if (design && design.photo.src !== home.photo.src) {
-    return {
-      ...design.photo,
-      alt: `Second exterior of a Pine Hill Building Co. home at ${home.address}`,
-    };
-  }
   return null;
 }
