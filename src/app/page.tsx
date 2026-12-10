@@ -26,6 +26,7 @@ import {
   planWatermarks,
   reviews,
 } from "@/lib/data";
+import { site } from "@/lib/site";
 
 function MarkedCopy({ text, as: Tag = "p", className }: { text: string; as?: "p" | "h2"; className?: string }) {
   const marked = text.startsWith("[placeholder]");
@@ -48,14 +49,10 @@ export default function HomePage() {
       <section className="on-dark relative h-dvh w-full overflow-hidden text-on-dark">
         <HeroVideo src={heroVideo.src} poster={heroVideo.poster} label={heroVideo.alt} />
         <div className="relative z-10 mx-auto flex h-full max-w-4xl flex-col items-center justify-center px-4 py-20 text-center sm:px-6">
-          <p className="eyebrow text-on-dark">Home builder in Lititz, PA</p>
+          <p className="eyebrow text-on-dark">{site.tagline}</p>
           <h1 className="mt-5 max-w-3xl font-serif text-3xl leading-snug text-on-dark sm:text-4xl lg:text-5xl">
             Come home to something built with care.
           </h1>
-          <p className="mt-5 max-w-2xl text-lg text-on-dark/90">
-            Thoughtfully designed homes across Lititz, Lancaster County and Central PA, built by a
-            hometown team.
-          </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <ButtonLink href="/available-homes/">View Available Homes</ButtonLink>
             <ButtonLink href="/home-designs/" variant="secondaryOnDark">
