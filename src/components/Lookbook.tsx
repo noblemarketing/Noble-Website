@@ -70,7 +70,7 @@ export function Lookbook() {
     const fullscreenActive = Boolean(document.fullscreenElement);
     const availH = fullscreenActive
       ? Math.max(240, (shellRef.current?.clientHeight ?? window.innerHeight) - 120)
-      : Math.min(window.innerHeight * 0.72, 760);
+      : Math.min(window.innerHeight * 0.9, 1200);
     const maxPageW = isPortrait ? availW : Math.floor(availW / 2);
     let width = maxPageW;
     let height = Math.round(width * (LOOKBOOK_PAGE_HEIGHT / LOOKBOOK_PAGE_WIDTH));
@@ -184,13 +184,13 @@ export function Lookbook() {
     spreadRight !== null
       ? `Pages ${page + 1}–${spreadRight + 1} of ${LOOKBOOK_PAGE_COUNT}`
       : `Page ${page + 1} of ${LOOKBOOK_PAGE_COUNT}`;
-  const sizes = portrait ? "92vw" : "min(38vw, 520px)";
+  const sizes = portrait ? "92vw" : "min(48vw, 900px)";
   const stageWidth = pageSize.width ? (portrait ? pageSize.width : pageSize.width * 2) : undefined;
   const showFlip = motionReady && !reduceMotion && pageSize.width > 0;
 
   return (
-    <section className="bg-coconut py-16 sm:py-24" aria-labelledby="lookbook-heading">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <section className="bg-coconut py-10 sm:py-12 lg:py-14" aria-labelledby="lookbook-heading">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <p className="eyebrow text-gold">Lookbook</p>
         <h2 id="lookbook-heading" className="mt-3 font-serif text-3xl text-walnut sm:text-5xl">
           Personal Options Catalog
@@ -201,11 +201,11 @@ export function Lookbook() {
 
         <div
           ref={shellRef}
-          className="lookbook-shell mt-10"
+          className="lookbook-shell mt-6 sm:mt-8"
         >
           <div
             ref={stageRef}
-            className="lookbook-stage mx-auto w-full max-w-4xl"
+            className="lookbook-stage mx-auto w-full"
             style={
               pageSize.height
                 ? { height: pageSize.height, maxWidth: stageWidth }

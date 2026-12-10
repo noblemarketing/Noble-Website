@@ -65,6 +65,8 @@ export default function PersonalOptionsPage() {
         </div>
       </section>
 
+      <Lookbook />
+
       <section className="px-6 py-20 text-center sm:py-28">
         <Marked
           as="h1"
@@ -92,8 +94,6 @@ export default function PersonalOptionsPage() {
           className="object-cover object-center"
         />
       </section>
-
-      <Lookbook />
 
       <section className="relative aspect-[16/9] min-h-[18rem] w-full sm:min-h-[30rem]">
         <Image
