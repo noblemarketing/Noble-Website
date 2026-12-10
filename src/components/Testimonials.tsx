@@ -87,7 +87,7 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
         imageClassName="origin-center !opacity-15"
       />
       <div className="relative z-10 mx-auto max-w-[60rem] px-6 text-center sm:px-8">
-        <h2 className="text-[0.875rem] font-semibold uppercase tracking-[0.35em] text-gold sm:text-[0.9375rem]">
+        <h2 className="text-[0.65625rem] font-semibold uppercase tracking-[0.35em] text-gold sm:text-[0.703125rem]">
           Testimonials
         </h2>
         <div className="mt-5 grid sm:mt-[1.5625rem]" aria-live="polite">
@@ -100,10 +100,10 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
                 className={`${fadeClass(active)} col-start-1 row-start-1 flex h-full flex-col justify-center`}
                 aria-hidden={!active}
               >
-                <blockquote className="font-serif text-[1.5625rem] leading-relaxed text-walnut sm:text-[1.875rem] lg:text-[2.1875rem] lg:leading-snug">
+                <blockquote className="font-serif text-[1.171875rem] leading-relaxed text-walnut sm:text-[1.40625rem] lg:text-[1.640625rem] lg:leading-snug">
                   {review.quote}
                 </blockquote>
-                <figcaption className="mt-5 text-[0.8125rem] font-semibold uppercase tracking-[0.28em] text-gold sm:mt-[1.5625rem] sm:text-[0.875rem]">
+                <figcaption className="mt-5 text-[0.609375rem] font-semibold uppercase tracking-[0.28em] text-gold sm:mt-[1.5625rem] sm:text-[0.65625rem]">
                   {name}
                   {detail ? ` — ${detail}` : ""}
                 </figcaption>
