@@ -972,12 +972,6 @@ export const personalOptionsPage = {
       height: 683,
     },
   ],
-  lifestylePhoto: {
-    src: "/images/home-designs/hero.jpg",
-    alt: "Reviewing finishes and a home design at the kitchen island in a Pine Hill Building Co. home",
-    width: 1600,
-    height: 900,
-  },
   quote:
     "We loved working with Pine Hill Building Co. and would highly recommend. Their work from start to finish is high quality.",
   attribution: "Robin Reiman — Google review",

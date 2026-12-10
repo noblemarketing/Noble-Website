@@ -95,16 +95,6 @@ export default function PersonalOptionsPage() {
         />
       </section>
 
-      <section className="relative aspect-[16/9] min-h-[18rem] w-full sm:min-h-[30rem]">
-        <Image
-          src={page.lifestylePhoto.src}
-          alt={page.lifestylePhoto.alt}
-          fill
-          sizes="100vw"
-          className="object-cover object-[center_40%]"
-        />
-      </section>
-
       <section className="px-6 py-16 text-center sm:py-24">
         <blockquote className="mx-auto max-w-2xl font-serif text-2xl leading-snug text-primary sm:text-3xl lg:text-[2.1rem]">
           &ldquo;{page.quote}&rdquo;
