@@ -6,10 +6,12 @@ export function HeroVideo({
   src,
   poster,
   label = "Kitchen interior of a Pine Hill Building Co. home",
+  overlayClassName = "bg-walnut/55",
 }: {
   src: string;
   poster: string;
   label?: string;
+  overlayClassName?: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -48,7 +50,7 @@ export function HeroVideo({
       >
         <source src={src} type="video/mp4" />
       </video>
-      <div className="absolute inset-0 bg-walnut/55" />
+      <div className={`absolute inset-0 ${overlayClassName}`} />
     </>
   );
 }

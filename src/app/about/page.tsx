@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { HeroVideo } from "@/components/HeroVideo";
 import { InspirationGallery } from "@/components/InspirationGallery";
 import { MonogramBar } from "@/components/MonogramBar";
 import { PlanWatermark } from "@/components/PlanWatermark";
@@ -8,28 +9,33 @@ import { aboutPage, aboutTeam, planWatermarks, reviews } from "@/lib/data";
 export const metadata = { title: "About Us" };
 
 export default function AboutPage() {
-  const { hero, body, closer, photo } = aboutPage;
+  const { heroVideo, eyebrow, title, lede, body, closer, photo } = aboutPage;
 
   return (
     <>
-      <section className="relative min-h-[55vh] w-full sm:min-h-[72vh]">
-        <Image
-          src={hero.src}
-          alt={hero.alt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
+      <section className="on-dark relative min-h-[55vh] w-full overflow-hidden text-on-dark sm:min-h-[70vh]">
+        <HeroVideo
+          src={heroVideo.src}
+          poster={heroVideo.poster}
+          label={heroVideo.alt}
+          overlayClassName="bg-walnut/65"
         />
+        <div className="relative z-10 mx-auto flex min-h-[55vh] max-w-4xl flex-col items-center justify-center px-4 py-20 text-center sm:min-h-[70vh] sm:px-6">
+          <p className="eyebrow text-on-dark">{eyebrow}</p>
+          <h1 className="mt-5 font-serif text-4xl leading-snug text-on-dark sm:text-5xl lg:text-6xl">
+            {title}
+          </h1>
+          <p className="mt-5 max-w-xl text-lg text-on-dark/90">{lede}</p>
+        </div>
       </section>
 
       <MonogramBar />
 
       <section className="grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <div className="flex flex-col justify-center bg-background px-6 py-14 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
-          <h1 className="max-w-xl font-serif text-3xl leading-snug text-primary sm:text-4xl lg:text-[2.5rem]">
+          <h2 className="max-w-xl font-serif text-3xl leading-snug text-primary sm:text-4xl lg:text-[2.5rem]">
             {closer}
-          </h1>
+          </h2>
           <div className="mt-8 max-w-xl space-y-5 text-sm leading-relaxed text-foreground-muted sm:text-base">
             {body.map((paragraph) => (
               <p key={paragraph.slice(0, 24)}>{paragraph}</p>
