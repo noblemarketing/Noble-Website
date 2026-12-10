@@ -168,7 +168,7 @@ export function HomeListing({
       </section>
 
       {listing.plans?.length ? (
-        <section className="bg-surface py-16 sm:py-24">
+        <section className="bg-white py-16 sm:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="flex items-center gap-6">
               <h2 className="shrink-0 font-serif text-3xl uppercase tracking-[0.18em] text-primary sm:text-4xl">
