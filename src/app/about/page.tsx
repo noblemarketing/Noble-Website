@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { HeroVideo } from "@/components/HeroVideo";
 import { InspirationGallery } from "@/components/InspirationGallery";
 import { PlanWatermark } from "@/components/PlanWatermark";
 import { Testimonials } from "@/components/Testimonials";
@@ -8,17 +7,20 @@ import { aboutPage, aboutTeam, planWatermarks, reviews } from "@/lib/data";
 export const metadata = { title: "About Us" };
 
 export default function AboutPage() {
-  const { heroVideo, eyebrow, title, lede, body, closer, photo } = aboutPage;
+  const { hero, eyebrow, title, lede, body, closer, photo } = aboutPage;
 
   return (
     <>
-      <section className="on-dark relative min-h-[55vh] w-full overflow-hidden text-on-dark sm:min-h-[70vh]">
-        <HeroVideo
-          src={heroVideo.src}
-          poster={heroVideo.poster}
-          label={heroVideo.alt}
-          overlayClassName="bg-walnut/65"
+      <section className="on-dark relative min-h-[55vh] w-full text-on-dark sm:min-h-[70vh]">
+        <Image
+          src={hero.src}
+          alt={hero.alt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
         />
+        <div className="absolute inset-0 bg-walnut/65" />
         <div className="relative z-10 mx-auto flex min-h-[55vh] max-w-4xl flex-col items-center justify-center px-4 py-20 text-center sm:min-h-[70vh] sm:px-6">
           <p className="eyebrow text-on-dark">{eyebrow}</p>
           <h1 className="mt-5 font-serif text-4xl leading-snug text-on-dark sm:text-5xl lg:text-6xl">

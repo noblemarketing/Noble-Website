@@ -902,11 +902,6 @@ export const aboutPage = {
     width: 1600,
     height: 860,
   },
-  heroVideo: {
-    src: "/videos/about-hero.mp4",
-    poster: "/images/about/hero-poster.jpg",
-    alt: "Pine Hill Building Co. from groundbreaking through painting, kitchen, and bath",
-  },
   eyebrow: "A local, hometown builder",
   title: "About Us",
   lede: "Built on experience, passion, and a simple belief.",
