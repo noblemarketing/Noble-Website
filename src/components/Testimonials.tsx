@@ -38,7 +38,7 @@ function fadeClass(active: boolean) {
 
 function Arrow({ dir }: { dir: "left" | "right" }) {
   return (
-    <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden>
+    <svg className="h-[1.5625rem] w-[1.5625rem]" viewBox="0 0 24 24" fill="none" aria-hidden>
       <path
         d={dir === "left" ? "M19 12H5M11 6l-6 6 6 6" : "M5 12h14M13 6l6 6-6 6"}
         stroke="currentColor"
@@ -78,7 +78,7 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
   const { name, detail } = splitAttribution(review.attribution);
 
   return (
-    <section className="relative overflow-hidden bg-linen py-10 sm:py-12 lg:py-14">
+    <section className="relative overflow-hidden bg-linen py-[3.125rem] sm:py-[3.75rem] lg:py-[4.375rem]">
       <PlanWatermark
         src="/images/about/office-sketch.png"
         size="section"
@@ -86,27 +86,27 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
         className="inset-0"
         imageClassName="origin-center scale-[1.35] !opacity-15 sm:scale-90"
       />
-      <div className="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-8">
-        <h2 className="text-[0.7rem] font-semibold uppercase tracking-[0.35em] text-gold sm:text-[0.75rem]">
+      <div className="relative z-10 mx-auto max-w-[60rem] px-6 text-center sm:px-8">
+        <h2 className="text-[0.875rem] font-semibold uppercase tracking-[0.35em] text-gold sm:text-[0.9375rem]">
           Testimonials
         </h2>
-        <div className="mt-4 sm:mt-5">
+        <div className="mt-5 sm:mt-[1.5625rem]">
           <figure className={`${fadeClass(shown)} flex flex-col`}>
-            <blockquote className="font-serif text-xl leading-relaxed text-walnut sm:text-2xl lg:text-[1.75rem] lg:leading-snug">
+            <blockquote className="font-serif text-[1.5625rem] leading-relaxed text-walnut sm:text-[1.875rem] lg:text-[2.1875rem] lg:leading-snug">
               {review.quote}
             </blockquote>
-            <figcaption className="mt-4 text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-gold sm:mt-5 sm:text-[0.7rem]">
+            <figcaption className="mt-5 text-[0.8125rem] font-semibold uppercase tracking-[0.28em] text-gold sm:mt-[1.5625rem] sm:text-[0.875rem]">
               {name}
               {detail ? ` — ${detail}` : ""}
             </figcaption>
           </figure>
         </div>
         {reviews.length > 1 ? (
-          <div className="mt-5 flex items-center justify-center gap-1">
+          <div className="mt-[1.5625rem] flex items-center justify-center gap-1">
             <button
               type="button"
               onClick={prev}
-              className="inline-flex h-10 w-10 items-center justify-center text-gold transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex h-[3.125rem] w-[3.125rem] items-center justify-center text-gold transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label="Previous testimonial"
             >
               <Arrow dir="left" />
@@ -114,7 +114,7 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
             <button
               type="button"
               onClick={next}
-              className="inline-flex h-10 w-10 items-center justify-center text-gold transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex h-[3.125rem] w-[3.125rem] items-center justify-center text-gold transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label="Next testimonial"
             >
               <Arrow dir="right" />
