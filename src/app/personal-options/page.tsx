@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ChoicesBook } from "@/components/ChoicesBook";
 import { personalOptionsPage } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -92,28 +93,7 @@ export default function PersonalOptionsPage() {
         />
       </section>
 
-      <section className="px-4 py-16 sm:px-8 sm:py-20 lg:px-16">
-        <div className="mx-auto max-w-6xl">
-          <p className="text-right font-serif text-2xl text-primary sm:text-3xl">{page.selectionsLabel}</p>
-          <div className="mt-8 grid gap-3 sm:grid-cols-3 sm:gap-4">
-            {page.selections.map((photo) => (
-              <div key={photo.src} className="relative aspect-[4/5] overflow-hidden">
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, 33vw"
-                  className="object-cover"
-                />
-              </div>
-            ))}
-          </div>
-          <Marked
-            text={page.selectionsCaption}
-            className="mt-5 text-center text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-foreground-muted"
-          />
-        </div>
-      </section>
+      <ChoicesBook />
 
       <section className="relative aspect-[16/9] min-h-[18rem] w-full sm:min-h-[30rem]">
         <Image
