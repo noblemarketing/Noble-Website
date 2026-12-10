@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ChoicesBook } from "@/components/ChoicesBook";
+import { Lookbook } from "@/components/Lookbook";
 import { personalOptionsPage } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -93,7 +93,7 @@ export default function PersonalOptionsPage() {
         />
       </section>
 
-      <ChoicesBook />
+      <Lookbook />
 
       <section className="relative aspect-[16/9] min-h-[18rem] w-full sm:min-h-[30rem]">
         <Image
