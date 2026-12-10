@@ -7,7 +7,6 @@ import { HomeSplash } from "@/components/HomeSplash";
 import { InspirationGallery } from "@/components/InspirationGallery";
 import { PlanWatermark } from "@/components/PlanWatermark";
 import { InstagramFeed } from "@/components/InstagramFeed";
-import { LogoStamp } from "@/components/LogoStamp";
 import { Testimonials } from "@/components/Testimonials";
 import { StatusBadge } from "@/components/StatusBadge";
 import {
@@ -272,7 +271,7 @@ export default function HomePage() {
 
       <Testimonials reviews={reviews} />
 
-      <section className="on-dark bg-walnut text-on-dark">
+      <section className="on-dark bg-evergreen text-on-dark">
         <div className="grid lg:grid-cols-2">
           <div className="relative min-h-[18rem] sm:min-h-[22rem] lg:min-h-[28rem]">
             <Image
@@ -294,8 +293,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      <LogoStamp />
 
       <InstagramFeed />
 
