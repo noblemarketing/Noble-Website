@@ -36,10 +36,7 @@ export function PhotoGallery({ initialRoom }: { initialRoom?: string }) {
         <div className="flex gap-5 sm:gap-6">
           <span className="w-px shrink-0 self-stretch bg-gold" aria-hidden />
           <div className="min-w-0 flex-1">
-            <h1 className="font-serif text-3xl text-primary sm:text-4xl lg:text-[2.75rem]">
-              Photo Gallery
-            </h1>
-            <div className="mt-10 grid gap-10 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
               {rooms.map((room) => {
                 const selected = room.slug === openSlug;
                 return (
