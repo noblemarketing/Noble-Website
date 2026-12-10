@@ -76,8 +76,6 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
 
   const prev = () => go((index + reviews.length - 1) % reviews.length);
   const next = () => go((index + 1) % reviews.length);
-  const review = reviews[index];
-  const { name, detail } = splitAttribution(review.attribution);
 
   return (
     <section className="relative overflow-hidden bg-linen py-[3.125rem] sm:py-[3.75rem] lg:py-[4.375rem]">
@@ -85,23 +83,33 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
         src="/images/about/office-sketch.png"
         size="section"
         align="center"
-        className="inset-0"
-        imageClassName="origin-center scale-[1.35] !opacity-15 sm:scale-90"
+        className="left-1/2 top-1/2 h-[22rem] w-[min(90rem,100%)] -translate-x-1/2 -translate-y-1/2 sm:h-[28rem] lg:h-[32rem]"
+        imageClassName="origin-center !opacity-15"
       />
       <div className="relative z-10 mx-auto max-w-[60rem] px-6 text-center sm:px-8">
         <h2 className="text-[0.875rem] font-semibold uppercase tracking-[0.35em] text-gold sm:text-[0.9375rem]">
           Testimonials
         </h2>
-        <div className="mt-5 sm:mt-[1.5625rem]">
-          <figure className={`${fadeClass(shown)} flex flex-col`}>
-            <blockquote className="font-serif text-[1.5625rem] leading-relaxed text-walnut sm:text-[1.875rem] lg:text-[2.1875rem] lg:leading-snug">
-              {review.quote}
-            </blockquote>
-            <figcaption className="mt-5 text-[0.8125rem] font-semibold uppercase tracking-[0.28em] text-gold sm:mt-[1.5625rem] sm:text-[0.875rem]">
-              {name}
-              {detail ? ` — ${detail}` : ""}
-            </figcaption>
-          </figure>
+        <div className="mt-5 grid sm:mt-[1.5625rem]" aria-live="polite">
+          {reviews.map((review, i) => {
+            const { name, detail } = splitAttribution(review.attribution);
+            const active = shown && i === index;
+            return (
+              <figure
+                key={review.attribution}
+                className={`${fadeClass(active)} col-start-1 row-start-1 flex h-full flex-col justify-center`}
+                aria-hidden={!active}
+              >
+                <blockquote className="font-serif text-[1.5625rem] leading-relaxed text-walnut sm:text-[1.875rem] lg:text-[2.1875rem] lg:leading-snug">
+                  {review.quote}
+                </blockquote>
+                <figcaption className="mt-5 text-[0.8125rem] font-semibold uppercase tracking-[0.28em] text-gold sm:mt-[1.5625rem] sm:text-[0.875rem]">
+                  {name}
+                  {detail ? ` — ${detail}` : ""}
+                </figcaption>
+              </figure>
+            );
+          })}
         </div>
         {reviews.length > 1 ? (
           <div className="mt-[1.5625rem] flex items-center justify-center gap-1">
