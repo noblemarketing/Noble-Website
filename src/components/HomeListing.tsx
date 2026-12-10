@@ -2,10 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Community, Home, HomeDesign } from "@/lib/data";
 import { formatPrice, neighboringForSaleHomes, statusLabel } from "@/lib/data";
-import { listingPhotos, type ListingDetails } from "@/lib/listings";
+import { listingPhotos, listingReel, type ListingDetails } from "@/lib/listings";
 import { site } from "@/lib/site";
 import { ButtonLink } from "./Button";
 import { ListingGallery } from "./ListingGallery";
+import { ListingReel } from "./ListingReel";
 import { ScheduleTourButton } from "./ScheduleTourButton";
 import { StatusBadge } from "./StatusBadge";
 
@@ -59,6 +60,7 @@ export function HomeListing({
     : `${home.address}, ${home.city}, ${home.state}`;
   const neighbors = neighboringForSaleHomes(home);
   const photos = listingPhotos(home, listing);
+  const reel = listingReel(home, listing);
 
   const facts = [
     { label: "Bedrooms", value: String(home.beds) },
@@ -162,6 +164,8 @@ export function HomeListing({
           </dl>
         </div>
       </section>
+
+      <ListingReel src={reel.src} poster={reel.poster} alt={reel.alt} address={home.address} />
 
       {listing.plans?.length ? (
         <section className="bg-white py-16 sm:py-24">

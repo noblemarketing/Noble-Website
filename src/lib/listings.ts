@@ -12,6 +12,12 @@ export type ListingPlan = {
   height: number;
 };
 
+export type ListingReelMedia = {
+  src: string;
+  poster?: string;
+  alt?: string;
+};
+
 export type ListingDetails = {
   zip?: string;
   stories?: string;
@@ -22,6 +28,8 @@ export type ListingDetails = {
   gallery?: GalleryRoom[];
   plans?: ListingPlan[];
   planPdf?: string;
+  /** Vertical walkthrough reel. File lives at the given src. */
+  reel?: ListingReelMedia;
 };
 
 function photo(
@@ -142,4 +150,16 @@ export function listingPhotos(home: Home, listing: ListingDetails): GalleryPhoto
     for (const photo of room.photos) add(photo);
   }
   return photos;
+}
+
+export function listingReel(home: Home, listing: ListingDetails): {
+  src?: string;
+  poster: string;
+  alt: string;
+} {
+  return {
+    src: listing.reel?.src,
+    poster: listing.reel?.poster ?? home.photo.src,
+    alt: listing.reel?.alt ?? home.photo.alt,
+  };
 }
