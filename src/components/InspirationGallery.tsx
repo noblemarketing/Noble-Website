@@ -14,9 +14,6 @@ export function InspirationGallery() {
             <h2 className="mt-3 scroll-mt-28 font-serif text-3xl text-primary sm:text-4xl lg:text-[2.75rem]">
               A look inside our homes
             </h2>
-            <p className="mt-4 max-w-2xl text-lg text-foreground-muted">
-              Kitchens, fireplaces, front exteriors and more, from homes we&apos;ve built.
-            </p>
             <div className="mt-10 grid gap-10 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
               {rooms.map((room) => (
                 <article key={room.slug} className="flex flex-col items-center">
