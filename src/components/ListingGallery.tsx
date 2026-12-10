@@ -1,22 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import type { GalleryPhoto, GalleryRoom } from "@/lib/gallery";
-import { Button } from "./Button";
-import { CollapsibleSection } from "./CollapsibleSection";
-
-type AlbumPhoto = GalleryPhoto & { roomLabel: string; roomSlug: string };
-
-function buildAlbum(rooms: GalleryRoom[]): AlbumPhoto[] {
-  return rooms.flatMap((room) =>
-    room.photos.map((photo) => ({
-      ...photo,
-      roomLabel: room.label,
-      roomSlug: room.slug,
-    })),
-  );
-}
+import { useCallback, useEffect, useState } from "react";
+import { usePresence } from "@/components/CollapsibleSection";
+import { StatusBadge } from "@/components/StatusBadge";
+import type { HomeStatus } from "@/lib/data";
+import type { GalleryPhoto } from "@/lib/gallery";
 
 function Chevron({ dir }: { dir: "left" | "right" }) {
   return (
@@ -31,191 +20,210 @@ function Chevron({ dir }: { dir: "left" | "right" }) {
   );
 }
 
-function photoPlace(photo: AlbumPhoto) {
-  const caption = photo.caption.trim();
-  const room = photo.roomLabel.trim();
-  if (!caption) return room;
-  if (caption.toLowerCase() === room.toLowerCase()) return room;
-  if (caption.toLowerCase().includes(room.toLowerCase())) return caption;
-  return `${room} · ${caption}`;
+function PhotosIcon() {
+  return (
+    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.2" stroke="currentColor" strokeWidth="1.6" />
+      <rect x="13" y="3.5" width="7.5" height="7.5" rx="1.2" stroke="currentColor" strokeWidth="1.6" />
+      <rect x="3.5" y="13" width="7.5" height="7.5" rx="1.2" stroke="currentColor" strokeWidth="1.6" />
+      <rect x="13" y="13" width="7.5" height="7.5" rx="1.2" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
 }
 
-export function ListingGallery({ rooms }: { rooms: GalleryRoom[] }) {
-  const album = useMemo(() => buildAlbum(rooms), [rooms]);
-  const [openSlug, setOpenSlug] = useState<string | null>(null);
-  const [index, setIndex] = useState(0);
-  const open = Boolean(openSlug);
-  const active = album[index] ?? null;
-
-  const startForRoom = useCallback(
-    (slug: string) => {
-      const found = album.findIndex((photo) => photo.roomSlug === slug);
-      return found === -1 ? 0 : found;
-    },
-    [album],
-  );
-
-  function selectRoom(slug: string) {
-    if (openSlug === slug) {
-      setOpenSlug(null);
-      return;
-    }
-    setIndex(startForRoom(slug));
-    setOpenSlug(slug);
-  }
-
-  const prev = useCallback(() => {
-    setIndex((current) => (current + album.length - 1) % album.length);
-  }, [album.length]);
-
-  const next = useCallback(() => {
-    setIndex((current) => (current + 1) % album.length);
-  }, [album.length]);
+export function ListingGallery({
+  photos,
+  status,
+}: {
+  photos: GalleryPhoto[];
+  status?: HomeStatus;
+}) {
+  const [index, setIndex] = useState<number | null>(null);
+  const [shownIndex, setShownIndex] = useState<number | null>(null);
+  const lightbox = usePresence(index !== null);
+  const preview = photos.slice(0, Math.min(5, photos.length));
+  const heroOnly = preview.length === 1;
+  const active = shownIndex === null ? null : photos[shownIndex];
 
   useEffect(() => {
-    if (!open) return;
+    if (index !== null) setShownIndex(index);
+  }, [index]);
+
+  const close = useCallback(() => setIndex(null), []);
+  const prev = useCallback(() => {
+    setIndex((current) =>
+      current === null ? current : (current + photos.length - 1) % photos.length,
+    );
+  }, [photos.length]);
+  const next = useCallback(() => {
+    setIndex((current) => (current === null ? current : (current + 1) % photos.length));
+  }, [photos.length]);
+
+  useEffect(() => {
+    if (index === null) return;
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpenSlug(null);
+      if (event.key === "Escape") close();
       if (event.key === "ArrowLeft") prev();
       if (event.key === "ArrowRight") next();
     }
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, prev, next]);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [index, close, prev, next]);
 
-  useEffect(() => {
-    if (!open) return;
-    const node = document.getElementById("listing-gallery-expanded");
-    node?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [open]);
-
-  useEffect(() => {
-    if (!open || !active) return;
-    setOpenSlug(active.roomSlug);
-  }, [index, open, active]);
+  if (!photos.length) return null;
 
   return (
-    <section className="bg-linen py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex gap-5 sm:gap-6">
-          <span className="w-px shrink-0 self-stretch bg-gold" aria-hidden />
-          <div className="min-w-0 flex-1">
-            <h2 className="font-serif text-3xl text-primary sm:text-4xl lg:text-[2.75rem]">Gallery</h2>
-            <p className="mt-3 max-w-xl text-foreground-muted">Browse the rooms of this home.</p>
-            <div className="mt-10 grid gap-10 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
-              {rooms.map((item) => {
-                const selected = item.slug === openSlug;
-                return (
-                  <article key={item.slug} className="flex flex-col items-center">
-                    <button
-                      type="button"
-                      onClick={() => selectRoom(item.slug)}
-                      aria-expanded={selected}
-                      aria-controls="listing-gallery-expanded"
-                      className="relative aspect-[4/3] w-full overflow-hidden focus-visible:outline-offset-4"
-                    >
-                      <Image
-                        src={item.photo.src}
-                        alt={item.photo.alt}
-                        fill
-                        sizes="(max-width: 1024px) 50vw, 33vw"
-                        className="object-cover"
-                      />
-                    </button>
-                    <h3 className="mt-5 text-center font-serif text-lg uppercase tracking-[0.2em] text-primary sm:text-xl">
-                      {item.label}
-                    </h3>
-                    <Button
-                      className="mt-4"
-                      aria-expanded={selected}
-                      aria-controls="listing-gallery-expanded"
-                      onClick={() => selectRoom(item.slug)}
-                    >
-                      {selected ? "Close Gallery" : "View Gallery"}
-                    </Button>
-                  </article>
-                );
-              })}
-            </div>
-
-            <CollapsibleSection open={open} id="listing-gallery-expanded">
-              {active ? (
-                <div className="scroll-mt-28 border-t border-border pt-12 sm:pt-16">
-                  <div className="flex flex-wrap items-end justify-between gap-4">
-                    <h3 className="font-serif text-3xl text-primary sm:text-4xl">{active.roomLabel}</h3>
-                    <button
-                      type="button"
-                      onClick={() => setOpenSlug(null)}
-                      className="draw-underline-host draw-underline-slow min-h-11 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-foreground-muted transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-primary"
-                    >
-                      <span className="draw-underline">Close gallery</span>
-                    </button>
-                  </div>
-
-                  <div className="mt-8 flex items-center gap-2 sm:mt-10 sm:gap-4">
-                    <button
-                      type="button"
-                      className="hidden min-h-11 min-w-11 shrink-0 text-primary hover:text-gold sm:inline-flex sm:items-center sm:justify-center"
-                      onClick={prev}
-                      aria-label="Previous photo"
-                    >
-                      <Chevron dir="left" />
-                    </button>
-                    <figure className="min-w-0 flex-1">
-                      <div className="relative flex h-[min(58vh,32rem)] w-full items-center justify-center overflow-hidden bg-walnut/5">
-                        <Image
-                          src={active.src}
-                          alt={active.alt}
-                          width={active.width}
-                          height={active.height}
-                          className="max-h-full w-auto max-w-full object-contain"
-                          sizes="(max-width: 1024px) 100vw, 80vw"
-                          priority
-                        />
-                      </div>
-                      <figcaption className="mt-4 text-center">
-                        <p className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-gold">
-                          {photoPlace(active)}
-                        </p>
-                        <p className="mt-2 text-[0.65rem] uppercase tracking-[0.18em] text-foreground-muted">
-                          {index + 1} of {album.length}
-                        </p>
-                      </figcaption>
-                    </figure>
-                    <button
-                      type="button"
-                      className="hidden min-h-11 min-w-11 shrink-0 text-primary hover:text-gold sm:inline-flex sm:items-center sm:justify-center"
-                      onClick={next}
-                      aria-label="Next photo"
-                    >
-                      <Chevron dir="right" />
-                    </button>
-                  </div>
-
-                  <div className="mt-4 flex items-center justify-center gap-6 sm:hidden">
-                    <button
-                      type="button"
-                      className="min-h-11 min-w-11 text-primary"
-                      onClick={prev}
-                      aria-label="Previous photo"
-                    >
-                      <Chevron dir="left" />
-                    </button>
-                    <button
-                      type="button"
-                      className="min-h-11 min-w-11 text-primary"
-                      onClick={next}
-                      aria-label="Next photo"
-                    >
-                      <Chevron dir="right" />
-                    </button>
-                  </div>
-                </div>
-              ) : null}
-            </CollapsibleSection>
+    <>
+      <section className="bg-linen px-4 pt-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div
+            className={`grid grid-cols-2 gap-1.5 md:grid-cols-4 ${
+              heroOnly ? "" : "md:grid-rows-2 md:h-[min(32rem,58vh)]"
+            }`}
+          >
+            {preview.map((photo, photoIndex) => {
+              const isHero = photoIndex === 0;
+              const isLast = photoIndex === preview.length - 1;
+              return (
+                <button
+                  key={`${photo.src}-${photoIndex}`}
+                  type="button"
+                  onClick={() => setIndex(photoIndex)}
+                  className={`relative overflow-hidden rounded-lg focus-visible:outline-offset-4 ${
+                    isHero
+                      ? heroOnly
+                        ? "col-span-2 aspect-[16/10] md:col-span-4"
+                        : "col-span-2 aspect-[16/10] md:row-span-2 md:aspect-auto md:h-full"
+                      : "hidden aspect-auto md:block"
+                  }`}
+                  aria-label={photo.caption ? `View ${photo.caption}` : `View photo ${photoIndex + 1}`}
+                >
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    priority={isHero}
+                    sizes={isHero ? "(max-width: 768px) 100vw, 50vw" : "25vw"}
+                    className="object-cover"
+                  />
+                  {isHero && status ? (
+                    <StatusBadge status={status} className="absolute left-3 top-3 rounded-full" />
+                  ) : null}
+                  {photos.length > 1 && isHero ? (
+                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-linen px-3.5 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-walnut shadow-[0_8px_24px_rgba(26,22,20,0.22)] md:hidden">
+                      <PhotosIcon />
+                      See all {photos.length} photos
+                    </span>
+                  ) : null}
+                  {photos.length > 1 && isLast && !isHero ? (
+                    <span className="absolute bottom-3 right-3 hidden items-center gap-2 rounded-full bg-linen px-3.5 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-walnut shadow-[0_8px_24px_rgba(26,22,20,0.22)] md:inline-flex">
+                      <PhotosIcon />
+                      See all {photos.length} photos
+                    </span>
+                  ) : null}
+                </button>
+              );
+            })}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {lightbox.mounted && active ? (
+        <div
+          className={`fixed inset-0 z-[210] flex flex-col bg-walnut transition-opacity duration-[550ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+            lightbox.visible ? "opacity-100" : "pointer-events-none opacity-0"
+          }`}
+          role="dialog"
+          aria-modal="true"
+          aria-label={active.alt}
+          onClick={close}
+        >
+          <button
+            type="button"
+            className="draw-underline-host draw-underline-slow absolute right-4 top-4 z-10 min-h-11 px-3 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-on-dark hover:text-gold"
+            onClick={close}
+          >
+            <span className="draw-underline">Close</span>
+          </button>
+          <div className="flex min-h-0 flex-1 items-center justify-center gap-2 px-4 py-16 sm:gap-4 sm:px-8">
+            {photos.length > 1 ? (
+              <button
+                type="button"
+                className="hidden min-h-11 min-w-11 shrink-0 text-on-dark hover:text-gold sm:inline-flex sm:items-center sm:justify-center"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  prev();
+                }}
+                aria-label="Previous photo"
+              >
+                <Chevron dir="left" />
+              </button>
+            ) : null}
+            <div
+              className="relative flex max-h-[80vh] max-w-5xl flex-1 items-center justify-center"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <Image
+                src={active.src}
+                alt={active.alt}
+                width={active.width}
+                height={active.height}
+                className="max-h-[80vh] w-auto max-w-full object-contain"
+                sizes="90vw"
+                priority
+              />
+            </div>
+            {photos.length > 1 ? (
+              <button
+                type="button"
+                className="hidden min-h-11 min-w-11 shrink-0 text-on-dark hover:text-gold sm:inline-flex sm:items-center sm:justify-center"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  next();
+                }}
+                aria-label="Next photo"
+              >
+                <Chevron dir="right" />
+              </button>
+            ) : null}
+          </div>
+          {photos.length > 1 ? (
+            <div className="flex items-center justify-center gap-6 px-4 pb-4 sm:hidden">
+              <button
+                type="button"
+                className="min-h-11 min-w-11 text-on-dark"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  prev();
+                }}
+                aria-label="Previous photo"
+              >
+                <Chevron dir="left" />
+              </button>
+              <button
+                type="button"
+                className="min-h-11 min-w-11 text-on-dark"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  next();
+                }}
+                aria-label="Next photo"
+              >
+                <Chevron dir="right" />
+              </button>
+            </div>
+          ) : null}
+          <p className="px-4 pb-8 text-center text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-on-dark">
+            {active.caption ? `${active.caption} · ` : ""}
+            {(shownIndex ?? 0) + 1} of {photos.length}
+          </p>
+        </div>
+      ) : null}
+    </>
   );
 }

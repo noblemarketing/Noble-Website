@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Community, Home, HomeDesign } from "@/lib/data";
 import { formatPrice, neighboringForSaleHomes, statusLabel } from "@/lib/data";
-import type { ListingDetails } from "@/lib/listings";
+import { listingPhotos, type ListingDetails } from "@/lib/listings";
 import { site } from "@/lib/site";
 import { ButtonLink } from "./Button";
 import { ListingGallery } from "./ListingGallery";
@@ -58,6 +58,7 @@ export function HomeListing({
     ? `${home.address}, ${home.city}, ${home.state} ${listing.zip}`
     : `${home.address}, ${home.city}, ${home.state}`;
   const neighbors = neighboringForSaleHomes(home);
+  const photos = listingPhotos(home, listing);
 
   const facts = [
     { label: "Bedrooms", value: String(home.beds) },
@@ -71,26 +72,18 @@ export function HomeListing({
 
   return (
     <>
-      <section className="on-dark relative min-h-[60vh] w-full text-on-dark sm:min-h-[78vh]">
-        <Image
-          src={home.photo.src}
-          alt={home.photo.alt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-walnut/55" />
-        <StatusBadge status={home.status} className="absolute left-4 top-[calc(var(--nav-height-compact)+0.75rem)] sm:left-8 lg:left-12" />
-        <div className="relative z-10 mx-auto flex min-h-[60vh] max-w-4xl flex-col items-center justify-center px-4 py-24 text-center sm:min-h-[78vh] sm:px-6">
+      <ListingGallery photos={photos} status={home.status} />
+
+      <section className="bg-linen">
+        <div className="mx-auto max-w-4xl px-4 pb-10 pt-8 text-center sm:px-6 sm:pb-12 sm:pt-10">
           {design ? (
-            <p className="eyebrow text-on-dark">The {design.name}</p>
+            <p className="eyebrow text-gold">The {design.name}</p>
           ) : null}
-          <h1 className="mt-4 font-serif text-4xl leading-snug text-on-dark sm:text-5xl lg:text-6xl">
+          <h1 className="mt-3 font-serif text-4xl leading-snug text-primary sm:text-5xl lg:text-6xl">
             {home.address}
           </h1>
           <p className="mt-4 font-serif text-2xl text-gold sm:text-3xl">{formatPrice(home.price)}</p>
-          <p className="mt-4 text-sm uppercase tracking-[0.16em] text-on-dark/85 sm:text-base">
+          <p className="mt-4 text-sm uppercase tracking-[0.16em] text-foreground-muted sm:text-base">
             {home.beds} beds · {home.baths} baths · {home.sqft.toLocaleString()} sqft
             {home.garage ? ` · ${home.garage}` : ""}
           </p>
@@ -173,8 +166,6 @@ export function HomeListing({
           </dl>
         </div>
       </section>
-
-      {listing.gallery?.length ? <ListingGallery rooms={listing.gallery} /> : null}
 
       {listing.plans?.length ? (
         <section className="bg-surface py-16 sm:py-24">

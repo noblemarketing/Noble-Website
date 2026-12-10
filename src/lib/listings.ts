@@ -1,3 +1,4 @@
+import type { Home } from "@/lib/data";
 import type { GalleryPhoto, GalleryRoom } from "@/lib/gallery";
 
 const img = (path: string) =>
@@ -119,4 +120,26 @@ export const listingDetails: Record<string, ListingDetails> = {
 
 export function listingBySlug(slug: string): ListingDetails {
   return listingDetails[slug] ?? {};
+}
+
+export function listingPhotos(home: Home, listing: ListingDetails): GalleryPhoto[] {
+  const seen = new Set<string>();
+  const photos: GalleryPhoto[] = [];
+  const add = (photo: { src: string; alt: string; width: number; height: number; caption?: string }) => {
+    if (seen.has(photo.src)) return;
+    seen.add(photo.src);
+    photos.push({
+      src: photo.src,
+      alt: photo.alt,
+      width: photo.width,
+      height: photo.height,
+      caption: photo.caption ?? "",
+    });
+  };
+  add(home.photo);
+  for (const room of listing.gallery ?? []) {
+    add(room.photo);
+    for (const photo of room.photos) add(photo);
+  }
+  return photos;
 }
