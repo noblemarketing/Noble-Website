@@ -107,7 +107,9 @@ function SocialLink({
 
 function ColumnTitle({ children }: { children: string }) {
   return (
-    <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-gold">{children}</p>
+    <p className="whitespace-nowrap text-[0.62rem] font-semibold uppercase leading-none tracking-[0.22em] text-gold">
+      {children}
+    </p>
   );
 }
 
@@ -131,8 +133,8 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:flex sm:flex-row sm:items-start sm:justify-end lg:gap-16 xl:gap-20">
-            <div className="order-1 flex flex-col items-start">
+          <div className="grid grid-cols-3 items-start gap-x-4 sm:gap-x-10 lg:gap-16 xl:gap-20">
+            <div className="flex min-w-0 flex-col items-start">
               <ColumnTitle>Explore</ColumnTitle>
               <nav className="mt-3 flex flex-col gap-0.5 text-[0.9rem] leading-7" aria-label="Explore">
                 {explore.map((item) => (
@@ -146,7 +148,7 @@ export function Footer() {
               </div>
             </div>
 
-            <div className="order-2 flex flex-col items-start">
+            <div className="flex min-w-0 flex-col items-start">
               <ColumnTitle>Learn More</ColumnTitle>
               <nav className="mt-3 flex flex-col gap-0.5 text-[0.9rem] leading-7" aria-label="Learn more">
                 {learnMore.map((item) => (
@@ -157,25 +159,21 @@ export function Footer() {
               </nav>
             </div>
 
-            <div className="order-3 col-span-2 text-[0.82rem] leading-6 text-on-dark/80 sm:col-span-1 sm:text-[0.9rem] sm:leading-7">
+            <div className="flex min-w-0 flex-col items-start">
               <ColumnTitle>Contact</ColumnTitle>
-              <div className="mt-3 grid grid-cols-2 gap-x-4 sm:block">
-                <div className="min-w-0">
-                  <p className="min-w-0">
-                    <FooterLink href={`mailto:${site.email}`} className="max-w-full !inline">
-                      {site.email.replace("@", "@\u200b")}
-                    </FooterLink>
-                  </p>
-                  <p>
-                    <FooterLink href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</FooterLink>
-                  </p>
-                </div>
-                <div className="min-w-0 sm:mt-3">
-                  <p>{site.streetAddress}</p>
-                  <p>
-                    {site.addressLocality}, {site.addressRegion} {site.postalCode}
-                  </p>
-                </div>
+              <div className="mt-3 text-[0.82rem] leading-6 text-on-dark/80 sm:text-[0.9rem] sm:leading-7">
+                <p className="min-w-0">
+                  <FooterLink href={`mailto:${site.email}`} className="max-w-full !inline">
+                    {site.email.replace("@", "@\u200b")}
+                  </FooterLink>
+                </p>
+                <p>
+                  <FooterLink href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</FooterLink>
+                </p>
+                <p className="mt-3">{site.streetAddress}</p>
+                <p>
+                  {site.addressLocality}, {site.addressRegion} {site.postalCode}
+                </p>
               </div>
               <div className="mt-5 sm:hidden">
                 <Socials />
