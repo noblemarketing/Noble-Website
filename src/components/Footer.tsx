@@ -107,7 +107,7 @@ function SocialLink({
 
 function ColumnTitle({ children }: { children: string }) {
   return (
-    <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-on-dark">{children}</p>
+    <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-gold">{children}</p>
   );
 }
 
@@ -146,7 +146,18 @@ export function Footer() {
               </div>
             </div>
 
-            <div className="order-3 col-span-2 text-[0.82rem] leading-6 text-on-dark/80 sm:order-2 sm:col-span-1 sm:text-[0.9rem] sm:leading-7">
+            <div className="order-2 flex flex-col items-start">
+              <ColumnTitle>Learn More</ColumnTitle>
+              <nav className="mt-3 flex flex-col gap-0.5 text-[0.9rem] leading-7" aria-label="Learn more">
+                {learnMore.map((item) => (
+                  <FooterLink key={item.href} href={item.href}>
+                    {item.label}
+                  </FooterLink>
+                ))}
+              </nav>
+            </div>
+
+            <div className="order-3 col-span-2 text-[0.82rem] leading-6 text-on-dark/80 sm:col-span-1 sm:text-[0.9rem] sm:leading-7">
               <ColumnTitle>Contact</ColumnTitle>
               <div className="mt-3 grid grid-cols-2 gap-x-4 sm:block">
                 <div className="min-w-0">
@@ -169,17 +180,6 @@ export function Footer() {
               <div className="mt-5 sm:hidden">
                 <Socials />
               </div>
-            </div>
-
-            <div className="order-2 flex flex-col items-start sm:order-3">
-              <ColumnTitle>Learn More</ColumnTitle>
-              <nav className="mt-3 flex flex-col gap-0.5 text-[0.9rem] leading-7" aria-label="Learn more">
-                {learnMore.map((item) => (
-                  <FooterLink key={item.href} href={item.href}>
-                    {item.label}
-                  </FooterLink>
-                ))}
-              </nav>
             </div>
           </div>
         </div>
