@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { HeroVideo } from "@/components/HeroVideo";
 import { InspirationGallery } from "@/components/InspirationGallery";
-import { MonogramBar } from "@/components/MonogramBar";
 import { PlanWatermark } from "@/components/PlanWatermark";
 import { Testimonials } from "@/components/Testimonials";
 import { aboutPage, aboutTeam, planWatermarks, reviews } from "@/lib/data";
@@ -28,8 +27,6 @@ export default function AboutPage() {
           <p className="mt-5 max-w-xl text-lg text-on-dark/90">{lede}</p>
         </div>
       </section>
-
-      <MonogramBar />
 
       <section className="grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <div className="flex flex-col justify-center bg-background px-6 py-14 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
