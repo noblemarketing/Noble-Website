@@ -981,7 +981,7 @@ export const personalChoicesPage = {
 };
 
 export const findHomeBand = {
-  headline: "Let's talk about your home.",
+  headline: "Ready to build your dream home?",
   newHomesHeadline: "Found one you like?",
   homeDesignsHeadline: "Found a plan you keep coming back to?",
   body: "Not sure which one fits? Let's talk it through. Sometimes the right plan is two of them, combined.",
