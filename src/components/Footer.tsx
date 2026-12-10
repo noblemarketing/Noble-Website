@@ -66,6 +66,23 @@ function FacebookIcon() {
   );
 }
 
+function Socials() {
+  return (
+    <ul className="flex items-center gap-2.5">
+      <li>
+        <SocialLink href={site.instagram} label="Pine Hill Building Co. on Instagram">
+          <InstagramIcon />
+        </SocialLink>
+      </li>
+      <li>
+        <SocialLink href={site.facebook} label="Pine Hill Building Co. on Facebook">
+          <FacebookIcon />
+        </SocialLink>
+      </li>
+    </ul>
+  );
+}
+
 function SocialLink({
   href,
   label,
@@ -99,7 +116,7 @@ export function Footer() {
     <footer className="on-dark bg-walnut text-on-dark">
       <div className="mx-auto max-w-7xl px-6 pt-10 sm:px-8 lg:px-12 lg:pt-12">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
-          <div className="flex shrink-0 flex-col items-start">
+          <div className="flex shrink-0 flex-col items-center text-center sm:items-start sm:text-left">
             <Link href="/" className="inline-flex" aria-label={site.name}>
               <Image
                 src={site.logos.stackedLight.src}
@@ -114,8 +131,8 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-end lg:gap-16 xl:gap-20">
-            <div className="flex flex-col items-start">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:flex sm:flex-row sm:items-start sm:justify-end lg:gap-16 xl:gap-20">
+            <div className="order-1 flex flex-col items-start">
               <ColumnTitle>Explore</ColumnTitle>
               <nav className="mt-3 flex flex-col gap-0.5 text-[0.9rem] leading-7" aria-label="Explore">
                 {explore.map((item) => (
@@ -124,35 +141,37 @@ export function Footer() {
                   </FooterLink>
                 ))}
               </nav>
-              <ul className="mt-5 flex items-center gap-2.5">
-                <li>
-                  <SocialLink href={site.instagram} label="Pine Hill Building Co. on Instagram">
-                    <InstagramIcon />
-                  </SocialLink>
-                </li>
-                <li>
-                  <SocialLink href={site.facebook} label="Pine Hill Building Co. on Facebook">
-                    <FacebookIcon />
-                  </SocialLink>
-                </li>
-              </ul>
+              <div className="mt-5 hidden sm:block">
+                <Socials />
+              </div>
             </div>
 
-            <div className="text-[0.9rem] leading-7 text-on-dark/80">
+            <div className="order-3 col-span-2 text-[0.82rem] leading-6 text-on-dark/80 sm:order-2 sm:col-span-1 sm:text-[0.9rem] sm:leading-7">
               <ColumnTitle>Contact</ColumnTitle>
-              <p className="mt-3">
-                <FooterLink href={`mailto:${site.email}`}>{site.email}</FooterLink>
-              </p>
-              <p>
-                <FooterLink href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</FooterLink>
-              </p>
-              <p className="mt-3">{site.streetAddress}</p>
-              <p>
-                {site.addressLocality}, {site.addressRegion} {site.postalCode}
-              </p>
+              <div className="mt-3 grid grid-cols-2 gap-x-4 sm:block">
+                <div className="min-w-0">
+                  <p className="min-w-0">
+                    <FooterLink href={`mailto:${site.email}`} className="max-w-full !inline">
+                      {site.email.replace("@", "@\u200b")}
+                    </FooterLink>
+                  </p>
+                  <p>
+                    <FooterLink href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</FooterLink>
+                  </p>
+                </div>
+                <div className="min-w-0 sm:mt-3">
+                  <p>{site.streetAddress}</p>
+                  <p>
+                    {site.addressLocality}, {site.addressRegion} {site.postalCode}
+                  </p>
+                </div>
+              </div>
+              <div className="mt-5 sm:hidden">
+                <Socials />
+              </div>
             </div>
 
-            <div className="flex flex-col items-start">
+            <div className="order-2 flex flex-col items-start sm:order-3">
               <ColumnTitle>Learn More</ColumnTitle>
               <nav className="mt-3 flex flex-col gap-0.5 text-[0.9rem] leading-7" aria-label="Learn more">
                 {learnMore.map((item) => (
@@ -165,12 +184,14 @@ export function Footer() {
           </div>
         </div>
 
-        <p className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-on-dark/10 py-5 text-[0.65rem] leading-5 text-on-dark/50">
+        <p className="mt-10 flex flex-col items-center gap-y-1 border-t border-on-dark/10 px-12 py-5 pb-16 text-center text-[0.65rem] leading-5 text-on-dark/50 sm:flex-row sm:flex-wrap sm:items-center sm:justify-start sm:gap-x-3 sm:px-0 sm:pb-5 sm:text-left">
           <span>© {new Date().getFullYear()} {site.name}</span>
           <FooterLink href="/privacy-policy/" className="text-[0.65rem] text-on-dark/50">
             Privacy Policy
           </FooterLink>
-          <span aria-hidden>·</span>
+          <span aria-hidden className="hidden sm:inline">
+            ·
+          </span>
           <span>
             Site designed by{" "}
             <FooterLink href="https://www.thenoblemarketing.com/" external className="text-[0.65rem] text-on-dark/50">
