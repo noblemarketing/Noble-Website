@@ -107,7 +107,7 @@ export default function PersonalOptionsPage() {
 
       <section className="px-6 py-16 text-center sm:py-24">
         <blockquote className="mx-auto max-w-2xl font-serif text-2xl leading-snug text-primary sm:text-3xl lg:text-[2.1rem]">
-          “{page.quote}”
+          &ldquo;{page.quote}&rdquo;
         </blockquote>
         <p className="mt-8 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-foreground-muted">
           {page.attribution}
