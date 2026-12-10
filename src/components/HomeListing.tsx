@@ -61,6 +61,7 @@ export function HomeListing({
   const neighbors = neighboringForSaleHomes(home);
   const photos = listingPhotos(home, listing);
   const reel = listingReel(home, listing);
+  const mapPoint = listing.map ?? community?.map;
 
   const facts = [
     { label: "Bedrooms", value: String(home.beds) },
@@ -165,11 +166,11 @@ export function HomeListing({
         </div>
       </section>
 
-      {listing.matterport ? null : (
+      {reel.src && !listing.matterport ? (
         <ListingReel src={reel.src} poster={reel.poster} alt={reel.alt} address={home.address} />
-      )}
+      ) : null}
 
-      {listing.plans?.length ? (
+      {design || listing.plans?.length || listing.planPdf ? (
         <section className="bg-white py-16 sm:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="flex items-center gap-6">
@@ -183,24 +184,26 @@ export function HomeListing({
                 ? `Floor plans for The ${design.name} as built at this homesite.`
                 : "Floor plans for this home."}
             </p>
-            <div className="mt-12 grid items-start gap-10 sm:grid-cols-2 sm:gap-8">
-              {listing.plans.map((plan) => (
-                <figure key={plan.src} className="flex flex-col items-center">
-                  <div className="relative w-full overflow-hidden border border-walnut/10 bg-white shadow-[0_12px_32px_color-mix(in_srgb,var(--color-walnut)_10%,transparent)]">
-                    <Image
-                      src={plan.src}
-                      alt={plan.alt}
-                      width={plan.width}
-                      height={plan.height}
-                      className="mx-auto h-auto w-full object-contain"
-                    />
-                  </div>
-                  <figcaption className="mt-4 text-center text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-foreground-muted">
-                    {plan.label}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
+            {listing.plans?.length ? (
+              <div className="mt-12 grid items-start gap-10 sm:grid-cols-2 sm:gap-8">
+                {listing.plans.map((plan) => (
+                  <figure key={plan.src} className="flex flex-col items-center">
+                    <div className="relative w-full overflow-hidden border border-walnut/10 bg-white shadow-[0_12px_32px_color-mix(in_srgb,var(--color-walnut)_10%,transparent)]">
+                      <Image
+                        src={plan.src}
+                        alt={plan.alt}
+                        width={plan.width}
+                        height={plan.height}
+                        className="mx-auto h-auto w-full object-contain"
+                      />
+                    </div>
+                    <figcaption className="mt-4 text-center text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-foreground-muted">
+                      {plan.label}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            ) : null}
             <div className="mt-10 flex flex-wrap items-center gap-4">
               {design ? (
                 <ButtonLink href={`/home-designs/${design.slug}/`} variant="secondary">
@@ -220,9 +223,12 @@ export function HomeListing({
         </section>
       ) : null}
 
-      {listing.schools || listing.gpsAddress || listing.map ? (
-        <section className="border-t border-border bg-linen py-14 sm:py-16">
-          <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
+      <section className="border-t border-border bg-linen py-14 sm:py-16">
+        <div
+          className={`mx-auto grid max-w-6xl items-start gap-10 px-4 sm:px-6 lg:gap-16 ${
+            listing.schools ? "lg:grid-cols-2" : ""
+          }`}
+        >
             {listing.schools ? (
               <div>
                 <h2 className="font-serif text-2xl text-primary sm:text-3xl">
@@ -253,7 +259,7 @@ export function HomeListing({
             <div>
               <div className="overflow-hidden border border-walnut/15 bg-walnut/5">
                 <iframe
-                  src={listingMapEmbedSrc(fullAddress, listing.map)}
+                  src={listingMapEmbedSrc(fullAddress, mapPoint)}
                   title={`Map of ${fullAddress}`}
                   className="h-[18rem] w-full sm:h-[22rem]"
                   loading="lazy"
@@ -283,9 +289,8 @@ export function HomeListing({
                 </a>
               )}
             </div>
-          </div>
-        </section>
-      ) : null}
+        </div>
+      </section>
 
       {community && neighbors.length > 0 ? (
         <section className="bg-background py-16 sm:py-24">

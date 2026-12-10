@@ -325,7 +325,7 @@ export const homes: Home[] = [
     sqft: 3276,
     garage: "3 Car Garage",
     designSlug: "charlotte",
-    communitySlug: null,
+    communitySlug: "pinebrooke",
     openHouse: "Open house Saturday & Sunday 12–4",
     photo: {
       src: img("2025/06/Front-mAIN-600x544.jpg"),
