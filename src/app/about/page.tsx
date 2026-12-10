@@ -64,8 +64,9 @@ export default function AboutPage() {
           <div className="flex gap-5 sm:gap-6">
             <span className="w-px shrink-0 self-stretch bg-gold" aria-hidden />
             <div className="min-w-0 flex-1">
-              <h2 className="scroll-mt-28 font-serif text-3xl text-primary sm:text-4xl lg:text-[2.75rem]">
-                Meet Our Team
+              <p className="eyebrow text-gold">The faces behind your home</p>
+              <h2 className="mt-3 scroll-mt-28 font-serif text-3xl text-primary sm:text-4xl lg:text-[2.75rem]">
+                Meet the Team
               </h2>
               <div className="mt-10 grid gap-10 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
                 {aboutTeam.map((member) => (

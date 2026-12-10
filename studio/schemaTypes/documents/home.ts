@@ -45,7 +45,7 @@ export const home = defineType({
     defineField({
       name: 'community',
       title: 'Community',
-      description: 'Optional. Homes not in a community still appear on New Homes.',
+      description: 'Optional. Homes not in a community still appear on Available Homes.',
       type: 'reference',
       to: [{type: 'community'}],
     }),

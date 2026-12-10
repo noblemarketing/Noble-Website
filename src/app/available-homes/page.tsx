@@ -3,10 +3,10 @@ import { CommunitiesMap } from "@/components/CommunitiesMap";
 import { NewHomesFilter } from "@/components/NewHomesFilter";
 import { availableHomes, communities } from "@/lib/data";
 
-export const metadata = { title: "New Homes" };
+export const metadata = { title: "Available Homes" };
 export const dynamic = "force-dynamic";
 
-export default async function NewHomesPage({
+export default async function AvailableHomesPage({
   searchParams,
 }: {
   searchParams: Promise<{ community?: string }>;
@@ -30,10 +30,10 @@ export default async function NewHomesPage({
         <div className="relative z-10 mx-auto flex min-h-[55vh] max-w-4xl flex-col items-center justify-center px-4 py-20 text-center sm:min-h-[70vh] sm:px-6">
           <p className="eyebrow text-on-dark">{list.length} homes available</p>
           <h1 className="mt-5 font-serif text-4xl leading-snug text-on-dark sm:text-5xl lg:text-6xl">
-            New Homes
+            Available Homes
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-on-dark/90">
-            Explore Pine Hill custom-built homes available now and move-in ready.
+            Look through the Pine Hill homes available right now in Lititz, Lancaster and Lebanon.
           </p>
         </div>
       </section>

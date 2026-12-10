@@ -26,7 +26,6 @@ import {
   planWatermarks,
   reviews,
 } from "@/lib/data";
-import { site } from "@/lib/site";
 
 function MarkedCopy({ text, as: Tag = "p", className }: { text: string; as?: "p" | "h2"; className?: string }) {
   const marked = text.startsWith("[placeholder]");
@@ -49,13 +48,16 @@ export default function HomePage() {
       <section className="on-dark relative h-dvh w-full overflow-hidden text-on-dark">
         <HeroVideo src={heroVideo.src} poster={heroVideo.poster} label={heroVideo.alt} />
         <div className="relative z-10 mx-auto flex h-full max-w-4xl flex-col items-center justify-center px-4 py-20 text-center sm:px-6">
-          <p className="eyebrow text-on-dark">{site.tagline}</p>
+          <p className="eyebrow text-on-dark">Home builder in Lititz, PA</p>
           <h1 className="mt-5 max-w-3xl font-serif text-3xl leading-snug text-on-dark sm:text-4xl lg:text-5xl">
-            The Best Rooms Are Filled
-            <span className="mt-1 block">Long After They&apos;re Finished</span>
+            Come home to something built with care.
           </h1>
+          <p className="mt-5 max-w-2xl text-lg text-on-dark/90">
+            Thoughtfully designed homes across Lititz, Lancaster County and Central PA, built by a
+            hometown team.
+          </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <ButtonLink href="/new-homes/">View Available Homes</ButtonLink>
+            <ButtonLink href="/available-homes/">View Available Homes</ButtonLink>
             <ButtonLink href="/home-designs/" variant="secondaryOnDark">
               Explore Home Designs
             </ButtonLink>
@@ -177,12 +179,18 @@ export default function HomePage() {
           className="inset-y-10 left-4 right-0"
         />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center font-serif text-3xl text-primary sm:text-5xl">Available Homes</h2>
+          <p className="text-center eyebrow text-gold">Come take a look</p>
+          <h2 className="mt-3 text-center font-serif text-3xl text-primary sm:text-5xl">
+            Available Homes Now
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-foreground-muted">
+            Look through the homes we&apos;re offering right now, from Lititz to Lebanon.
+          </p>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {homes.map((home) => (
               <Link
                 key={home.slug}
-                href={`/homes/${home.slug}/`}
+                href={`/available-homes/${home.slug}/`}
                 className="group block overflow-hidden border border-border bg-background"
               >
                 <div className="relative aspect-[4/3]">
@@ -212,7 +220,7 @@ export default function HomePage() {
             ))}
           </div>
           <div className="mt-12 flex justify-center">
-            <ButtonLink href="/new-homes/">See all new homes</ButtonLink>
+            <ButtonLink href="/available-homes/">See All Available Homes</ButtonLink>
           </div>
         </div>
       </section>
@@ -236,7 +244,9 @@ export default function HomePage() {
           />
           <div className="relative z-10 flex flex-col justify-center">
             <p className="eyebrow">Build with us</p>
-            <h2 className="mt-4 font-serif text-3xl text-primary sm:text-5xl">Build On Your Land</h2>
+            <h2 className="mt-4 font-serif text-3xl text-primary sm:text-5xl">
+              Ready to build your dream home?
+            </h2>
             <p className="mt-6 max-w-xl text-lg text-foreground-muted">{landCopy}</p>
             <ButtonLink href="/build-on-your-land/" className="mt-8 self-start">
               Learn more
@@ -283,7 +293,8 @@ export default function HomePage() {
             />
           </div>
           <div className="flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-16 lg:py-16">
-            <h2 className="font-serif text-3xl text-on-dark sm:text-4xl">Meet Our Team</h2>
+            <p className="eyebrow">The faces behind your home</p>
+            <h2 className="mt-4 font-serif text-3xl text-on-dark sm:text-4xl">Meet the Team</h2>
             <p className="mt-4 max-w-md text-base text-gold">
               Together, our team has more than 80 years of experience building homes in Central PA.
             </p>

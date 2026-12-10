@@ -30,11 +30,11 @@ function isNavGroup(item: NavSub): item is NavGroup {
 const leftNav: NavItem[] = [
   {
     type: "dropdown",
-    id: "new-homes",
-    label: "New Homes",
-    href: "/new-homes/",
+    id: "available-homes",
+    label: "Available Homes",
+    href: "/available-homes/",
     items: [
-      { href: "/new-homes/", label: "Available Homes" },
+      { href: "/available-homes/", label: "Available Homes" },
       { href: "/sold-homes/", label: "Sold Homes" },
       { href: "/build-on-your-land/", label: "Build On Your Land" },
     ],
@@ -57,10 +57,7 @@ const aboutNav: NavItem = {
   id: "about",
   label: "About Us",
   href: "/about/",
-  items: [
-    { href: "/our-process/", label: "Our Process" },
-    { href: "/the-difference/", label: "The Difference" },
-  ],
+  items: [{ href: "/the-difference/", label: "The Difference" }],
 };
 
 const galleryNav: NavItem = { type: "link", href: "/gallery/", label: "Gallery" };
@@ -248,15 +245,14 @@ export function Header() {
 
   const isHome = pathname === "/";
   const isDesignsIndex = pathname === "/home-designs" || pathname === "/home-designs/";
-  const isNewHomesIndex = pathname === "/new-homes" || pathname === "/new-homes/";
+  const isNewHomesIndex = pathname === "/available-homes" || pathname === "/available-homes/";
   const isAboutIndex = pathname === "/about" || pathname === "/about/";
   const isCommunitiesIndex = pathname === "/communities" || pathname === "/communities/";
   const isSoldHomesIndex = pathname === "/sold-homes" || pathname === "/sold-homes/";
   const isLandIndex = pathname === "/build-on-your-land" || pathname === "/build-on-your-land/";
-  const isProcessIndex = pathname === "/our-process" || pathname === "/our-process/";
   const isGalleryIndex = pathname === "/gallery" || pathname === "/gallery/";
-  const isPersonalOptions =
-    pathname === "/personal-options" || pathname === "/personal-options/";
+  const isPersonalChoices =
+    pathname === "/gallery/personal-choices" || pathname === "/gallery/personal-choices/";
   const overHero =
     (isHome ||
       isDesignsIndex ||
@@ -265,9 +261,8 @@ export function Header() {
       isCommunitiesIndex ||
       isSoldHomesIndex ||
       isLandIndex ||
-      isProcessIndex ||
       isGalleryIndex ||
-      isPersonalOptions) &&
+      isPersonalChoices) &&
     !scrolled &&
     !menuOpen;
   const compact = scrolled || menuOpen;
@@ -324,9 +319,8 @@ export function Header() {
       !isCommunitiesIndex &&
       !isSoldHomesIndex &&
       !isLandIndex &&
-      !isProcessIndex &&
       !isGalleryIndex &&
-      !isPersonalOptions ? (
+      !isPersonalChoices ? (
         <div
           className={`h-[var(--nav-height-compact)] ${compact ? "" : "lg:h-[var(--nav-height-desktop)]"}`}
           aria-hidden

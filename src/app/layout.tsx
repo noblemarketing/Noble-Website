@@ -25,7 +25,7 @@ const garamond = EB_Garamond({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Pine Hill Building Co. | New Homes in Lititz & Lancaster County",
+    default: "Pine Hill Building Co. | Available Homes in Lititz & Lancaster County",
     template: "%s | Pine Hill Building Co.",
   },
   description: site.description,

@@ -178,7 +178,7 @@ export const communityNavGroups: CommunityNavGroup[] = [...communities]
   )
   .reduce<CommunityNavGroup[]>((groups, community) => {
     const item = {
-      href: `/new-homes/?community=${community.slug}`,
+      href: `/available-homes/?community=${community.slug}`,
       label: communityNavLabel(community),
     };
     const last = groups[groups.length - 1];
@@ -930,7 +930,7 @@ export const aboutTeam = [
   { name: "Justin Brenneman", title: "Estimating & Purchasing", slug: "justin-brenneman" },
 ];
 
-export const personalOptionsPage = {
+export const personalChoicesPage = {
   heroLeft: {
     src: img("2020/09/SL-029-Aspen-Kitchen-1-1024x683.jpg"),
     alt: "Kitchen in a Pine Hill Building Co. home",
@@ -953,8 +953,8 @@ export const personalOptionsPage = {
     width: 1024,
     height: 683,
   },
-  selectionsLabel: "Selections",
-  selectionsCaption: "[placeholder] Kitchens, baths, and living",
+  selectionsLabel: "Finishes that make it yours",
+  selectionsCaption: "Kitchens, baths and living spaces.",
   selections: [
     {
       src: img("2020/09/LB-060-Aspen-1024x683.jpg"),
@@ -981,9 +981,9 @@ export const personalOptionsPage = {
 };
 
 export const findHomeBand = {
-  headline: "Ready to build your dream home?",
-  newHomesHeadline: "Ready to find your dream home?",
-  homeDesignsHeadline: "Ready to build your dream home?",
+  headline: "Let's talk about your home.",
+  newHomesHeadline: "Found one you like?",
+  homeDesignsHeadline: "Found a plan you keep coming back to?",
   body: "Not sure which one fits? Let's talk it through. Sometimes the right plan is two of them, combined.",
   cta: "Talk to Our Team",
   href: "/contact/",
@@ -1040,10 +1040,10 @@ export const awards = [
 ];
 
 export const introCopy = {
-  eyebrow: "Our Mission",
-  headline: "Built with Pride.",
+  eyebrow: "Our mission",
+  headline: "Built with pride, made for living.",
   paragraphs: [
-    "We're a local, hometown builder, and we take pride in our work and the community we call home. Every home we build starts with the same simple goal: it should look good, feel good, and be a place where we'd happily raise our own families.",
+    "Pine Hill is a hometown builder, and every home starts with one goal: it should look good and feel good.",
     "Together, our team has been building homes across Central PA for over 80 years, in Lititz and throughout Lancaster County, as well as Lebanon and Cumberland County. When you build with Pine Hill, you're not just getting a house. You're becoming family.",
   ],
 };

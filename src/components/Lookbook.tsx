@@ -193,7 +193,7 @@ export function Lookbook() {
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <p className="eyebrow text-gold">Lookbook</p>
         <h2 id="lookbook-heading" className="mt-3 font-serif text-3xl text-walnut sm:text-5xl">
-          Personal Options Catalog
+          Personal Choices Catalog
         </h2>
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-foreground-muted sm:text-base">
           Flip through finishes, fixtures, and details, page by page.

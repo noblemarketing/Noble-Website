@@ -18,7 +18,7 @@ export function TourForm({ open, onClose }: TourFormProps) {
       <button
         type="button"
         className="absolute inset-0 bg-walnut/70"
-        aria-label="Close tour form"
+        aria-label="Close contact form"
         onClick={onClose}
       />
       <div
@@ -45,7 +45,7 @@ export function TourForm({ open, onClose }: TourFormProps) {
               <a className="link" href="tel:+17176797927">
                 (717) 679-7927
               </a>{" "}
-              or email nicole@phbchomes.com to schedule a tour.
+              or email nicole@phbchomes.com to get in touch.
             </p>
             <Button type="button" className="mt-6" onClick={onClose}>
               Close
@@ -105,7 +105,7 @@ export function TourForm({ open, onClose }: TourFormProps) {
               />
             </label>
             <Button type="submit" className="w-full">
-              Request a tour
+              Contact Us
             </Button>
           </form>
         )}

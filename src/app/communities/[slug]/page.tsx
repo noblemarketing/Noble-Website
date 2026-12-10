@@ -31,7 +31,7 @@ export default async function CommunityPage({ params }: { params: Promise<{ slug
         <ul className="mt-4 space-y-3">
           {listed.map((home) => (
             <li key={home.slug}>
-              <Link href={`/homes/${home.slug}/`} className="link">
+              <Link href={`/available-homes/${home.slug}/`} className="link">
                 {home.address} — {formatPrice(home.price)}
               </Link>
             </li>
