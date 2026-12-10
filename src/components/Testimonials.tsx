@@ -31,8 +31,8 @@ function splitAttribution(attribution: string) {
 }
 
 function fadeClass(active: boolean) {
-  return `col-start-1 row-start-1 transition-opacity duration-500 ease-in-out motion-reduce:transition-none ${
-    active ? "relative z-10 opacity-100" : "pointer-events-none opacity-0"
+  return `transition-opacity duration-500 ease-in-out motion-reduce:transition-none ${
+    active ? "opacity-100" : "pointer-events-none opacity-0"
   }`;
 }
 
@@ -74,9 +74,11 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
 
   const prev = () => go((index + reviews.length - 1) % reviews.length);
   const next = () => go((index + 1) % reviews.length);
+  const review = reviews[index];
+  const { name, detail } = splitAttribution(review.attribution);
 
   return (
-    <section className="relative overflow-hidden bg-linen py-20 sm:py-28 lg:py-32">
+    <section className="relative overflow-hidden bg-linen py-10 sm:py-12 lg:py-14">
       <PlanWatermark
         src="/images/about/office-sketch.png"
         size="section"
@@ -88,28 +90,19 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
         <h2 className="text-[0.7rem] font-semibold uppercase tracking-[0.35em] text-gold sm:text-[0.75rem]">
           Testimonials
         </h2>
-        <div className="mt-8 grid sm:mt-10">
-          {reviews.map((review, i) => {
-            const { name, detail } = splitAttribution(review.attribution);
-            return (
-              <figure
-                key={review.attribution}
-                className={`${fadeClass(shown && i === index)} flex flex-col`}
-                aria-hidden={!shown || i !== index}
-              >
-                <blockquote className="font-serif text-xl leading-relaxed text-walnut sm:text-2xl lg:text-[1.75rem] lg:leading-snug">
-                  {review.quote}
-                </blockquote>
-                <figcaption className="mt-5 text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-gold sm:mt-6 sm:text-[0.7rem]">
-                  {name}
-                  {detail ? ` — ${detail}` : ""}
-                </figcaption>
-              </figure>
-            );
-          })}
+        <div className="mt-4 sm:mt-5">
+          <figure className={`${fadeClass(shown)} flex flex-col`}>
+            <blockquote className="font-serif text-xl leading-relaxed text-walnut sm:text-2xl lg:text-[1.75rem] lg:leading-snug">
+              {review.quote}
+            </blockquote>
+            <figcaption className="mt-4 text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-gold sm:mt-5 sm:text-[0.7rem]">
+              {name}
+              {detail ? ` — ${detail}` : ""}
+            </figcaption>
+          </figure>
         </div>
         {reviews.length > 1 ? (
-          <div className="mt-8 flex items-center justify-center gap-1">
+          <div className="mt-5 flex items-center justify-center gap-1">
             <button
               type="button"
               onClick={prev}
