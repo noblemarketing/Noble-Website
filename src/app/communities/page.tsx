@@ -23,9 +23,6 @@ export default function CommunitiesPage() {
           <h1 className="mt-5 font-serif text-4xl leading-snug text-on-dark sm:text-5xl lg:text-6xl">
             Our Communities
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-on-dark/90">
-            Six neighborhoods across Lititz, Lancaster, Lebanon, and Cumberland County.
-          </p>
         </div>
       </section>
 

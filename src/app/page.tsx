@@ -138,9 +138,6 @@ export default function HomePage() {
         />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-center font-serif text-3xl text-primary sm:text-5xl">Our Communities</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-center text-foreground-muted">
-            Six neighborhoods across Lititz, Lancaster, Lebanon, and Cumberland County.
-          </p>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {homepageCommunities.map((community) => (
               <article key={community.slug} className="flex flex-col bg-surface">
