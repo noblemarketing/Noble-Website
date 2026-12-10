@@ -902,6 +902,9 @@ export const aboutPage = {
     width: 1600,
     height: 860,
   },
+  eyebrow: "A local, hometown builder",
+  title: "About Us",
+  lede: "Built on experience, passion, and a simple belief.",
   body: [
     "Pine Hill Building Co. was built on experience, passion and a simple belief: when you take the time to get the design and floorplan right, you create a home that’s truly embraced and loved.",
     "People often ask why they should choose Pine Hill over other area builders. Our answer is simple. We’re a local, hometown builder who takes pride in our work and our community. Together, our team has more than 80 years of experience building homes in Central PA.",
