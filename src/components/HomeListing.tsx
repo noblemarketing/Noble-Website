@@ -165,7 +165,9 @@ export function HomeListing({
         </div>
       </section>
 
-      <ListingReel src={reel.src} poster={reel.poster} alt={reel.alt} address={home.address} />
+      {listing.matterport ? null : (
+        <ListingReel src={reel.src} poster={reel.poster} alt={reel.alt} address={home.address} />
+      )}
 
       {listing.plans?.length ? (
         <section className="bg-white py-16 sm:py-24">
@@ -303,6 +305,27 @@ export function HomeListing({
                   </div>
                 </Link>
               ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {listing.matterport ? (
+        <section className="bg-linen py-16 sm:py-24">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <p className="eyebrow text-gold">Walkthrough</p>
+            <h2 className="mt-3 font-serif text-3xl text-primary sm:text-4xl">Tour this home</h2>
+            <p className="mt-4 max-w-xl text-base text-foreground-muted">
+              A 3D look inside {home.address}.
+            </p>
+            <div className="mt-10 overflow-hidden border border-walnut/15 bg-walnut">
+              <iframe
+                src={listing.matterport}
+                title={`3D walkthrough of ${home.address}`}
+                className="h-[28rem] w-full sm:h-[40.625rem]"
+                allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen"
+                allowFullScreen
+              />
             </div>
           </div>
         </section>

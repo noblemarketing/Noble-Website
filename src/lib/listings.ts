@@ -12,12 +12,6 @@ export type ListingPlan = {
   height: number;
 };
 
-export type ListingReelMedia = {
-  src: string;
-  poster?: string;
-  alt?: string;
-};
-
 export type ListingDetails = {
   zip?: string;
   stories?: string;
@@ -29,7 +23,9 @@ export type ListingDetails = {
   plans?: ListingPlan[];
   planPdf?: string;
   /** Vertical walkthrough reel. File lives at the given src. */
-  reel?: ListingReelMedia;
+  reel?: { src: string; poster?: string; alt?: string };
+  /** Matterport 3D walkthrough URL, shown at the bottom of the listing. */
+  matterport?: string;
 };
 
 function photo(
@@ -89,6 +85,93 @@ const balsamGallery: GalleryRoom[] = [
   ]),
 ];
 
+function hunsickerPhoto(id: string, width: number, height: number): GalleryPhoto {
+  const num = id.replace(/-Copy$/, "");
+  const copy = id.endsWith("-Copy") ? "-Copy" : "";
+  return photo(
+    `${num}-Vincent-Morgan-RE-Media_1225-Hunsicker-Rd-${num}${copy}-${width}x${height}.jpg`,
+    "1225 Hunsicker Rd by Pine Hill Building Co.",
+    width,
+    height,
+    `1225 Hunsicker Rd · ${num}`,
+  );
+}
+
+const hunsickerShots: [string, number, number][] = [
+  ["006", 1024, 683],
+  ["001", 1024, 683],
+  ["011", 1024, 683],
+  ["013", 1024, 683],
+  ["017", 1024, 683],
+  ["018", 1024, 683],
+  ["019", 1024, 683],
+  ["122", 1024, 768],
+  ["022", 1024, 768],
+  ["024", 1024, 683],
+  ["025", 1024, 683],
+  ["026", 1024, 683],
+  ["027", 1024, 683],
+  ["029", 1024, 683],
+  ["030", 1024, 683],
+  ["031", 1024, 683],
+  ["032", 1024, 683],
+  ["033", 1024, 683],
+  ["036", 1024, 683],
+  ["038", 1024, 683],
+  ["041", 1024, 683],
+  ["043", 1024, 683],
+  ["044", 1024, 683],
+  ["046", 1024, 683],
+  ["048", 1024, 683],
+  ["051", 1024, 683],
+  ["054", 1024, 683],
+  ["058", 1024, 683],
+  ["059", 1024, 683],
+  ["066", 1024, 683],
+  ["061", 1024, 683],
+  ["063", 1024, 682],
+  ["065", 1024, 683],
+  ["067", 1024, 683],
+  ["068", 1024, 683],
+  ["069", 1024, 683],
+  ["070", 1024, 683],
+  ["072-Copy", 1024, 1536],
+  ["073-Copy", 1024, 683],
+  ["074-Copy", 1024, 683],
+  ["076-Copy", 1024, 683],
+  ["077", 1024, 683],
+  ["078", 1024, 683],
+  ["079", 1024, 683],
+  ["081", 1024, 683],
+  ["082", 1024, 683],
+  ["084", 1024, 683],
+  ["085", 1024, 683],
+  ["087", 1024, 683],
+  ["088", 1024, 683],
+  ["089", 1024, 683],
+  ["090", 1024, 683],
+  ["091", 1024, 683],
+  ["093", 1024, 682],
+  ["094", 1024, 683],
+  ["096", 1024, 683],
+  ["098", 1024, 683],
+  ["100", 1024, 683],
+  ["102", 1024, 683],
+  ["103", 1024, 683],
+  ["104", 1024, 683],
+  ["107", 1024, 683],
+  ["113", 1024, 683],
+  ["116", 1024, 683],
+];
+
+const hunsickerPhotos = hunsickerShots.map(([id, width, height]) =>
+  hunsickerPhoto(id, width, height),
+);
+
+const hunsickerGallery: GalleryRoom[] = [
+  room("photos", "Photos", hunsickerPhotos[0], hunsickerPhotos),
+];
+
 /** Extra listing fields keyed by home slug. Balsam Lane is the first fully filled example. */
 export const listingDetails: Record<string, ListingDetails> = {
   "3-balsam-lane": {
@@ -123,6 +206,23 @@ export const listingDetails: Record<string, ListingDetails> = {
       },
     ],
     planPdf: img("2026/01/BL-003-00-Charlotte-marketing-plan_03.10.2026.pdf"),
+  },
+  "1225-hunsicker-rd": {
+    zip: "17601",
+    stories: "Two story",
+    masterFloor: "Second floor",
+    description: [
+      "This home was featured in the 2026 Parade of Homes. Custom built by Pine Hill Building Co. in Manheim Township, with five bedrooms and 4.5 baths. Vaulted ceilings in the dining area and the primary suite, an open main level with a family room fireplace, and a covered patio with a second fireplace. A 3-car garage.",
+      "Photos are of a similar home. 1225 Hunsicker Rd will have similar finishes and selections.",
+    ],
+    schools: {
+      elementary: "Manheim Township",
+      middle: "Manheim Township",
+      high: "Manheim Township",
+    },
+    gallery: hunsickerGallery,
+    planPdf: img("2026/01/Charleston-II.pdf"),
+    matterport: "https://my.matterport.com/show/?m=eEcPN7M5VH1",
   },
 };
 
@@ -163,3 +263,4 @@ export function listingReel(home: Home, listing: ListingDetails): {
     alt: listing.reel?.alt ?? home.photo.alt,
   };
 }
+

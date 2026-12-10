@@ -217,10 +217,10 @@ export const homes: Home[] = [
     designSlug: "charleston-ii",
     communitySlug: "hunsicker-road",
     photo: {
-      src: img("2026/01/006-Vincent-Morgan-RE-Media_1225-Hunsicker-Rd-006-600x400.jpg"),
+      src: img("2026/01/006-Vincent-Morgan-RE-Media_1225-Hunsicker-Rd-006-1024x683.jpg"),
       alt: "The Charleston II by Pine Hill Building Co. at 1225 Hunsicker Road, Lancaster, PA",
-      width: 600,
-      height: 400,
+      width: 1024,
+      height: 683,
     },
   },
   {
