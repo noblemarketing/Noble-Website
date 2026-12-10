@@ -132,42 +132,6 @@ export default function HomePage() {
 
       <section className="relative bg-background py-16 sm:py-24">
         <PlanWatermark
-          src={planWatermarks.front}
-          size="section"
-          className="inset-y-10 left-4 right-0"
-        />
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center font-serif text-3xl text-primary sm:text-5xl">Our Communities</h2>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {homepageCommunities.map((community) => (
-              <article key={community.slug} className="flex flex-col bg-surface">
-                <div className="relative aspect-[4/3]">
-                  <Image
-                    src={community.photo.src}
-                    alt={community.photo.alt}
-                    fill
-                    sizes="(max-width: 1024px) 50vw, 33vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="font-serif text-2xl text-primary">{community.name}</h3>
-                  <p className="mt-2 flex-1 text-sm text-foreground-muted">{community.summary}</p>
-                  <ButtonLink href={`/communities/${community.slug}/`} variant="secondary" className="mt-6 self-start">
-                    Browse Homes
-                  </ButtonLink>
-                </div>
-              </article>
-            ))}
-          </div>
-          <div className="mt-12 flex justify-center">
-            <ButtonLink href="/communities/">Explore More Communities</ButtonLink>
-          </div>
-        </div>
-      </section>
-
-      <section className="relative bg-background py-16 sm:py-24">
-        <PlanWatermark
           src={planWatermarks.right}
           size="section"
           className="inset-y-10 left-4 right-0"
@@ -215,6 +179,42 @@ export default function HomePage() {
           </div>
           <div className="mt-12 flex justify-center">
             <ButtonLink href="/available-homes/">See All Available Homes</ButtonLink>
+          </div>
+        </div>
+      </section>
+
+      <section className="relative bg-background py-16 sm:py-24">
+        <PlanWatermark
+          src={planWatermarks.front}
+          size="section"
+          className="inset-y-10 left-4 right-0"
+        />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-center font-serif text-3xl text-primary sm:text-5xl">Our Communities</h2>
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {homepageCommunities.map((community) => (
+              <article key={community.slug} className="flex flex-col bg-surface">
+                <div className="relative aspect-[4/3]">
+                  <Image
+                    src={community.photo.src}
+                    alt={community.photo.alt}
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 33vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="font-serif text-2xl text-primary">{community.name}</h3>
+                  <p className="mt-2 flex-1 text-sm text-foreground-muted">{community.summary}</p>
+                  <ButtonLink href={`/communities/${community.slug}/`} variant="secondary" className="mt-6 self-start">
+                    Browse Homes
+                  </ButtonLink>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="mt-12 flex justify-center">
+            <ButtonLink href="/communities/">Explore More Communities</ButtonLink>
           </div>
         </div>
       </section>
