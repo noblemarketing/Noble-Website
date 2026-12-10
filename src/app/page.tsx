@@ -239,7 +239,8 @@ export default function HomePage() {
           <div className="relative z-10 flex flex-col justify-center">
             <p className="eyebrow">Build with us</p>
             <h2 className="mt-4 font-serif text-3xl text-primary sm:text-5xl">
-              Ready to build your dream home?
+              Ready to build your{" "}
+              <span className="whitespace-nowrap italic">dream home</span>?
             </h2>
             <p className="mt-6 max-w-xl text-lg text-foreground-muted">{landCopy}</p>
             <ButtonLink href="/build-on-your-land/" className="mt-8 self-start">
