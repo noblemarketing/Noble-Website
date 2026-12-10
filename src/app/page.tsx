@@ -175,7 +175,7 @@ export default function HomePage() {
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-center eyebrow text-gold">Come take a look</p>
           <h2 className="mt-3 text-center font-serif text-3xl text-primary sm:text-5xl">
-            Available Homes Now
+            Available Homes
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-foreground-muted">
             Look through the homes we&apos;re offering right now, from Lititz to Lebanon.
