@@ -23,7 +23,7 @@ export const lookbookPages: LookbookPage[] = PRINTED_PAGE_NUMBERS.map((printed, 
     file,
     src: `/lookbook/${file}`,
     srcSm: `/lookbook/sm/${file}`,
-    alt: `Pine Hill Personal Choices Catalog, page ${i + 1}`,
+    alt: `Pine Hill Building Co. Personal Choices Catalog, page ${i + 1}`,
     width: LOOKBOOK_PAGE_WIDTH,
     height: LOOKBOOK_PAGE_HEIGHT,
   };

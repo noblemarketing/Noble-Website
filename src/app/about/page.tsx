@@ -5,6 +5,7 @@ import { Testimonials } from "@/components/Testimonials";
 import { aboutPage, aboutTeam, planWatermarks, reviews } from "@/lib/data";
 
 export const metadata = { title: "About Us" };
+export const dynamic = "force-dynamic";
 
 export default function AboutPage() {
   const { hero, eyebrow, title, lede, body, closer, photo } = aboutPage;

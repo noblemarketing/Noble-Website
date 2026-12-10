@@ -102,7 +102,7 @@ export function ChoicesBook() {
           Flip through the book
         </h2>
         <p className="mt-4 max-w-xl text-on-dark/90">
-          Kitchens, baths, living rooms, and fireplaces from Pine Hill homes. Turn the page the way
+          Kitchens, baths, living rooms, and fireplaces from Pine Hill Building Co. homes. Turn the page the way
           you would a sample book in the studio.
         </p>
 

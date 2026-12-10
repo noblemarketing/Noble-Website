@@ -96,7 +96,7 @@ export function CommunitiesMap({ ctaHref, ctaLabel }: CommunitiesMapProps) {
             Six neighborhoods across Lancaster, Lebanon, and Cumberland County.
           </p>
           <p className="mt-5 text-on-dark/90">
-            Each gold marker is a Pine Hill community — Lititz, Lancaster, Lebanon, and
+            Each gold marker is a Pine Hill Building Co. community — Lititz, Lancaster, Lebanon, and
             Mechanicsburg. Open a pin to see that neighborhood and the homes there now.
           </p>
           <ButtonLink href={ctaHref} variant="secondaryOnDark" className="mt-8">

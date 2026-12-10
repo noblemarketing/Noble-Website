@@ -33,7 +33,8 @@ export default async function AvailableHomesPage({
             Available Homes
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-on-dark/90">
-            Look through the Pine Hill homes available right now in Lititz, Lancaster and Lebanon.
+            Look through the Pine Hill Building Co. homes available right now in Lititz, Lancaster and
+            Lebanon.
           </p>
         </div>
       </section>

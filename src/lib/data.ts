@@ -907,10 +907,10 @@ export const aboutPage = {
   lede: "Built on experience, passion, and a simple belief.",
   body: [
     "Pine Hill Building Co. was built on experience, passion and a simple belief: when you take the time to get the design and floorplan right, you create a home that’s truly embraced and loved.",
-    "People often ask why they should choose Pine Hill over other area builders. Our answer is simple. We’re a local, hometown builder who takes pride in our work and our community. Together, our team has more than 80 years of experience building homes in Central PA.",
+    "People often ask why they should choose Pine Hill Building Co. over other area builders. Our answer is simple. We’re a local, hometown builder who takes pride in our work and our community. Together, our team has more than 80 years of experience building homes in Central PA.",
     "Every home we build has to look good, feel good and be a place we’d want to live with our own families. We value the relationship we build with each homeowner and make the whole process personal, from choosing your home and location, through construction, all the way to the day we proudly hand you the keys.",
   ],
-  closer: "When you build with Pine Hill, you become family.",
+  closer: "When you build with Pine Hill Building Co., you become family.",
   photo: {
     src: "/images/about/who-we-are-team.jpg",
     alt: "The Pine Hill Building Co. team standing in front of a home they built",
@@ -944,7 +944,7 @@ export const personalChoicesPage = {
     height: 1536,
   },
   headline: "[placeholder] The details that make it yours.",
-  body: "[placeholder] This page is for Pine Hill homeowners choosing finishes — cabinets, counters, flooring, tile, and fixtures — with Nicole and the team.",
+  body: "[placeholder] This page is for Pine Hill Building Co. homeowners choosing finishes — cabinets, counters, flooring, tile, and fixtures — with Nicole and the team.",
   cta: "Talk with Nicole",
   href: "/contact/",
   bandPhoto: {
@@ -1043,8 +1043,8 @@ export const introCopy = {
   eyebrow: "Our mission",
   headline: "Built with pride, made for living.",
   paragraphs: [
-    "Pine Hill is a hometown builder, and every home starts with one goal: it should look good and feel good.",
-    "Together, our team has been building homes across Central PA for over 80 years, in Lititz and throughout Lancaster County, as well as Lebanon and Cumberland County. When you build with Pine Hill, you're not just getting a house. You're becoming family.",
+    "Pine Hill Building Co. is a hometown builder, and every home begins with one standard: it should look considered and feel like it belongs.",
+    "Together, our team has been building homes across Central PA for over 80 years, in Lititz and throughout Lancaster County, as well as Lebanon and Cumberland County. When you build with Pine Hill Building Co., you're not just getting a home. You're becoming family.",
   ],
 };
 
