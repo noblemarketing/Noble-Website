@@ -24,7 +24,9 @@ function splitAttribution(attribution: string) {
       detail = attribution.slice(comma + 2).trim();
     }
   }
-  if (detail && /^homeowners?$/i.test(detail) && hasMultipleNames(name)) {
+  if (/^google review$/i.test(detail)) {
+    detail = hasMultipleNames(name) ? "homeowners" : "homeowner";
+  } else if (detail && /^homeowners?$/i.test(detail) && hasMultipleNames(name)) {
     detail = "homeowners";
   }
   return { name, detail };

@@ -799,42 +799,42 @@ export const homeDesigns: HomeDesign[] = [
 export const reviews: Review[] = [
   {
     quote: "Great houses, highly professional staff!",
-    attribution: "Dave Beiler — Google review",
+    attribution: "Dave Beiler — homeowner",
   },
   {
     quote:
       "Nicole at PHB Co. makes the home buying process easy and as stress free as you could ask for. From initial contact and well after settlement, they genuinely care about sustaining communications and ensuring their product exceeds expectations.",
-    attribution: "Kelsey Byers — Google review",
+    attribution: "Kelsey Byers — homeowner",
   },
   {
     quote:
       "Pine Hill has been an outstanding company for our family. They are very thorough and responsive. The house they built is beautiful and our family loves it. We would highly recommend them to anyone.",
-    attribution: "Jared Smith — Google review",
+    attribution: "Jared Smith — homeowner",
   },
   {
     quote:
       "We loved working with Pine Hill Building Co. and would highly recommend. Their work from start to finish is high quality. The team had open, responsive communication throughout the process. They were patient and helpful in selections and wonderful to work with!",
-    attribution: "Robin Reiman — Google review",
+    attribution: "Robin Reiman — homeowner",
   },
   {
     quote:
       "The team at Pine Hill were great to work with. They paid attention to even the smallest details and made our build feel like a custom build. The small details and cohesiveness through the house is excellent. Highly recommend.",
-    attribution: "Phillip Barnett — Google review",
+    attribution: "Phillip Barnett — homeowner",
   },
   {
     quote:
       "We highly recommend Pine Hill! We worked with the team to design and build our custom home. We had a lot of customizations, detailed requests and requirements, and they brought our vision to life in a beautiful home. The process itself was seamless, and the build took almost exactly 6 months. The construction is impeccable, high-quality work, and we are thrilled with the completed project. You truly could not ask for more in a builder and team of people. The entire team is fantastic to work with; you will be in great hands with PHB.",
-    attribution: "Molly Holt — Google review",
+    attribution: "Molly Holt — homeowner",
   },
   {
     quote:
       "Can't recommend Pine Hill enough! We purchased a home that was already being built so we did not experience the building process from scratch, but we were still able to customize some items even though we came in towards the end. They were wonderful to work with and understanding of our location out-of-state until closing. The construction is high quality and the finishes are top notch. This is our third new construction home (out of six total homes we have owned) and by far the best. Most of all they are wonderful people that are very conscientious and responsive even after the sale is finalized.",
-    attribution: "Amanda Davis — Google review",
+    attribution: "Amanda Davis — homeowner",
   },
   {
     quote:
       "We love our house! They helped us to make it perfect for us with every change we asked for. They always respond quickly to our questions and they step up every time we need help. I'd totally recommend Pine Hill.",
-    attribution: "Gabriela Haloua — Google review",
+    attribution: "Gabriela Haloua — homeowner",
   },
 ];
 
@@ -974,7 +974,7 @@ export const personalOptionsPage = {
   ],
   quote:
     "We loved working with Pine Hill Building Co. and would highly recommend. Their work from start to finish is high quality.",
-  attribution: "Robin Reiman — Google review",
+  attribution: "Robin Reiman — homeowner",
 };
 
 export const findHomeBand = {
