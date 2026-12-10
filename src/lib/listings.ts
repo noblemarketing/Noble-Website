@@ -1,5 +1,6 @@
 import type { Home } from "@/lib/data";
 import type { GalleryPhoto, GalleryRoom } from "@/lib/gallery";
+import { listingGalleries } from "@/lib/listing-galleries";
 
 const img = (path: string) =>
   `https://www.phbchomes.com/wp-content/uploads/${path}`;
@@ -231,6 +232,27 @@ export const listingDetails: Record<string, ListingDetails> = {
     planPdf: img("2026/01/Charleston-II.pdf"),
     matterport: "https://my.matterport.com/show/?m=eEcPN7M5VH1",
   },
+  "401-jamesfield-dr": {
+    description: [
+      "Photos are of a similar Charleston II. Finishes and selections at 401 Jamesfield Drive will be similar.",
+    ],
+    gallery: listingGalleries["401-jamesfield-dr"],
+  },
+  "433-jamesfield-dr": {
+    gallery: listingGalleries["433-jamesfield-dr"],
+  },
+  "837-wheatfield-ln": {
+    description: [
+      "Photos are of a similar Charlotte. Finishes and selections at 837 Wheatfield Lane will be similar.",
+    ],
+    gallery: listingGalleries["837-wheatfield-ln"],
+  },
+  "407-cannon-way": {
+    gallery: listingGalleries["407-cannon-way"],
+  },
+  "421-cannon-way": {
+    gallery: listingGalleries["421-cannon-way"],
+  },
 };
 
 export function listingBySlug(slug: string): ListingDetails {
@@ -261,10 +283,10 @@ export function listingPhotos(home: Home, listing: ListingDetails): GalleryPhoto
       caption: photo.caption ?? "",
     });
   };
+  add(home.photo);
   for (const room of listing.gallery ?? []) {
     for (const photo of room.photos) add(photo);
   }
-  if (photos.length === 0) add(home.photo);
   return photos;
 }
 
