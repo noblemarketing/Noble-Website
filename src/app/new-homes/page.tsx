@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CommunitiesMap } from "@/components/CommunitiesMap";
 import { NewHomesFilter } from "@/components/NewHomesFilter";
 import { availableHomes, communities } from "@/lib/data";
 
@@ -41,6 +42,8 @@ export default async function NewHomesPage({
         homes={list}
         initialCommunity={initialCommunity}
       />
+
+      <CommunitiesMap ctaHref="/communities/" ctaLabel="Learn More" />
     </>
   );
 }

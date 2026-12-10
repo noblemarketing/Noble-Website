@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
 
 /* Brand palette — hex lives here only */
 @theme {
@@ -301,4 +302,79 @@ body {
   .footer-link-label {
     transition: none;
   }
+}
+
+.phbc-communities-map.leaflet-container {
+  background: #2c3a32;
+  font-family: inherit;
+  z-index: 0;
+}
+
+.phbc-communities-map .leaflet-tile-pane {
+  filter: grayscale(0.85) sepia(0.28) hue-rotate(45deg) saturate(0.45) brightness(0.95) contrast(1.12);
+}
+
+.phbc-communities-map.leaflet-container .leaflet-control-attribution {
+  background: color-mix(in srgb, var(--color-evergreen) 88%, #fff);
+  color: var(--color-linen);
+  font-size: 0.65rem;
+}
+
+.phbc-communities-map.leaflet-container .leaflet-control-attribution a {
+  color: var(--color-linen);
+}
+
+.phbc-communities-map .leaflet-tooltip {
+  background: var(--color-walnut);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--color-linen);
+  font-family: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  padding: 0.35rem 0.55rem;
+}
+
+.phbc-communities-map .leaflet-tooltip-top::before {
+  border-top-color: var(--color-walnut);
+}
+
+.phbc-communities-map .leaflet-popup-content-wrapper {
+  background: var(--color-walnut);
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--color-linen);
+}
+
+.phbc-communities-map .leaflet-popup-tip {
+  background: var(--color-walnut);
+}
+
+.phbc-communities-map .leaflet-popup-content {
+  margin: 0.7rem 0.9rem;
+}
+
+.phbc-communities-map .phbc-map-popup-link {
+  color: var(--color-gold);
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+.phbc-communities-map .phbc-map-popup-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.phbc-communities-map .phbc-map-popup-place {
+  color: color-mix(in srgb, var(--color-linen) 80%, transparent);
+  display: block;
+  font-size: 0.8rem;
+  margin-top: 0.2rem;
+}
+
+.phbc-communities-map .leaflet-popup-close-button {
+  color: var(--color-linen) !important;
 }

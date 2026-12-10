@@ -49,6 +49,8 @@ export type Community = {
   area: string;
   location: string;
   summary: string;
+  /** Approximate neighborhood location for the regional map. */
+  map: { lat: number; lng: number };
   photo: { src: string; alt: string; width: number; height: number };
 };
 
@@ -80,6 +82,7 @@ export const communities: Community[] = [
     area: "Lancaster County",
     location: "Lititz, PA",
     summary: "Lititz, PA. Homes from $850k and up.",
+    map: { lat: 40.1556, lng: -76.3116 },
     photo: {
       src: img("2026/01/Wilmington-final-rendering-600x456.jpg"),
       alt: "Pine Hill Building Co. home rendering at Balsam Lane in Lititz, Pennsylvania",
@@ -93,6 +96,7 @@ export const communities: Community[] = [
     area: "Lancaster County",
     location: "Lancaster, PA",
     summary: "Lancaster, PA. $1.5M+ for lot and home.",
+    map: { lat: 40.0924153, lng: -76.261114 },
     photo: {
       src: img("2025/11/HS-003-Rendering-website-600x338.jpg"),
       alt: "Pine Hill Building Co. home rendering at Hunsicker Road in Lancaster, Pennsylvania",
@@ -106,6 +110,7 @@ export const communities: Community[] = [
     area: "Lancaster County",
     location: "Lititz, PA",
     summary: "Lititz, PA. Homes from $800k+.",
+    map: { lat: 40.1235829, lng: -76.3309548 },
     photo: {
       src: img("2025/11/519-Cedar-Ave-600x456.jpg"),
       alt: "Pine Hill Building Co. home at Jamesfield in Lititz, Pennsylvania",
@@ -119,6 +124,7 @@ export const communities: Community[] = [
     area: "Lebanon County",
     location: "Lebanon, PA",
     summary: "Lebanon, PA. Homes from the upper $600ks.",
+    map: { lat: 40.3236546, lng: -76.437218 },
     photo: {
       src: img("2023/08/Charlotte-rendering-e1727795765127-600x456.jpg"),
       alt: "Pine Hill Building Co. Charlotte plan rendering at Pinebrooke in Lebanon, Pennsylvania",
@@ -132,6 +138,7 @@ export const communities: Community[] = [
     area: "Lebanon County",
     location: "Lebanon, PA",
     summary: "Lebanon, PA.",
+    map: { lat: 40.274841, lng: -76.395721 },
     photo: {
       src: img("2025/09/Hartsville-preliminary-rendering-600x455.jpg"),
       alt: "Pine Hill Building Co. Hartsville rendering at The Cliffs at Iron Valley in Lebanon, Pennsylvania",
@@ -146,6 +153,7 @@ export const communities: Community[] = [
     area: "Cumberland County",
     location: "Mechanicsburg, PA",
     summary: "Mechanicsburg, PA.",
+    map: { lat: 40.2101972, lng: -77.0047276 },
     photo: {
       src: img("2024/03/8-Sailfish-Final-Rendering-600x456.jpg"),
       alt: "Pine Hill Building Co. 8 Sailfish plan rendering for Cumberland County homesites",

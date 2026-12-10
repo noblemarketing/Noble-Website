@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/Button";
+import { CommunitiesMap } from "@/components/CommunitiesMap";
 import { communities } from "@/lib/data";
 
 export const metadata = { title: "Our Communities" };
@@ -50,6 +51,8 @@ export default function CommunitiesPage() {
           ))}
         </div>
       </div>
+
+      <CommunitiesMap ctaHref="/contact/" ctaLabel="Learn More" />
     </>
   );
 }
