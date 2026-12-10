@@ -60,7 +60,6 @@ const aboutNav: NavItem = {
   items: [
     { href: "/our-process/", label: "Our Process" },
     { href: "/the-difference/", label: "The Difference" },
-    { href: "/reviews/", label: "Reviews" },
   ],
 };
 
