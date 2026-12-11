@@ -145,7 +145,7 @@ export default function HomePage() {
               <Link
                 key={home.slug}
                 href={`/available-homes/${home.slug}/`}
-                className="group block overflow-hidden border border-border bg-background"
+                className="group draw-underline-host block overflow-hidden border border-border bg-background"
               >
                 <div className="relative aspect-[4/3]">
                   <Image
@@ -166,8 +166,8 @@ export default function HomePage() {
                   <p className="mt-1 text-sm text-foreground-muted">
                     {home.beds} beds · {home.baths} baths · {home.sqft.toLocaleString()} sqft
                   </p>
-                  <span className="link mt-3 inline-flex min-h-11 items-center text-sm font-semibold">
-                    View home
+                  <span className="mt-3 inline-flex min-h-11 items-center self-start text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-primary">
+                    <span className="draw-underline draw-underline-bar">View Home</span>
                   </span>
                 </div>
               </Link>

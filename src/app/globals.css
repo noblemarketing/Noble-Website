@@ -235,6 +235,15 @@ body {
   background-size: 100% 1px;
 }
 
+.draw-underline-bar {
+  background-size: 0% 2px;
+}
+
+.draw-underline-host:hover .draw-underline-bar,
+.draw-underline-host:focus-visible .draw-underline-bar {
+  background-size: 100% 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .draw-underline,
   .footer-link-label {
