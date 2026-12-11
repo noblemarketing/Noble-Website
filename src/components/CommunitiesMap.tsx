@@ -90,7 +90,7 @@ export function CommunitiesMap({ ctaHref, ctaLabel }: CommunitiesMapProps) {
             id="communities-map-heading"
             className="font-serif text-4xl leading-tight text-on-dark sm:text-5xl lg:text-[3.35rem]"
           >
-            Find Us on the Map
+            Explore Locations
           </h2>
           <p className="mt-5 text-on-dark/90">
             Each gold marker is a Pine Hill Building Co. community — Lititz, Lancaster, Lebanon, and
