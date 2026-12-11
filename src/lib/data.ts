@@ -890,7 +890,7 @@ export const aboutBandPhoto = {
 export const aboutBandCopy = {
   eyebrow: "Integrity. Pride. Passion.",
   headline: "Who We Are",
-  body: "Pine Hill Building Co. is a collaboration of experience, passion and belief, that if you take the time to build a home with innovative design and thoughtful floorplans it will be embraced and loved by the homeowner.",
+  body: "Pine Hill Building Company is a collaboration of experience, passion, and craftsmanship. We believe that if you take the time to build a home with innovative design and thoughtful floor plans, it will be embraced and loved for generations to come.",
   cta: "Explore Our Story",
   href: "/about/",
 };
