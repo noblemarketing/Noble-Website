@@ -268,7 +268,7 @@ export function NewHomesFilter({
           return (
           <Link
             key={home.slug}
-            href={`/homes/${home.slug}/`}
+            href={`/available-homes/${home.slug}/`}
             className="group block border border-border"
             onMouseEnter={() => setHoveredSlug(home.slug)}
             onMouseLeave={() => setHoveredSlug(null)}

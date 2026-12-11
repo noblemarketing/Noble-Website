@@ -17,7 +17,8 @@ function pathWithoutSlash(pathname: string) {
 export function FindHomeBand() {
   const pathname = usePathname();
   const path = pathWithoutSlash(pathname);
-  const isNewHomes = path === "/new-homes" || path.startsWith("/homes/");
+  if (path === "/contact") return null;
+  const isNewHomes = path === "/available-homes" || path.startsWith("/available-homes/");
   const isHomeDesigns = path === "/home-designs" || path.startsWith("/home-designs/");
   const useBuildPhoto =
     isHomeDesigns || path === "/build-on-your-land";
@@ -48,7 +49,14 @@ export function FindHomeBand() {
               id="find-home-heading"
               className="font-serif text-4xl leading-tight text-on-dark sm:text-5xl"
             >
-              {title}
+              {title.includes("dream home") ? (
+                <>
+                  Ready to build your{" "}
+                  <span className="whitespace-nowrap italic">dream home</span>?
+                </>
+              ) : (
+                title
+              )}
             </h2>
             <p className="mt-5 max-w-md text-lg text-on-dark/90">{body}</p>
             <ButtonLink href={href} className="mt-8 self-start">

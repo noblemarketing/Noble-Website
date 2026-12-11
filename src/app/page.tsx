@@ -14,7 +14,6 @@ import {
   aboutBandPhoto,
   aboutPage,
   availableHomes,
-  communities,
   differenceCopy,
   differencePhoto,
   formatPrice,
@@ -41,7 +40,6 @@ function MarkedCopy({ text, as: Tag = "p", className }: { text: string; as?: "p"
 
 export default function HomePage() {
   const homes = availableHomes(3);
-  const homepageCommunities = communities.slice(0, 3);
 
   return (
     <>
@@ -51,11 +49,10 @@ export default function HomePage() {
         <div className="relative z-10 mx-auto flex h-full max-w-4xl flex-col items-center justify-center px-4 py-20 text-center sm:px-6">
           <p className="eyebrow text-on-dark">{site.tagline}</p>
           <h1 className="mt-5 max-w-3xl font-serif text-3xl leading-snug text-on-dark sm:text-4xl lg:text-5xl">
-            The Best Rooms Are Filled
-            <span className="mt-1 block">Long After They&apos;re Finished</span>
+            Come home to something built with care.
           </h1>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <ButtonLink href="/new-homes/">View Available Homes</ButtonLink>
+            <ButtonLink href="/available-homes/">View Available Homes</ButtonLink>
             <ButtonLink href="/home-designs/" variant="secondaryOnDark">
               Explore Home Designs
             </ButtonLink>
@@ -133,56 +130,23 @@ export default function HomePage() {
 
       <section className="relative bg-background py-16 sm:py-24">
         <PlanWatermark
-          src={planWatermarks.front}
-          size="section"
-          className="inset-y-10 left-4 right-0"
-        />
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center font-serif text-3xl text-primary sm:text-5xl">Our Communities</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-center text-foreground-muted">
-            Six neighborhoods across Lititz, Lancaster, Lebanon, and Cumberland County.
-          </p>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {homepageCommunities.map((community) => (
-              <article key={community.slug} className="flex flex-col bg-surface">
-                <div className="relative aspect-[4/3]">
-                  <Image
-                    src={community.photo.src}
-                    alt={community.photo.alt}
-                    fill
-                    sizes="(max-width: 1024px) 50vw, 33vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="font-serif text-2xl text-primary">{community.name}</h3>
-                  <p className="mt-2 flex-1 text-sm text-foreground-muted">{community.summary}</p>
-                  <ButtonLink href={`/communities/${community.slug}/`} variant="secondary" className="mt-6 self-start">
-                    Browse Homes
-                  </ButtonLink>
-                </div>
-              </article>
-            ))}
-          </div>
-          <div className="mt-12 flex justify-center">
-            <ButtonLink href="/communities/">Explore More Communities</ButtonLink>
-          </div>
-        </div>
-      </section>
-
-      <section className="relative bg-background py-16 sm:py-24">
-        <PlanWatermark
           src={planWatermarks.right}
           size="section"
           className="inset-y-10 left-4 right-0"
         />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center font-serif text-3xl text-primary sm:text-5xl">Available Homes</h2>
+          <p className="text-center eyebrow text-gold">Come take a look</p>
+          <h2 className="mt-3 text-center font-serif text-3xl text-primary sm:text-5xl">
+            Available Homes
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-foreground-muted">
+            Find move-in-ready options throughout Central Pennsylvania.
+          </p>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {homes.map((home) => (
               <Link
                 key={home.slug}
-                href={`/homes/${home.slug}/`}
+                href={`/available-homes/${home.slug}/`}
                 className="group block overflow-hidden border border-border bg-background"
               >
                 <div className="relative aspect-[4/3]">
@@ -212,7 +176,7 @@ export default function HomePage() {
             ))}
           </div>
           <div className="mt-12 flex justify-center">
-            <ButtonLink href="/new-homes/">See all new homes</ButtonLink>
+            <ButtonLink href="/available-homes/">See All Available Homes</ButtonLink>
           </div>
         </div>
       </section>
@@ -236,7 +200,10 @@ export default function HomePage() {
           />
           <div className="relative z-10 flex flex-col justify-center">
             <p className="eyebrow">Build with us</p>
-            <h2 className="mt-4 font-serif text-3xl text-primary sm:text-5xl">Build On Your Land</h2>
+            <h2 className="mt-4 font-serif text-3xl text-primary sm:text-5xl">
+              Ready to build your{" "}
+              <span className="whitespace-nowrap italic">dream home</span>?
+            </h2>
             <p className="mt-6 max-w-xl text-lg text-foreground-muted">{landCopy}</p>
             <ButtonLink href="/build-on-your-land/" className="mt-8 self-start">
               Learn more
@@ -250,8 +217,10 @@ export default function HomePage() {
       <section className="on-dark bg-walnut text-on-dark">
         <div className="grid lg:grid-cols-2">
           <div className="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-20">
-            <p className="eyebrow">Why Pine Hill</p>
-            <h2 className="mt-4 font-serif text-3xl text-on-dark sm:text-5xl">The Pine Hill Difference</h2>
+            <p className="eyebrow">Why Pine Hill Building Co.</p>
+            <h2 className="mt-4 font-serif text-3xl text-on-dark sm:text-5xl">
+              The PHBC Difference
+            </h2>
             <p className="mt-6 max-w-xl text-lg text-on-dark/90">{differenceCopy}</p>
             <ButtonLink href="/the-difference/" className="mt-8 self-start">
               The Difference
@@ -283,7 +252,8 @@ export default function HomePage() {
             />
           </div>
           <div className="flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-16 lg:py-16">
-            <h2 className="font-serif text-3xl text-on-dark sm:text-4xl">Meet Our Team</h2>
+            <p className="eyebrow">The faces behind your home</p>
+            <h2 className="mt-4 font-serif text-3xl text-on-dark sm:text-4xl">Meet the Team</h2>
             <p className="mt-4 max-w-md text-base text-gold">
               Together, our team has more than 80 years of experience building homes in Central PA.
             </p>

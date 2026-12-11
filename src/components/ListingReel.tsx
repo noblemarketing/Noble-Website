@@ -37,7 +37,7 @@ export function ListingReel({
             id="listing-reel-heading"
             className="mt-3 font-serif text-3xl text-primary sm:text-4xl lg:text-[2.75rem]"
           >
-            Tour this home
+            See it in motion
           </h2>
           <p className="mt-4 max-w-md text-base text-foreground-muted sm:text-lg">
             A look inside {address}.

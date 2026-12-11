@@ -258,7 +258,7 @@ export const listingDetails: Record<string, ListingDetails> = {
     map: { lat: 40.1235829, lng: -76.3309548 },
     description: [
       "The Charlotte at 433 Jamesfield Drive is a 5-bedroom, 4.5-bath home with more than 3,200 square feet. An open layout for everyday living and gathering, with a stair wrapped in windows, a kitchen with a large island, walk-in pantry with optional scullery, dining, a dedicated office, and an owner's suite.",
-      "Photos are of a similar home that can be toured in another location. The homesite is still in construction, with time to make selections. Home complete by September 2026.",
+      "Photos are of a similar home that can be viewed in another location. The homesite is still in construction, with time to make selections. Home complete by September 2026.",
     ],
     schools: {
       elementary: "Reidenbaugh Elementary",

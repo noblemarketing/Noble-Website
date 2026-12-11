@@ -114,7 +114,7 @@ export function HomeListing({
                   {community.name}
                 </Link>
               ) : (
-                <span className="mt-1 block">Listed on New Homes</span>
+                <span className="mt-1 block">Listed on Available Homes</span>
               )}
             </span>
           </p>
@@ -302,7 +302,7 @@ export function HomeListing({
               {neighbors.map((neighbor) => (
                 <Link
                   key={neighbor.slug}
-                  href={`/homes/${neighbor.slug}/`}
+                  href={`/available-homes/${neighbor.slug}/`}
                   className="group block border border-border bg-background"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
@@ -337,9 +337,9 @@ export function HomeListing({
         <section className="bg-linen py-16 sm:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <p className="eyebrow text-gold">Walkthrough</p>
-            <h2 className="mt-3 font-serif text-3xl text-primary sm:text-4xl">Tour this home</h2>
+            <h2 className="mt-3 font-serif text-3xl text-primary sm:text-4xl">Step inside</h2>
             <p className="mt-4 max-w-xl text-base text-foreground-muted">
-              A 3D look inside {home.address}.
+              Explore {home.address} in 3D, from wherever you are.
             </p>
             <div className="mt-10 overflow-hidden border border-walnut/15 bg-walnut">
               <iframe

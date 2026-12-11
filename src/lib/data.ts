@@ -178,7 +178,7 @@ export const communityNavGroups: CommunityNavGroup[] = [...communities]
   )
   .reduce<CommunityNavGroup[]>((groups, community) => {
     const item = {
-      href: `/new-homes/?community=${community.slug}`,
+      href: `/available-homes/?community=${community.slug}`,
       label: communityNavLabel(community),
     };
     const last = groups[groups.length - 1];
@@ -854,9 +854,9 @@ export const heroPhoto = {
 };
 
 export const heroVideo = {
-  src: "/videos/hero.mp4?v=3",
-  poster: "/images/homepage/hero-poster.jpg?v=3",
-  alt: "Walkthrough of a Pine Hill Building Co. home, from the kitchen through living rooms and baths",
+  src: "/videos/hero.mp4?v=5",
+  poster: "/images/homepage/hero-poster.jpg?v=5",
+  alt: "Pine Hill Building Co. homes at dusk, then kitchens, living rooms, and baths",
 };
 
 export const introPhoto = {
@@ -890,7 +890,7 @@ export const aboutBandPhoto = {
 export const aboutBandCopy = {
   eyebrow: "Integrity. Pride. Passion.",
   headline: "Who We Are",
-  body: "Pine Hill Building Co. is a collaboration of experience, passion and belief, that if you take the time to build a home with innovative design and thoughtful floorplans it will be embraced and loved by the homeowner.",
+  body: "Pine Hill Building Company is a collaboration of experience, passion, and craftsmanship. We believe that if you take the time to build a home with innovative design and thoughtful floor plans, it will be embraced and loved for generations to come.",
   cta: "Explore Our Story",
   href: "/about/",
 };
@@ -907,10 +907,10 @@ export const aboutPage = {
   lede: "Built on experience, passion, and a simple belief.",
   body: [
     "Pine Hill Building Co. was built on experience, passion and a simple belief: when you take the time to get the design and floorplan right, you create a home that’s truly embraced and loved.",
-    "People often ask why they should choose Pine Hill over other area builders. Our answer is simple. We’re a local, hometown builder who takes pride in our work and our community. Together, our team has more than 80 years of experience building homes in Central PA.",
+    "People often ask why they should choose Pine Hill Building Co. over other area builders. Our answer is simple. We’re a local, hometown builder who takes pride in our work and our community. Together, our team has more than 80 years of experience building homes in Central PA.",
     "Every home we build has to look good, feel good and be a place we’d want to live with our own families. We value the relationship we build with each homeowner and make the whole process personal, from choosing your home and location, through construction, all the way to the day we proudly hand you the keys.",
   ],
-  closer: "When you build with Pine Hill, you become family.",
+  closer: "When you build with Pine Hill Building Co., you become family.",
   photo: {
     src: "/images/about/who-we-are-team.jpg",
     alt: "The Pine Hill Building Co. team standing in front of a home they built",
@@ -930,7 +930,7 @@ export const aboutTeam = [
   { name: "Justin Brenneman", title: "Estimating & Purchasing", slug: "justin-brenneman" },
 ];
 
-export const personalOptionsPage = {
+export const personalChoicesPage = {
   heroLeft: {
     src: img("2020/09/SL-029-Aspen-Kitchen-1-1024x683.jpg"),
     alt: "Kitchen in a Pine Hill Building Co. home",
@@ -944,7 +944,7 @@ export const personalOptionsPage = {
     height: 1536,
   },
   headline: "[placeholder] The details that make it yours.",
-  body: "[placeholder] This page is for Pine Hill homeowners choosing finishes — cabinets, counters, flooring, tile, and fixtures — with Nicole and the team.",
+  body: "[placeholder] This page is for Pine Hill Building Co. homeowners choosing finishes — cabinets, counters, flooring, tile, and fixtures — with Nicole and the team.",
   cta: "Talk with Nicole",
   href: "/contact/",
   bandPhoto: {
@@ -953,8 +953,8 @@ export const personalOptionsPage = {
     width: 1024,
     height: 683,
   },
-  selectionsLabel: "Selections",
-  selectionsCaption: "[placeholder] Kitchens, baths, and living",
+  selectionsLabel: "Finishes that make it yours",
+  selectionsCaption: "Kitchens, baths and living spaces.",
   selections: [
     {
       src: img("2020/09/LB-060-Aspen-1024x683.jpg"),
@@ -980,10 +980,41 @@ export const personalOptionsPage = {
   attribution: "Robin Reiman — homeowner",
 };
 
+export const contactPage = {
+  eyebrow: "Contact Us",
+  title: "Let's talk about your home",
+  lede: "Call, email, or send a note. We'll help you find the right next step.",
+  hero: {
+    src: "/images/homepage/difference-welcome.jpg",
+    alt: "Guests arriving at the evening entry of a Pine Hill Building Co. home",
+    width: 1247,
+    height: 832,
+  },
+  detailsEyebrow: "Get in touch",
+  detailsTitle: "We're here when you're ready",
+  detailsBody:
+    "Whether you're looking at an available home, a plan, or land you already own, the team at Pine Hill Building Co. would like to hear from you.",
+  formTitle: "Send a note",
+  teamEyebrow: "Our team",
+  teamTitle: "The faces behind your home",
+  teamBody: "When you build with Pine Hill Building Co., you become family.",
+  teamCta: "Meet the Team",
+  teamHref: "/about/",
+  teamPhoto: {
+    src: "/images/about/who-we-are-team.jpg",
+    alt: "The Pine Hill Building Co. team standing in front of a home they built",
+    width: 1022,
+    height: 610,
+  },
+  awardsEyebrow: "Recognition",
+  awardsTitle: "Award-winning homes",
+  awardsBody: "Parade of Homes and Fulton Bank honors for homes built across Central PA.",
+};
+
 export const findHomeBand = {
   headline: "Ready to build your dream home?",
-  newHomesHeadline: "Ready to find your dream home?",
-  homeDesignsHeadline: "Ready to build your dream home?",
+  newHomesHeadline: "Found one you like?",
+  homeDesignsHeadline: "Found a plan you keep coming back to?",
   body: "Not sure which one fits? Let's talk it through. Sometimes the right plan is two of them, combined.",
   cta: "Talk to Our Team",
   href: "/contact/",
@@ -1040,11 +1071,11 @@ export const awards = [
 ];
 
 export const introCopy = {
-  eyebrow: "Our Mission",
-  headline: "Built with Pride.",
+  eyebrow: "Our mission",
+  headline: "Built with pride, made for living.",
   paragraphs: [
-    "We're a local, hometown builder, and we take pride in our work and the community we call home. Every home we build starts with the same simple goal: it should look good, feel good, and be a place where we'd happily raise our own families.",
-    "Together, our team has been building homes across Central PA for over 80 years, in Lititz and throughout Lancaster County, as well as Lebanon and Cumberland County. When you build with Pine Hill, you're not just getting a house. You're becoming family.",
+    "Pine Hill Building Co. is a hometown builder, and every home begins with one standard: it should look considered and feel like it belongs.",
+    "Together, our team has been building homes across Central PA for over 80 years, in Lititz and throughout Lancaster County, as well as Lebanon and Cumberland County. When you build with Pine Hill Building Co., you're not just getting a home. You're becoming family.",
   ],
 };
 
@@ -1053,10 +1084,10 @@ export const landPage = {
   headline: "Build On Your Land",
   subtitle: "We'll guide you from the homesite to the keys.",
   hero: {
-    src: "/images/build-on-your-land/hero.jpg",
-    alt: "Aerial view of Pine Hill Building Co. homes and open homesites along a neighborhood street",
-    width: 1510,
-    height: 1598,
+    src: "/images/build-on-your-land/hero.jpg?v=2",
+    alt: "Aerial view of a Pine Hill Building Co. home on a wooded homesite",
+    width: 2880,
+    height: 1618,
   },
   body: [
     "Building a home on your own land lets you tailor every part of it to how you live. From the homesite to the layout, our team guides you through each step of construction so the process stays personal and clear.",
@@ -1067,7 +1098,7 @@ export const landPage = {
 export const landCopy = landPage.body[0];
 
 export const differenceCopy =
-  "We believe it is time to build a home that includes more than “basic”. We feel it is important to move into a home built by Pine Hill Building Co. that has hardwood floors, granite countertops, garage door openers, stainless steel appliances and more!";
+  "We believe it is time to build a home that includes more than “basic”. We feel it is important to move into a home that has hardwood floors, granite countertops, garage door openers, stainless steel appliances and more!";
 
 export function formatPrice(price: number) {
   return price.toLocaleString("en-US", {

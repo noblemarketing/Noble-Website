@@ -7,8 +7,6 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.phbchomes.com",
   phoneDisplay: "(717) 679-7927",
   phoneTel: "+17176797927",
-  /** Alternate number published on the live Contact page — confirm with Audrey. */
-  phoneContactPage: "(717) 807-7500",
   email: "nicole@phbchomes.com",
   streetAddress: "519 E. Main St.",
   addressLocality: "Lititz",

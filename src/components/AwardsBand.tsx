@@ -1,29 +1,73 @@
 import { awards } from "@/lib/data";
 
-export function AwardsBand() {
+export function AwardsBand({
+  size = "compact",
+  className = "",
+}: {
+  size?: "compact" | "featured";
+  className?: string;
+}) {
+  const featured = size === "featured";
+
   return (
     <ul
-      className="mt-10 flex w-full flex-nowrap items-start justify-center gap-x-1 sm:mt-16 sm:gap-x-5 lg:justify-start"
+      className={
+        featured
+          ? `mt-12 flex w-full flex-wrap items-start justify-center gap-x-8 gap-y-10 sm:mt-14 sm:gap-x-10 ${className}`.trim()
+          : `mt-10 flex w-full flex-nowrap items-start justify-center gap-x-1 sm:mt-16 sm:gap-x-5 lg:justify-start ${className}`.trim()
+      }
       aria-label="Awards"
     >
       {awards.map((award) => (
         <li
           key={`${award.year}-${award.honor}`}
-          className="flex min-w-0 max-w-[6.75rem] flex-1 flex-col items-center text-center sm:w-[6.75rem] sm:flex-none"
+          className={
+            featured
+              ? "flex w-[8.5rem] flex-col items-center text-center sm:w-[9.5rem]"
+              : "flex min-w-0 max-w-[6.75rem] flex-1 flex-col items-center text-center sm:w-[6.75rem] sm:flex-none"
+          }
         >
-          <div className="relative flex aspect-square w-[88%] max-w-[5.25rem] items-center justify-center sm:h-[5.25rem] sm:w-[5.25rem] sm:max-w-none">
+          <div
+            className={
+              featured
+                ? "relative flex aspect-square w-[7.25rem] items-center justify-center sm:w-[8rem]"
+                : "relative flex aspect-square w-[88%] max-w-[5.25rem] items-center justify-center sm:h-[5.25rem] sm:w-[5.25rem] sm:max-w-none"
+            }
+          >
             <span className="absolute inset-0 border border-gold" />
-            <span className="absolute inset-[3px] border border-gold sm:inset-[4px]" />
-            <span className="relative px-0.5 sm:px-1.5">
-              <span className="block font-serif text-[1.05rem] leading-none text-primary sm:text-xl">
+            <span
+              className={`absolute border border-gold ${featured ? "inset-[5px]" : "inset-[3px] sm:inset-[4px]"}`}
+            />
+            <span
+              className={`relative flex h-full flex-col items-center justify-center ${featured ? "px-2" : "px-0.5 sm:px-1.5"}`}
+            >
+              <span
+                className={
+                  featured
+                    ? "block font-serif text-2xl leading-none text-primary sm:text-3xl"
+                    : "block font-serif text-[1.05rem] leading-none text-primary sm:text-xl"
+                }
+              >
                 {award.year}
               </span>
-              <span className="mt-0.5 block text-[0.38rem] font-semibold uppercase leading-[1.15] tracking-[0.08em] text-foreground-muted sm:mt-1 sm:text-[0.5rem] sm:leading-tight sm:tracking-[0.12em]">
+              <span
+                className={
+                  featured
+                    ? "mt-1.5 block min-h-[2.4em] text-[0.55rem] font-semibold uppercase leading-tight tracking-[0.12em] text-foreground-muted sm:text-[0.6rem]"
+                    : "mt-0.5 block min-h-[1.8em] text-[0.38rem] font-semibold uppercase leading-[1.15] tracking-[0.08em] text-foreground-muted sm:mt-1 sm:text-[0.5rem] sm:leading-tight sm:tracking-[0.12em]"
+                }
+              >
                 {award.name}
               </span>
             </span>
           </div>
-          <p className="mt-1.5 text-[0.4rem] font-semibold uppercase leading-snug tracking-[0.08em] text-foreground-muted sm:mt-2 sm:text-[0.58rem] sm:tracking-[0.12em]">
+          <p
+            className={
+              featured
+                ? "mt-3 max-w-[9rem] text-[0.65rem] font-semibold uppercase leading-snug tracking-[0.12em] text-foreground-muted sm:text-[0.7rem]"
+                : "mt-1.5 text-[0.4rem] font-semibold uppercase leading-snug tracking-[0.08em] text-foreground-muted sm:mt-2 sm:text-[0.58rem] sm:tracking-[0.12em]"
+            }
+          >
             {award.honor}
           </p>
         </li>

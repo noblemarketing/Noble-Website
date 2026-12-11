@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { ButtonLink } from "@/components/Button";
 import { Lookbook } from "@/components/Lookbook";
-import { personalOptionsPage } from "@/lib/data";
+import { personalChoicesPage } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Personal Options",
+  title: "Personal Choices",
   robots: { index: false, follow: false },
 };
 
-export default function PersonalOptionsPage() {
-  const page = personalOptionsPage;
+export default function PersonalChoicesPage() {
+  const page = personalChoicesPage;
   const headline = page.headline.replace(/^\[placeholder\]\s*/, "");
   const body = page.body.replace(/^\[placeholder\]\s*/, "");
 
@@ -26,14 +27,41 @@ export default function PersonalOptionsPage() {
         />
         <div className="absolute inset-0 bg-walnut/65" />
         <div className="relative z-10 mx-auto flex min-h-[55vh] max-w-4xl flex-col items-center justify-center px-4 py-20 text-center sm:min-h-[70vh] sm:px-6">
-          <h1 className="font-serif text-4xl leading-snug text-on-dark sm:text-5xl lg:text-6xl">
-            {headline}
+          <p className="eyebrow text-on-dark">Personal</p>
+          <h1 className="mt-5 font-serif text-4xl uppercase tracking-[0.12em] leading-snug text-on-dark sm:text-5xl lg:text-6xl">
+            Choices
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-on-dark/90">{body}</p>
+          <p className="mt-5 max-w-xl text-lg text-on-dark/90">{headline}</p>
+          <p className="mt-4 max-w-xl text-base text-on-dark/80">{body}</p>
         </div>
       </section>
 
       <Lookbook />
+
+      <section className="bg-background px-4 py-16 sm:px-6 sm:py-24">
+        <div className="mx-auto max-w-7xl text-center">
+          <h2 className="font-serif text-3xl text-primary sm:text-4xl lg:text-[2.75rem]">
+            {page.selectionsLabel}
+          </h2>
+          <p className="mt-4 text-lg text-foreground-muted">{page.selectionsCaption}</p>
+          <div className="mt-10 grid gap-6 sm:grid-cols-3">
+            {page.selections.map((photo) => (
+              <div key={photo.src} className="relative aspect-[4/3] overflow-hidden">
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, 33vw"
+                  className="object-cover object-center"
+                />
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 flex justify-center sm:mt-12">
+            <ButtonLink href="/gallery/">View Inspiration Gallery</ButtonLink>
+          </div>
+        </div>
+      </section>
 
       <section className="relative aspect-[16/9] min-h-[18rem] w-full sm:min-h-[28rem]">
         <Image

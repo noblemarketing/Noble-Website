@@ -4,14 +4,14 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 
 const explore = [
-  { href: "/new-homes/", label: "New Homes" },
+  { href: "/available-homes/", label: "Available Homes" },
   { href: "/home-designs/", label: "Home Designs" },
 ];
 
 const learnMore = [
   { href: "/about/", label: "About Us" },
   { href: "/gallery/", label: "Gallery" },
-  { href: "/personal-options/", label: "Personal Choices" },
+  { href: "/gallery/personal-choices/", label: "Personal Choices" },
 ];
 
 function FooterLink({

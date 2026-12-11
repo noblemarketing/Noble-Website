@@ -34,7 +34,7 @@ export default async function DesignPage({ params }: { params: Promise<{ slug: s
           <ul className="mt-3 space-y-2">
             {matches.map((home) => (
               <li key={home.slug}>
-                <Link href={`/homes/${home.slug}/`} className="link">
+                <Link href={`/available-homes/${home.slug}/`} className="link">
                   {home.address}, {home.city}
                 </Link>
               </li>

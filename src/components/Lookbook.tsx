@@ -9,6 +9,7 @@ import {
   lookbookPages,
 } from "@/lib/lookbook";
 import type { FlipBookHandle } from "./LookbookFlip";
+import { ButtonLink } from "./Button";
 
 const LookbookFlip = dynamic(() => import("./LookbookFlip").then((mod) => mod.LookbookFlip), {
   ssr: false,
@@ -193,7 +194,7 @@ export function Lookbook() {
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <p className="eyebrow text-gold">Lookbook</p>
         <h2 id="lookbook-heading" className="mt-3 font-serif text-3xl text-walnut sm:text-5xl">
-          Personal Options Catalog
+          Personal Choices Catalog
         </h2>
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-foreground-muted sm:text-base">
           Flip through finishes, fixtures, and details, page by page.
@@ -278,6 +279,16 @@ export function Lookbook() {
             >
               <FullscreenIcon exit={fullscreen} />
             </button>
+          </div>
+
+          <div className="mt-8 flex justify-center sm:mt-10">
+            <ButtonLink
+              href="/lookbook/pine-hill-personal-choices-catalog.pdf"
+              download="Pine-Hill-Building-Co-Personal-Choices-Catalog.pdf"
+              external
+            >
+              Download the Catalog
+            </ButtonLink>
           </div>
         </div>
       </div>

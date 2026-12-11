@@ -39,7 +39,7 @@ export default function SoldHomesPage() {
           {sold.map((home) => (
             <Link
               key={home.slug}
-              href={`/homes/${home.slug}/`}
+              href={`/available-homes/${home.slug}/`}
               className="group block border border-border"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
