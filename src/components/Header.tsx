@@ -432,21 +432,27 @@ export function Header() {
           </div>
         </nav>
 
-        {menuOpen ? (
-          <>
-            <button
-              type="button"
-              className="fixed inset-0 z-[60] bg-walnut/35"
-              aria-label="Close menu"
-              onClick={closeAll}
-            />
-            <div
-              id="site-nav-panel"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Menu"
-              className="fixed inset-y-0 left-0 z-[61] flex h-dvh w-[min(20.5rem,85vw)] flex-col bg-white shadow-[8px_0_32px_color-mix(in_srgb,var(--color-walnut)_16%,transparent)] lg:w-1/4"
-            >
+        <button
+          type="button"
+          tabIndex={menuOpen ? 0 : -1}
+          className={`fixed inset-0 z-[60] bg-walnut/35 transition-opacity duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+            menuOpen ? "opacity-100" : "pointer-events-none opacity-0"
+          }`}
+          aria-label="Close menu"
+          aria-hidden={!menuOpen}
+          onClick={closeAll}
+        />
+        <div
+          id="site-nav-panel"
+          role="dialog"
+          aria-modal={menuOpen}
+          aria-label="Menu"
+          aria-hidden={!menuOpen}
+          {...(!menuOpen ? { inert: true } : {})}
+          className={`fixed inset-y-0 left-0 z-[61] flex h-dvh w-[min(20.5rem,85vw)] flex-col bg-white shadow-[8px_0_32px_color-mix(in_srgb,var(--color-walnut)_16%,transparent)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none lg:w-1/4 ${
+            menuOpen ? "translate-x-0" : "pointer-events-none -translate-x-full"
+          }`}
+        >
               <nav
                 className="flex h-full min-h-0 flex-col overflow-y-auto px-6 pb-8 pt-[var(--nav-height-compact)] sm:px-8"
                 aria-label="Menu"
@@ -550,8 +556,6 @@ export function Header() {
                 </ul>
               </nav>
             </div>
-          </>
-        ) : null}
       </header>
       <TourForm open={tourOpen} onClose={() => setTourOpen(false)} />
     </>
