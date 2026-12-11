@@ -44,7 +44,7 @@ export function CallNicole() {
   return (
     <div
       ref={rootRef}
-      className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-[45]"
+      className="relative z-[45]"
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
     >
