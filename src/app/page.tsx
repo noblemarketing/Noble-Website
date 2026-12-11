@@ -219,7 +219,7 @@ export default function HomePage() {
           <div className="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-20">
             <p className="eyebrow">Why Pine Hill Building Co.</p>
             <h2 className="mt-4 font-serif text-3xl text-on-dark sm:text-5xl">
-              The Pine Hill Building Co. Difference
+              The PHBC Difference
             </h2>
             <p className="mt-6 max-w-xl text-lg text-on-dark/90">{differenceCopy}</p>
             <ButtonLink href="/the-difference/" className="mt-8 self-start">
