@@ -1098,7 +1098,7 @@ export const landPage = {
 export const landCopy = landPage.body[0];
 
 export const differenceCopy =
-  "We believe it is time to build a home that includes more than “basic”. We feel it is important to move into a home built by Pine Hill Building Co. that has hardwood floors, granite countertops, garage door openers, stainless steel appliances and more!";
+  "We believe it is time to build a home that includes more than “basic”. We feel it is important to move into a home that has hardwood floors, granite countertops, garage door openers, stainless steel appliances and more!";
 
 export function formatPrice(price: number) {
   return price.toLocaleString("en-US", {
