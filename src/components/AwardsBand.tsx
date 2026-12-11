@@ -86,13 +86,18 @@ export function AwardsBand({
                 {award.year}
               </span>
               <span
+                aria-label={award.name}
                 className={
                   featured
-                    ? "mt-1.5 block min-h-[2.4em] text-[0.55rem] font-semibold uppercase leading-tight tracking-[0.12em] text-foreground-muted sm:text-[0.6rem]"
-                    : "mt-0.5 block min-h-[1.8em] text-[0.38rem] font-semibold uppercase leading-[1.15] tracking-[0.08em] text-foreground-muted sm:mt-1 sm:text-[0.5rem] sm:leading-tight sm:tracking-[0.12em]"
+                    ? "mt-1.5 block text-[0.55rem] font-semibold uppercase leading-[1.25] tracking-[0.12em] text-foreground-muted sm:text-[0.6rem]"
+                    : "mt-0.5 block text-[0.38rem] font-semibold uppercase leading-[1.2] tracking-[0.08em] text-foreground-muted sm:mt-1 sm:text-[0.5rem] sm:leading-tight sm:tracking-[0.12em]"
                 }
               >
-                {award.name}
+                {award.nameLines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
               </span>
             </span>
           </div>
