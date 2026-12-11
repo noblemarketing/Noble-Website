@@ -142,7 +142,7 @@ export default function HomePage() {
             Available Homes
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-foreground-muted">
-            Look through the homes we&apos;re offering right now, from Lititz to Lebanon.
+            Find move-in-ready options throughout Central Pennsylvania.
           </p>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {homes.map((home) => (
