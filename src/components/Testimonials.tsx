@@ -40,7 +40,7 @@ function fadeClass(active: boolean) {
 
 function Arrow({ dir }: { dir: "left" | "right" }) {
   return (
-    <svg className="h-[1.5625rem] w-[1.5625rem]" viewBox="0 0 24 24" fill="none" aria-hidden>
+    <svg className="h-7 w-7 sm:h-[1.5625rem] sm:w-[1.5625rem]" viewBox="0 0 24 24" fill="none" aria-hidden>
       <path
         d={dir === "left" ? "M19 12H5M11 6l-6 6 6 6" : "M5 12h14M13 6l6 6-6 6"}
         stroke="currentColor"
@@ -78,32 +78,35 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
   const next = () => go((index + 1) % reviews.length);
 
   return (
-    <section className="relative overflow-hidden bg-linen py-[3.125rem] sm:py-[3.75rem] lg:py-[4.375rem]">
+    <section className="relative overflow-hidden bg-linen px-4 pb-12 pt-[4.75rem] sm:px-8 sm:py-[3.75rem] lg:py-[4.375rem]">
       <PlanWatermark
         src="/images/about/office-sketch.png"
         size="section"
         align="center"
-        className="left-1/2 top-1/2 h-[22rem] w-[min(90rem,100%)] -translate-x-1/2 -translate-y-1/2 sm:h-[28rem] lg:h-[32rem]"
-        imageClassName="origin-center !opacity-15"
+        className="left-1/2 top-[58%] h-[16.5rem] w-[175%] -translate-x-1/2 -translate-y-1/2 sm:top-1/2 sm:h-[28rem] sm:w-[min(90rem,100%)] lg:h-[32rem]"
+        imageClassName="origin-center !opacity-[0.2] sm:!opacity-15"
       />
-      <div className="relative z-10 mx-auto max-w-[60rem] px-6 text-center sm:px-8">
+      <div className="relative z-10 mx-auto max-w-[60rem] text-center">
         <h2 className="text-[0.65625rem] font-semibold uppercase tracking-[0.35em] text-gold sm:text-[0.703125rem]">
           Testimonials
         </h2>
-        <div className="mt-5 grid sm:mt-[1.5625rem]" aria-live="polite">
+        <div className="relative mt-3 sm:mt-[1.5625rem]" aria-live="polite">
           {reviews.map((review, i) => {
             const { name, detail } = splitAttribution(review.attribution);
-            const active = shown && i === index;
+            const current = i === index;
+            const active = shown && current;
             return (
               <figure
                 key={review.attribution}
-                className={`${fadeClass(active)} col-start-1 row-start-1 flex h-full flex-col justify-center`}
+                className={`${fadeClass(active)} ${
+                  current ? "relative" : "absolute inset-x-0 top-0"
+                } flex flex-col`}
                 aria-hidden={!active}
               >
-                <blockquote className="font-serif text-[1.171875rem] leading-relaxed text-walnut sm:text-[1.40625rem] lg:text-[1.640625rem] lg:leading-snug">
+                <blockquote className="font-serif text-[1.65rem] leading-snug text-walnut sm:text-[1.40625rem] sm:leading-relaxed lg:text-[1.640625rem] lg:leading-snug">
                   {review.quote}
                 </blockquote>
-                <figcaption className="mt-5 text-[0.609375rem] font-semibold uppercase tracking-[0.28em] text-gold sm:mt-[1.5625rem] sm:text-[0.65625rem]">
+                <figcaption className="mt-3 text-[0.55rem] font-semibold uppercase tracking-[0.18em] text-gold sm:mt-[1.5625rem] sm:text-[0.65625rem] sm:tracking-[0.28em]">
                   {name}
                   {detail ? ` — ${detail}` : ""}
                 </figcaption>
@@ -112,11 +115,11 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
           })}
         </div>
         {reviews.length > 1 ? (
-          <div className="mt-[1.5625rem] flex items-center justify-center gap-1">
+          <div className="mt-5 flex items-center justify-center gap-3 sm:mt-[1.5625rem] sm:gap-1">
             <button
               type="button"
               onClick={prev}
-              className="inline-flex h-[3.125rem] w-[3.125rem] items-center justify-center text-gold transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex h-12 w-12 items-center justify-center text-gold transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-[3.125rem] sm:w-[3.125rem]"
               aria-label="Previous testimonial"
             >
               <Arrow dir="left" />
@@ -124,7 +127,7 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
             <button
               type="button"
               onClick={next}
-              className="inline-flex h-[3.125rem] w-[3.125rem] items-center justify-center text-gold transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex h-12 w-12 items-center justify-center text-gold transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-[3.125rem] sm:w-[3.125rem]"
               aria-label="Next testimonial"
             >
               <Arrow dir="right" />
