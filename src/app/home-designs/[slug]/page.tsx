@@ -21,8 +21,8 @@ export default async function DesignPage({ params }: { params: Promise<{ slug: s
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
-      <h1 className="font-serif text-4xl">The {design.name}</h1>
-      <p className="mt-2 text-foreground-muted">
+      <h1 className="font-serif text-5xl">The {design.name}</h1>
+      <p className="mt-2 text-sm text-foreground-muted sm:text-base">
         {design.beds} beds · {design.baths} baths · {design.sqft.toLocaleString()} sqft
       </p>
       <div className="relative mt-8 aspect-[16/10]">
