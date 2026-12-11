@@ -81,7 +81,7 @@ function NavMonogram({ overHero }: { overHero: boolean }) {
   return (
     <svg
       viewBox={splashLogoViewBox}
-      className={`h-10 w-10 sm:h-14 sm:w-14 lg:h-16 lg:w-16 lg:hidden group-data-[compact=true]/header:lg:block ${
+      className={`hidden h-10 w-10 sm:h-14 sm:w-14 lg:h-16 lg:w-16 group-data-[compact=true]/header:block ${
         overHero ? "text-on-dark" : "text-foreground"
       }`}
       role="img"
@@ -386,7 +386,7 @@ export function Header() {
               alt={site.logo.alt}
               width={site.logo.width}
               height={site.logo.height}
-              className={`hidden h-12 w-auto object-contain lg:block group-data-[compact=true]/header:lg:hidden ${
+              className={`h-9 w-auto max-w-[11rem] object-contain sm:h-10 sm:max-w-none lg:h-12 group-data-[compact=true]/header:hidden ${
                 overHero ? "brightness-0 invert" : ""
               }`}
               priority
