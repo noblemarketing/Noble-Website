@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { ButtonLink } from "@/components/Button";
 import { Lookbook } from "@/components/Lookbook";
 import { personalChoicesPage } from "@/lib/data";
 
@@ -55,6 +56,9 @@ export default function PersonalChoicesPage() {
                 />
               </div>
             ))}
+          </div>
+          <div className="mt-10 flex justify-center sm:mt-12">
+            <ButtonLink href="/gallery/">View Inspiration Gallery</ButtonLink>
           </div>
         </div>
       </section>
