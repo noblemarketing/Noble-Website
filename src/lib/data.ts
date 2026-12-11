@@ -1226,7 +1226,7 @@ export const processPage = {
   introTitle: "A home we'd live in, made your own",
   introBody: [
     "You start with a home we would be proud to live in. From there, our process is designed so you can make it yours.",
-    "We offer just enough personal choices to make the home unique to you, without overwhelming you with too much. We guide you every step of the way, from choosing your homesite and home design to the finishes that bring your style to life.",
+    "We offer just enough personal choices to make the home unique to you, without overwhelming you with too much. We guide you every step of the way, from choosing your homesite and home design to the finishes that bring your style\u00a0to\u00a0life.",
   ],
   steps: [
     {
