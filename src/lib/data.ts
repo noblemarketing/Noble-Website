@@ -1192,6 +1192,94 @@ export const differencePage = {
   awardsBody: "Parade of Homes and Fulton Bank honors for homes built across Central PA.",
 };
 
+export const processPage = {
+  eyebrow: "How we build",
+  title: "Our Process",
+  lede: "From the first homesite to the day we hand you the keys.",
+  hero: {
+    src: "/images/about/hero.jpg",
+    alt: "Exterior of a Pine Hill Building Co. home at dusk",
+    width: 1600,
+    height: 860,
+  },
+  introEyebrow: "Five steps",
+  introTitle: "A home we'd live in, made your own",
+  introBody: [
+    "You start with a home we would be proud to live in. From there, our process is designed so you can make it yours.",
+    "We offer just enough personal choices to make the home unique to you, without overwhelming you with too much. We guide you every step of the way, from choosing your homesite and home design to the finishes that bring your style to life.",
+  ],
+  steps: [
+    {
+      number: "01",
+      title: "Location, Location, Location",
+      body: "Finding the neighborhood and location that best suits you and your family is the first step. Then it comes down to choosing the homesite. Location is the one thing you will not be able to change later, so we take the time to get it right. We are always looking for new locations and new neighborhoods as well.",
+      cta: "Explore Locations",
+      href: "/communities/",
+      photo: {
+        src: "/images/communities/hero.jpg",
+        alt: "A Pine Hill Building Co. home in a neighborhood of board-and-batten exteriors",
+        width: 1024,
+        height: 682,
+        objectPosition: "object-center",
+      },
+    },
+    {
+      number: "02",
+      title: "Home Style",
+      body: "We are here to listen to your needs and help you decide which home layout and style best suits your vision. We have taken a lot of time to design our homes with a style and plan we would feel comfortable living in. Every family has their own vision, and we will help you use our personal choices to see that vision come to life.",
+      cta: "View Home Designs",
+      href: "/home-designs/",
+      photo: {
+        src: "/images/process/location.jpg",
+        alt: "A couple reviewing home listings together on a laptop",
+        width: 818,
+        height: 1024,
+        objectPosition: "object-[center_62%]",
+      },
+    },
+    {
+      number: "03",
+      title: "Financing",
+      body: "Together, our team has more than 80 years in new-home construction, and good working relationships with lenders who have proven reliable and professional. We will give you a list of preferred lenders and ask you to talk with them about construction loans and getting a pre-approval, so you can move forward with the build.",
+      cta: "Talk with our team",
+      href: "/contact/",
+      photo: {
+        src: "/images/process/financing.jpg",
+        alt: "A handshake outside a newly built home",
+        width: 1024,
+        height: 500,
+        objectPosition: "object-center",
+      },
+    },
+    {
+      number: "04",
+      title: "Building Your Home",
+      body: "At this stage your part is done, and it is time to watch it become a reality. We will contact you and set up meetings throughout construction to keep you updated and informed.",
+      photo: {
+        src: "/images/process/building.jpg",
+        alt: "A Pine Hill Building Co. home under construction, with soil in the foreground and a clear sky",
+        width: 1800,
+        height: 2400,
+        objectPosition: "object-[center_58%]",
+      },
+    },
+    {
+      number: "05",
+      title: "Building Relationships",
+      body: "Once you become a Pine Hill Building Co. homeowner, you are considered family. We stand behind our homes with a 1-year home warranty.",
+      cta: "Talk with our team",
+      href: "/contact/",
+      photo: {
+        src: "/images/process/relationships.jpg",
+        alt: "A couple holding hands in front of their new home",
+        width: 1024,
+        height: 682,
+        objectPosition: "object-center",
+      },
+    },
+  ],
+};
+
 export function formatPrice(price: number) {
   return price.toLocaleString("en-US", {
     style: "currency",

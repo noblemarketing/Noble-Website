@@ -10,6 +10,7 @@ const explore = [
 
 const learnMore = [
   { href: "/about/", label: "About Us" },
+  { href: "/our-process/", label: "Our Process" },
   { href: "/gallery/", label: "Gallery" },
   { href: "/gallery/personal-choices/", label: "Personal Choices" },
 ];

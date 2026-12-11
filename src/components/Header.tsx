@@ -57,7 +57,10 @@ const aboutNav: NavItem = {
   id: "about",
   label: "About Us",
   href: "/about/",
-  items: [{ href: "/the-difference/", label: "The Difference" }],
+  items: [
+    { href: "/the-difference/", label: "The Difference" },
+    { href: "/our-process/", label: "Our Process" },
+  ],
 };
 
 const galleryNav: NavItem = { type: "link", href: "/gallery/", label: "Gallery" };
@@ -254,6 +257,7 @@ export function Header() {
   const isPersonalChoices =
     pathname === "/gallery/personal-choices" || pathname === "/gallery/personal-choices/";
   const isDifferenceIndex = pathname === "/the-difference" || pathname === "/the-difference/";
+  const isProcessIndex = pathname === "/our-process" || pathname === "/our-process/";
   const overHero =
     (isHome ||
       isDesignsIndex ||
@@ -264,7 +268,8 @@ export function Header() {
       isLandIndex ||
       isGalleryIndex ||
       isPersonalChoices ||
-      isDifferenceIndex) &&
+      isDifferenceIndex ||
+      isProcessIndex) &&
     !scrolled &&
     !menuOpen;
   const compact = scrolled || menuOpen;
@@ -323,7 +328,8 @@ export function Header() {
       !isLandIndex &&
       !isGalleryIndex &&
       !isPersonalChoices &&
-      !isDifferenceIndex ? (
+      !isDifferenceIndex &&
+      !isProcessIndex ? (
         <div
           className={`h-[var(--nav-height-compact)] ${compact ? "" : "lg:h-[var(--nav-height-desktop)]"}`}
           aria-hidden

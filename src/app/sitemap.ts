@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/", 1),
     entry("/about/"),
     entry("/the-difference/"),
+    entry("/our-process/"),
     entry("/available-homes/"),
     entry("/sold-homes/"),
     ...homes.map((home) => entry(`/available-homes/${home.slug}/`)),
