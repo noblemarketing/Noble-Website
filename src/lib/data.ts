@@ -1130,18 +1130,6 @@ export const differencePage = {
     width: 1024,
     height: 683,
   },
-  teamEyebrow: "Our team",
-  teamTitle: "A small team with a long memory",
-  teamBody: [
-    "Pine Hill Building Co. is a small team of builders and sales people in Lititz. Together they have more than 80 years in new-home construction. That is not a corporate roster. It is the same people you will meet, call, and see on the job.",
-    "In that time we have learned the construction process, and we have learned the people who will live in these homes. We build across Central PA, in Lancaster, Lebanon, and Cumberland County, and the work stays personal from the first conversation through the day we hand you the keys.",
-  ],
-  teamPhoto: {
-    src: "/images/about/who-we-are-team.jpg",
-    alt: "The Pine Hill Building Co. team standing in front of a home they built",
-    width: 1022,
-    height: 610,
-  },
   standardEyebrow: "The standard",
   standardTitle: "More than basic",
   standardBody:
