@@ -854,8 +854,8 @@ export const heroPhoto = {
 };
 
 export const heroVideo = {
-  src: "/videos/hero.mp4?v=4",
-  poster: "/images/homepage/hero-poster.jpg?v=4",
+  src: "/videos/hero.mp4?v=5",
+  poster: "/images/homepage/hero-poster.jpg?v=5",
   alt: "Pine Hill Building Co. homes at dusk, then kitchens, living rooms, and baths",
 };
 
