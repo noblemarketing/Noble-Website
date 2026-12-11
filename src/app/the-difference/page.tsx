@@ -118,32 +118,6 @@ export default function DifferencePage() {
         </div>
       </section>
 
-      <section className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div className="flex min-w-0 flex-col justify-center bg-linen px-6 py-14 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
-          <p className="eyebrow text-gold">{page.familyEyebrow}</p>
-          <h2 className="mt-3 max-w-xl font-serif text-3xl leading-snug text-primary sm:text-4xl lg:text-[2.5rem]">
-            {page.familyTitle}
-          </h2>
-          <div className="mt-8 max-w-xl space-y-5 text-lg leading-relaxed text-foreground-muted">
-            {page.familyBody.map((paragraph) => (
-              <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-            ))}
-          </div>
-          <ButtonLink href={page.familyHref} className="mt-8 self-start">
-            {page.familyCta}
-          </ButtonLink>
-        </div>
-        <div className="relative min-w-0 aspect-[5/3] w-full lg:aspect-auto lg:min-h-full">
-          <Image
-            src={page.familyPhoto.src}
-            alt={page.familyPhoto.alt}
-            fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover object-[center_40%]"
-          />
-        </div>
-      </section>
-
       <section className="bg-background px-4 py-16 sm:px-6 sm:py-24">
         <div className="mx-auto max-w-5xl text-center">
           <p className="eyebrow text-gold">{page.awardsEyebrow}</p>
