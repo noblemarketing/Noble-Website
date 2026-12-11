@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { AwardsBand } from "@/components/AwardsBand";
+import { AwardsSection } from "@/components/AwardsBand";
 import { ButtonLink } from "@/components/Button";
 import { ContactForm } from "@/components/ContactForm";
 import { Testimonials } from "@/components/Testimonials";
@@ -94,14 +94,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="bg-background px-4 py-16 sm:px-6 sm:py-24">
-        <div className="mx-auto max-w-5xl text-center">
-          <p className="eyebrow text-gold">{page.awardsEyebrow}</p>
-          <h2 className="mt-3 font-serif text-3xl text-primary sm:text-4xl lg:text-[2.5rem]">{page.awardsTitle}</h2>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-foreground-muted">{page.awardsBody}</p>
-          <AwardsBand size="featured" />
-        </div>
-      </section>
+      <AwardsSection eyebrow={page.awardsEyebrow} title={page.awardsTitle} body={page.awardsBody} />
 
       <Testimonials reviews={reviews} />
     </>

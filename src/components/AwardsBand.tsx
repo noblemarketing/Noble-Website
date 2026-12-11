@@ -1,4 +1,39 @@
+import Image from "next/image";
 import { awards } from "@/lib/data";
+
+const awardsBackdrop = {
+  src: "/images/difference/awards-bg.jpg",
+  alt: "The Davidson Parade Home by Pine Hill Building Co.",
+};
+
+export function AwardsSection({
+  eyebrow,
+  title,
+  body,
+}: {
+  eyebrow: string;
+  title: string;
+  body: string;
+}) {
+  return (
+    <section className="relative overflow-hidden bg-background px-4 py-16 sm:px-6 sm:py-24">
+      <Image
+        src={awardsBackdrop.src}
+        alt=""
+        fill
+        sizes="100vw"
+        aria-hidden
+        className="object-cover object-[center_70%] opacity-[0.12]"
+      />
+      <div className="relative z-10 mx-auto max-w-5xl text-center">
+        <p className="eyebrow text-gold">{eyebrow}</p>
+        <h2 className="mt-3 font-serif text-3xl text-primary sm:text-4xl lg:text-[2.5rem]">{title}</h2>
+        <p className="mx-auto mt-5 max-w-xl text-lg text-foreground-muted">{body}</p>
+        <AwardsBand size="featured" />
+      </div>
+    </section>
+  );
+}
 
 export function AwardsBand({
   size = "compact",
