@@ -17,6 +17,7 @@ function pathWithoutSlash(pathname: string) {
 export function FindHomeBand() {
   const pathname = usePathname();
   const path = pathWithoutSlash(pathname);
+  if (path === "/contact") return null;
   const isNewHomes = path === "/available-homes" || path.startsWith("/available-homes/");
   const isHomeDesigns = path === "/home-designs" || path.startsWith("/home-designs/");
   const useBuildPhoto =

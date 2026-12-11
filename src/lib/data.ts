@@ -980,6 +980,37 @@ export const personalChoicesPage = {
   attribution: "Robin Reiman — homeowner",
 };
 
+export const contactPage = {
+  eyebrow: "Contact Us",
+  title: "Let's talk about your home",
+  lede: "Call, email, or send a note. We'll help you find the right next step.",
+  hero: {
+    src: "/images/homepage/difference-welcome.jpg",
+    alt: "Guests arriving at the evening entry of a Pine Hill Building Co. home",
+    width: 1247,
+    height: 832,
+  },
+  detailsEyebrow: "Get in touch",
+  detailsTitle: "We're here when you're ready",
+  detailsBody:
+    "Whether you're looking at an available home, a plan, or land you already own, the team at Pine Hill Building Co. would like to hear from you.",
+  formTitle: "Send a note",
+  teamEyebrow: "Our team",
+  teamTitle: "The faces behind your home",
+  teamBody: "When you build with Pine Hill Building Co., you become family.",
+  teamCta: "Meet the Team",
+  teamHref: "/about/",
+  teamPhoto: {
+    src: "/images/about/who-we-are-team.jpg",
+    alt: "The Pine Hill Building Co. team standing in front of a home they built",
+    width: 1022,
+    height: 610,
+  },
+  awardsEyebrow: "Recognition",
+  awardsTitle: "Award-winning homes",
+  awardsBody: "Parade of Homes and Fulton Bank honors for homes built across Central PA.",
+};
+
 export const findHomeBand = {
   headline: "Ready to build your dream home?",
   newHomesHeadline: "Found one you like?",
