@@ -3,7 +3,6 @@ import Link from "next/link";
 import { AwardsBand } from "@/components/AwardsBand";
 import { ButtonLink } from "@/components/Button";
 import { HeroVideo } from "@/components/HeroVideo";
-import { HomeSplash } from "@/components/HomeSplash";
 import { InspirationGallery } from "@/components/InspirationGallery";
 import { PlanWatermark } from "@/components/PlanWatermark";
 import { InstagramFeed } from "@/components/InstagramFeed";
@@ -43,7 +42,6 @@ export default function HomePage() {
 
   return (
     <>
-      <HomeSplash />
       <section className="on-dark relative h-dvh w-full overflow-hidden text-on-dark">
         <HeroVideo src={heroVideo.src} poster={heroVideo.poster} label={heroVideo.alt} />
         <div className="relative z-10 mx-auto flex h-full max-w-4xl flex-col items-center justify-center px-4 py-20 text-center sm:px-6">

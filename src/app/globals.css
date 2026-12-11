@@ -53,68 +53,6 @@ html {
   }
 }
 
-html.phbc-splash-pending::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 199;
-  background: var(--color-walnut);
-}
-
-.splash-stroke {
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: square;
-  stroke-linejoin: miter;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation-name: splash-draw;
-  animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1);
-  animation-fill-mode: forwards;
-}
-
-.splash-shade {
-  fill: currentColor;
-  stroke: none;
-  clip-path: inset(0 0 100% 0);
-  animation: splash-shade 0.28s ease 0.72s forwards;
-}
-
-.splash-fade {
-  animation: splash-out 0.7s ease forwards;
-}
-
-@keyframes splash-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes splash-shade {
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes splash-out {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .splash-stroke {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
-
-  .splash-shade {
-    animation: none;
-    clip-path: none;
-  }
-}
-
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);
