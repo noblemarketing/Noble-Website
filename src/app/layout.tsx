@@ -7,7 +7,6 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { HomeAndConstructionBusinessJsonLd } from "@/components/JsonLd";
 import { site } from "@/lib/site";
-import { SPLASH_STORAGE_KEY } from "@/lib/splash";
 import "./globals.css";
 
 const nunito = Nunito_Sans({
@@ -61,11 +60,6 @@ export default function RootLayout({
     >
       <head>
         <HomeAndConstructionBusinessJsonLd />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{if(window.self===window.top&&location.pathname==="/"&&!sessionStorage.getItem("${SPLASH_STORAGE_KEY}"))document.documentElement.classList.add("phbc-splash-pending")}catch(e){}`,
-          }}
-        />
       </head>
       <body className="flex min-h-screen flex-col overflow-x-clip bg-background font-sans text-foreground antialiased">
         <a href="#main-content" className="skip-link">
