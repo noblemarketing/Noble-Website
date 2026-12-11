@@ -9,6 +9,7 @@ import {
   lookbookPages,
 } from "@/lib/lookbook";
 import type { FlipBookHandle } from "./LookbookFlip";
+import { ButtonLink } from "./Button";
 
 const LookbookFlip = dynamic(() => import("./LookbookFlip").then((mod) => mod.LookbookFlip), {
   ssr: false,
@@ -278,6 +279,16 @@ export function Lookbook() {
             >
               <FullscreenIcon exit={fullscreen} />
             </button>
+          </div>
+
+          <div className="mt-8 flex justify-center sm:mt-10">
+            <ButtonLink
+              href="/lookbook/pine-hill-personal-choices-catalog.pdf"
+              download="Pine-Hill-Building-Co-Personal-Choices-Catalog.pdf"
+              external
+            >
+              Download the Catalog
+            </ButtonLink>
           </div>
         </div>
       </div>
