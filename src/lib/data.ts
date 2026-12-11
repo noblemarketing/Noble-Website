@@ -1126,15 +1126,15 @@ export const differencePage = {
   standardTitle: "More than basic",
   standardBody:
     "We could have gone with the status quo and offered a base home at a base price. We believe it is time to build a home that includes more than “basic”, so you move into a place that already feels finished.",
-  standardPhoto: {
-    src: "/images/gallery/hero.jpg",
-    alt: "Kitchen island opening to living space in a Pine Hill Building Co. home",
-    width: 1024,
-    height: 550,
-  },
   inclusions: [
     {
       title: "Exterior and entry",
+      photo: {
+        src: "/images/difference/entry.jpg",
+        alt: "Covered front entry of a Pine Hill Building Co. home",
+        width: 1024,
+        height: 679,
+      },
       items: [
         "Styled elevations with current lines",
         "8-foot, two-panel fiberglass front door, painted in your color, with a satin nickel handle set",
@@ -1143,6 +1143,12 @@ export const differencePage = {
     },
     {
       title: "Light and space",
+      photo: {
+        src: "/images/difference/foyer.jpg",
+        alt: "Foyer opening toward sliding patio doors and high ceilings in a Pine Hill Building Co. home",
+        width: 1024,
+        height: 683,
+      },
       items: [
         "9-foot first-floor ceilings in every home",
         "8-foot Superior Wall basements, ready for future living space",
@@ -1152,6 +1158,12 @@ export const differencePage = {
     },
     {
       title: "Kitchen and floors",
+      photo: {
+        src: "/images/gallery/hero.jpg",
+        alt: "Kitchen island opening to living space in a Pine Hill Building Co. home",
+        width: 1024,
+        height: 550,
+      },
       items: [
         "Flooring allowances generous enough for hardwood or luxury vinyl plank in the foyer, kitchen, and dining",
         "Cabinets with soft-close dovetail drawers",

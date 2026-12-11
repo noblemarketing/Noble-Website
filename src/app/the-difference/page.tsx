@@ -54,44 +54,42 @@ export default function DifferencePage() {
         </div>
       </section>
 
-      <section className="bg-linen">
-        <div className="relative aspect-[16/8] min-h-[16rem] w-full sm:min-h-[22rem] lg:min-h-[28rem]">
-          <Image
-            src={page.standardPhoto.src}
-            alt={page.standardPhoto.alt}
-            fill
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-        </div>
-        <div className="px-4 py-16 sm:px-6 sm:py-24">
-          <div className="mx-auto max-w-7xl">
-            <div className="flex gap-5 sm:gap-6">
-              <span className="w-px shrink-0 self-stretch bg-gold" aria-hidden />
-              <div className="min-w-0 flex-1">
-                <p className="eyebrow text-gold">{page.standardEyebrow}</p>
-                <h2 className="mt-3 font-serif text-3xl text-primary sm:text-4xl lg:text-[2.75rem]">
-                  {page.standardTitle}
-                </h2>
-                <p className="mt-5 max-w-2xl text-lg leading-relaxed text-foreground-muted">{page.standardBody}</p>
-                <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-                  {page.inclusions.map((group) => (
-                    <div key={group.title} className="min-w-0">
-                      <h3 className="font-serif text-2xl text-primary">{group.title}</h3>
-                      <ul className="mt-4 space-y-3">
-                        {group.items.map((item) => (
-                          <li
-                            key={item}
-                            className="flex gap-3 text-sm leading-relaxed text-foreground-muted sm:text-base"
-                          >
-                            <span className="mt-[0.7em] h-px w-3.5 shrink-0 bg-gold" aria-hidden />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
+      <section className="bg-linen px-4 py-16 sm:px-6 sm:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="flex gap-5 sm:gap-6">
+            <span className="w-px shrink-0 self-stretch bg-gold" aria-hidden />
+            <div className="min-w-0 flex-1">
+              <p className="eyebrow text-gold">{page.standardEyebrow}</p>
+              <h2 className="mt-3 font-serif text-3xl text-primary sm:text-4xl lg:text-[2.75rem]">
+                {page.standardTitle}
+              </h2>
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-foreground-muted">{page.standardBody}</p>
+              <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+                {page.inclusions.map((group) => (
+                  <div key={group.title} className="min-w-0">
+                    <div className="relative aspect-[3/2] w-full overflow-hidden">
+                      <Image
+                        src={group.photo.src}
+                        alt={group.photo.alt}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover object-center"
+                      />
                     </div>
-                  ))}
-                </div>
+                    <h3 className="mt-5 font-serif text-2xl text-primary">{group.title}</h3>
+                    <ul className="mt-4 space-y-3">
+                      {group.items.map((item) => (
+                        <li
+                          key={item}
+                          className="flex gap-3 text-sm leading-relaxed text-foreground-muted sm:text-base"
+                        >
+                          <span className="mt-[0.7em] h-px w-3.5 shrink-0 bg-gold" aria-hidden />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
