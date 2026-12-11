@@ -1098,7 +1098,99 @@ export const landPage = {
 export const landCopy = landPage.body[0];
 
 export const differenceCopy =
-  "We believe it is time to build a home that includes more than “basic”. We feel it is important to move into a home that has hardwood floors, granite countertops, garage door openers, stainless steel appliances and more!";
+  "We believe it is time to build a home that includes more than “basic”. We feel it is important to move into a home that has hardwood floors, granite countertops, garage door openers, stainless steel appliances and more.";
+
+export const differencePage = {
+  eyebrow: "Why Pine Hill Building Co.",
+  title: "The PHBC Difference",
+  lede: "A hometown team, a finished standard, and room to make it yours.",
+  hero: {
+    src: "/images/new-homes/hero.jpg",
+    alt: "Finished Pine Hill Building Co. home with a covered porch and landscaped front yard",
+    width: 5683,
+    height: 3789,
+  },
+  teamEyebrow: "Our team",
+  teamTitle: "A small team with a long memory",
+  teamBody: [
+    "Pine Hill Building Co. is a small team of builders and sales people in Lititz. Together they have more than 80 years in new-home construction. That is not a corporate roster. It is the same people you will meet, call, and see on the job.",
+    "In that time we have learned the construction process, and we have learned the people who will live in these homes. We build across Central PA, in Lancaster, Lebanon, and Cumberland County, and the work stays personal from the first conversation through the day we hand you the keys.",
+  ],
+  teamPhoto: {
+    src: "/images/about/who-we-are-team.jpg",
+    alt: "The Pine Hill Building Co. team standing in front of a home they built",
+    width: 1022,
+    height: 610,
+  },
+  standardEyebrow: "The standard",
+  standardTitle: "More than basic",
+  standardBody:
+    "We could have gone with the status quo and offered a base home at a base price. We believe it is time to build a home that includes more than “basic”, so you move into a place that already feels finished.",
+  inclusions: [
+    {
+      title: "Exterior and entry",
+      photo: {
+        src: "/images/difference/entry.jpg",
+        alt: "Covered front entry of a Pine Hill Building Co. home",
+        width: 1024,
+        height: 679,
+      },
+      items: [
+        "Styled elevations with current lines",
+        "8-foot, two-panel fiberglass front door, painted in your color, with a satin nickel handle set",
+        "Garage door openers",
+      ],
+    },
+    {
+      title: "Light and space",
+      photo: {
+        src: "/images/difference/foyer.jpg",
+        alt: "Foyer opening toward sliding patio doors and high ceilings in a Pine Hill Building Co. home",
+        width: 1024,
+        height: 683,
+      },
+      items: [
+        "9-foot first-floor ceilings in every home",
+        "8-foot Superior Wall basements, ready for future living space",
+        "9-foot sliding patio door at the kitchen and dining, for as much natural light as possible, where the plan allows",
+        "Railing on the main stair",
+      ],
+    },
+    {
+      title: "Kitchen and floors",
+      photo: {
+        src: "/images/gallery/hero.jpg",
+        alt: "Kitchen island opening to living space in a Pine Hill Building Co. home",
+        width: 1024,
+        height: 550,
+      },
+      items: [
+        "Flooring allowances generous enough for hardwood or luxury vinyl plank in the foyer, kitchen, and dining",
+        "Cabinets with soft-close dovetail drawers",
+        "Granite countertops",
+        "Stainless steel appliances",
+        "Stainless double-bowl sink and pull-down faucet",
+        "Garbage disposal",
+        "Water line to the refrigerator",
+      ],
+    },
+  ],
+  choicesEyebrow: "Personal Choices",
+  choicesTitle: "Then make it yours",
+  choicesBody:
+    "Most of what you want is already in the home. What you are still dreaming of, Nicole and the team walk through with you: cabinets, counters, flooring, tile, and fixtures. If something is not on the list, ask. We will do our best to fit it within your budget.",
+  choicesCta: "View Personal Choices",
+  choicesHref: "/gallery/personal-choices/",
+  choicesPhoto: {
+    src: "/images/homepage/pine-hill-living.jpg?v=2",
+    alt: "Living room with arched bookcases, fireplace, and timber beams in a Pine Hill Building Co. home",
+    width: 5808,
+    height: 3872,
+  },
+  awardsEyebrow: "Recognition",
+  awardsTitle: "Award-winning homes",
+  awardsBody: "Parade of Homes and Fulton Bank honors for homes built across Central PA.",
+};
 
 export function formatPrice(price: number) {
   return price.toLocaleString("en-US", {
