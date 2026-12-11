@@ -81,7 +81,7 @@ function NavMonogram({ overHero }: { overHero: boolean }) {
   return (
     <svg
       viewBox={splashLogoViewBox}
-      className={`h-10 w-10 lg:hidden group-data-[compact=true]/header:lg:block ${
+      className={`h-10 w-10 sm:h-14 sm:w-14 lg:h-16 lg:w-16 lg:hidden group-data-[compact=true]/header:lg:block ${
         overHero ? "text-on-dark" : "text-foreground"
       }`}
       role="img"
