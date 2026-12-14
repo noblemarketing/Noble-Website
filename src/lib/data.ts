@@ -1014,6 +1014,8 @@ export const contactPage = {
 export const findHomeBand = {
   headline: "Ready to build your dream home?",
   newHomesHeadline: "Found one you like?",
+  newHomesBody:
+    "Let's talk it through. We'll walk you through this home, the homesite, and what comes next.",
   homeDesignsHeadline: "Found a plan you keep coming back to?",
   body: "Not sure which one fits? Let's talk it through. Sometimes the right plan is two of them, combined.",
   cta: "Talk to Our Team",
