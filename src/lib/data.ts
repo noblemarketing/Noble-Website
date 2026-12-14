@@ -266,10 +266,10 @@ export const homes: Home[] = [
     communitySlug: "jamesfield",
     openHouse: "Open house Saturday & Sunday 12–4pm",
     photo: {
-      src: img("2026/01/011-Vincent-Morgan-RE-Media_1225-Hunsicker-Rd-011-1024x683.jpg"),
+      src: "/images/homes/401-jamesfield-dr/exterior.jpg",
       alt: "The Charleston II by Pine Hill Building Co. at 401 Jamesfield Drive, Lititz, PA",
-      width: 1024,
-      height: 683,
+      width: 1536,
+      height: 1023,
     },
   },
   {
