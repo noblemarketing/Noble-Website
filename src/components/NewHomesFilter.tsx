@@ -1,17 +1,15 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   type Home,
   communities,
   formatPrice,
   garageCars,
-  homeHoverPhoto,
   homeLayoutFeatures,
 } from "@/lib/data";
-import { StatusBadge } from "./StatusBadge";
+import { HomeCardPhoto } from "./HomeCardPhoto";
 
 type FilterId =
   | "first-floor-bedroom"
@@ -139,7 +137,6 @@ export function NewHomesFilter({
   const [selected, setSelected] = useState<Set<FilterId>>(
     () => new Set(initialCommunity ? [`community:${initialCommunity}` as FilterId] : []),
   );
-  const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   const panelId = useId();
 
   const filtered = useMemo(
@@ -262,36 +259,13 @@ export function NewHomesFilter({
         ) : null}
 
       <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((home) => {
-          const hover = homeHoverPhoto(home);
-          const showHover = Boolean(hover && hoveredSlug === home.slug);
-          return (
+        {filtered.map((home) => (
           <Link
             key={home.slug}
             href={`/available-homes/${home.slug}/`}
             className="group block border border-border"
-            onMouseEnter={() => setHoveredSlug(home.slug)}
-            onMouseLeave={() => setHoveredSlug(null)}
           >
-            <div className="relative aspect-[4/3] overflow-hidden">
-              <Image
-                src={home.photo.src}
-                alt={home.photo.alt}
-                fill
-                className={`object-cover transition-opacity duration-500 ${showHover ? "opacity-0" : "opacity-100"}`}
-                sizes="33vw"
-              />
-              {hover ? (
-                <Image
-                  src={hover.src}
-                  alt={hover.alt}
-                  fill
-                  className={`object-cover transition-opacity duration-500 ${showHover ? "opacity-100" : "opacity-0"}`}
-                  sizes="33vw"
-                />
-              ) : null}
-              <StatusBadge status={home.status} />
-            </div>
+            <HomeCardPhoto home={home} sizes="33vw" />
             <div className="p-4">
               <h2 className="font-serif text-2xl">{home.address}</h2>
               <p className="text-sm text-foreground-muted">
@@ -304,8 +278,7 @@ export function NewHomesFilter({
               </p>
             </div>
           </Link>
-          );
-        })}
+        ))}
       </div>
       {filtered.length === 0 ? (
         <p className="mt-8 text-foreground-muted">No homes match these filters. Try clearing one or two.</p>

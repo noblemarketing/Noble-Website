@@ -7,7 +7,7 @@ import { InspirationGallery } from "@/components/InspirationGallery";
 import { PlanWatermark } from "@/components/PlanWatermark";
 import { InstagramFeed } from "@/components/InstagramFeed";
 import { Testimonials } from "@/components/Testimonials";
-import { StatusBadge } from "@/components/StatusBadge";
+import { HomeCardPhoto } from "@/components/HomeCardPhoto";
 import {
   aboutBandCopy,
   aboutBandPhoto,
@@ -147,16 +147,7 @@ export default function HomePage() {
                 href={`/available-homes/${home.slug}/`}
                 className="group draw-underline-host block overflow-hidden border border-border bg-background"
               >
-                <div className="relative aspect-[4/3]">
-                  <Image
-                    src={home.photo.src}
-                    alt={home.photo.alt}
-                    fill
-                    sizes="(max-width: 1024px) 50vw, 33vw"
-                    className="object-cover"
-                  />
-                  <StatusBadge status={home.status} />
-                </div>
+                <HomeCardPhoto home={home} sizes="(max-width: 1024px) 50vw, 33vw" />
                 <div className="p-4">
                   <p className="font-serif text-xl text-primary">{home.address}</p>
                   <p className="text-sm text-foreground-muted">
