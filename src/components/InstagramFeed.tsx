@@ -20,21 +20,27 @@ export function InstagramFeed() {
     <section className="on-dark bg-walnut text-on-dark" aria-labelledby="instagram-feed-heading">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <div className="flex flex-col gap-10 lg:grid lg:grid-cols-[minmax(16rem,0.34fr)_1fr] lg:items-start lg:gap-14 xl:gap-20">
-          <div className="flex flex-col items-center gap-4 text-center sm:gap-5">
+          <div className="flex flex-col items-center gap-5 text-center sm:gap-6">
             <Image
               src="/images/logos/ph-stamp-light.png"
               alt="Pine Hill Building Co. stamp: Integrity. Pride. Passion."
               width={511}
               height={505}
-              className="h-28 w-28 object-contain sm:h-36 sm:w-36 lg:h-[3.3rem] lg:w-[3.3rem]"
+              className="h-36 w-36 object-contain sm:h-44 sm:w-44 lg:h-32 lg:w-32"
             />
             <h2
               id="instagram-feed-heading"
-              className="max-w-xs font-serif text-xl leading-snug text-on-dark sm:max-w-sm sm:text-2xl lg:text-[1.35rem]"
+              className="max-w-sm font-serif text-2xl leading-snug text-on-dark sm:max-w-md sm:text-3xl lg:text-[1.85rem]"
             >
               Follow us on Instagram at <span className="whitespace-nowrap">{site.shortName}</span>
             </h2>
-            <ButtonLink href={site.instagram} external target="_blank" rel="noreferrer">
+            <ButtonLink
+              href={site.instagram}
+              external
+              target="_blank"
+              rel="noreferrer"
+              className="!min-h-12 !px-8 !text-base sm:!min-h-[3.35rem] sm:!px-10 sm:!text-[1.05rem]"
+            >
               Follow
             </ButtonLink>
           </div>
