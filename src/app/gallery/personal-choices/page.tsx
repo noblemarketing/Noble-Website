@@ -12,7 +12,6 @@ export const metadata: Metadata = {
 export default function PersonalChoicesPage() {
   const page = personalChoicesPage;
   const headline = page.headline.replace(/^\[placeholder\]\s*/, "");
-  const body = page.body.replace(/^\[placeholder\]\s*/, "");
 
   return (
     <div className="bg-background">
@@ -32,7 +31,6 @@ export default function PersonalChoicesPage() {
             Choices
           </h1>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-on-dark/90 sm:mt-5 sm:text-base lg:text-lg">{headline}</p>
-          <p className="mt-4 max-w-xl text-base text-on-dark/80">{body}</p>
         </div>
       </section>
 

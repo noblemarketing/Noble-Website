@@ -944,7 +944,6 @@ export const personalChoicesPage = {
     height: 1536,
   },
   headline: "[placeholder] The details that make it yours.",
-  body: "[placeholder] This page is for Pine Hill Building Co. homeowners choosing finishes — cabinets, counters, flooring, tile, and fixtures — with Nicole and the team.",
   cta: "Talk with Nicole",
   href: "/contact/",
   bandPhoto: {
