@@ -236,7 +236,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Testimonials reviews={reviews} />
+      <Testimonials reviews={reviews} size="page" />
 
       <section className="on-dark bg-evergreen text-on-dark">
         <div className="grid lg:grid-cols-2">

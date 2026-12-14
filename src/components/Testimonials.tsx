@@ -51,7 +51,13 @@ function Arrow({ dir }: { dir: "left" | "right" }) {
   );
 }
 
-export function Testimonials({ reviews }: { reviews: Review[] }) {
+export function Testimonials({
+  reviews,
+  size = "default",
+}: {
+  reviews: Review[];
+  size?: "default" | "page";
+}) {
   const [index, setIndex] = useState(0);
   const [shown, setShown] = useState(true);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -78,12 +84,22 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
   const next = () => go((index + 1) % reviews.length);
 
   return (
-    <section className="relative overflow-hidden bg-linen px-4 pb-16 pt-[5.5rem] sm:px-8 sm:py-[5rem] lg:py-[5.625rem]">
+    <section
+      className={
+        size === "page"
+          ? "relative min-h-[36rem] overflow-hidden bg-linen px-4 py-20 sm:px-8 sm:py-24 lg:py-28"
+          : "relative overflow-hidden bg-linen px-4 pb-16 pt-[5.5rem] sm:px-8 sm:py-[5rem] lg:py-[5.625rem]"
+      }
+    >
       <PlanWatermark
         src="/images/about/office-sketch.png"
         size="section"
         align="center"
-        className="left-1/2 top-[58%] h-[16.5rem] w-[175%] -translate-x-1/2 -translate-y-1/2 sm:top-1/2 sm:h-[28rem] sm:w-[min(90rem,100%)] lg:h-[32rem]"
+        className={
+          size === "page"
+            ? "left-1/2 top-1/2 h-[22rem] w-[175%] -translate-x-1/2 -translate-y-1/2 sm:h-[32rem] sm:w-[min(90rem,100%)] lg:h-[36rem]"
+            : "left-1/2 top-[58%] h-[16.5rem] w-[175%] -translate-x-1/2 -translate-y-1/2 sm:top-1/2 sm:h-[28rem] sm:w-[min(90rem,100%)] lg:h-[32rem]"
+        }
         imageClassName="origin-center !opacity-[0.2] sm:!opacity-15"
       />
       <div className="relative z-10 mx-auto max-w-[60rem] text-center">
