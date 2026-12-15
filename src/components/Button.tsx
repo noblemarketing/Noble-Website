@@ -1,12 +1,13 @@
 import Link from "next/link";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "secondaryOnDark";
+type Variant = "primary" | "secondary" | "secondaryOnDark" | "walnut";
 
 const variantClass: Record<Variant, string> = {
   primary: "btn btn-primary inline-flex",
   secondary: "btn btn-secondary inline-flex",
   secondaryOnDark: "btn btn-secondary-on-dark inline-flex",
+  walnut: "btn btn-walnut inline-flex",
 };
 
 export function Button({

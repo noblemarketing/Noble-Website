@@ -172,6 +172,18 @@ body {
   color: var(--color-walnut);
 }
 
+.btn-walnut {
+  background-color: var(--color-walnut);
+  border-color: var(--color-walnut);
+  color: var(--color-linen);
+}
+
+.btn-walnut:hover {
+  background-color: var(--color-walnut);
+  border-color: var(--color-walnut);
+  color: var(--color-gold);
+}
+
 .link {
   color: var(--color-evergreen);
   text-decoration: underline;
