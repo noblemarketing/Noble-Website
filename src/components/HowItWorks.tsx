@@ -38,14 +38,16 @@ export function HowItWorks() {
         <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => (
             <li key={step.number} className="flex flex-col items-start">
-              <StepIcon
-                src={icons[index]}
-                label={`${step.title} icon for the Pine Hill Building Co. home building process`}
-              />
-              <p className="mt-5 font-serif text-xl text-primary sm:text-2xl">
-                <span className="text-gold">{step.number} — </span>
-                {step.title}
-              </p>
+              <div className="flex items-center gap-4 sm:block">
+                <StepIcon
+                  src={icons[index]}
+                  label={`${step.title} icon for the Pine Hill Building Co. home building process`}
+                />
+                <p className="font-serif text-xl text-primary sm:mt-5 sm:text-2xl">
+                  <span className="text-gold">{step.number} — </span>
+                  {step.title}
+                </p>
+              </div>
               <p className="mt-3 text-foreground-muted">{step.body}</p>
             </li>
           ))}
