@@ -12,8 +12,10 @@ import {
   aboutBandCopy,
   aboutBandPhoto,
   aboutPage,
+  designBySlug,
   differenceCopy,
   differencePhoto,
+  featuredDesigns,
   formatPrice,
   heroVideo,
   introCopy,
@@ -41,6 +43,7 @@ function MarkedCopy({ text, as: Tag = "p", className }: { text: string; as?: "p"
 
 export default async function HomePage() {
   const homes = await getAvailableHomes(3);
+  const designs = featuredDesigns();
 
   return (
     <>
@@ -145,7 +148,9 @@ export default async function HomePage() {
             Find move-in-ready options throughout Central Pennsylvania.
           </p>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {homes.map((home) => (
+            {homes.map((home) => {
+              const design = designBySlug(home.designSlug);
+              return (
               <Link
                 key={home.slug}
                 href={`/available-homes/${home.slug}/`}
@@ -153,7 +158,12 @@ export default async function HomePage() {
               >
                 <HomeCardPhoto home={home} sizes="(max-width: 1024px) 50vw, 33vw" />
                 <div className="p-4">
-                  <p className="font-serif text-xl text-primary">{home.address}</p>
+                  {design ? (
+                    <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-gold">
+                      The {design.name}
+                    </p>
+                  ) : null}
+                  <p className={`${design ? "mt-1" : ""} font-serif text-xl text-primary`}>{home.address}</p>
                   <p className="text-sm text-foreground-muted">
                     {home.city}, {home.state}
                   </p>
@@ -166,10 +176,55 @@ export default async function HomePage() {
                   </span>
                 </div>
               </Link>
-            ))}
+            );
+            })}
           </div>
           <div className="mt-12 flex justify-center">
             <ButtonLink href="/available-homes/">See All Available Homes</ButtonLink>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-linen py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="text-center eyebrow text-gold">Start with a plan</p>
+          <h2 className="mt-3 text-center font-serif text-3xl text-primary sm:text-5xl">
+            Home Designs
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-foreground-muted">
+            Browse the Pine Hill Building Co. plans. We&apos;ll personalize from there.
+          </p>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {designs.map((design) => (
+              <Link
+                key={design.slug}
+                href={`/home-designs/${design.slug}/`}
+                className="group draw-underline-host block overflow-hidden border border-border bg-background"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <Image
+                    src={design.photo.src}
+                    alt={design.photo.alt}
+                    fill
+                    quality={90}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="p-4">
+                  <p className="font-serif text-xl text-primary">The {design.name}</p>
+                  <p className="mt-1 text-sm text-foreground-muted">
+                    {design.beds} beds · {design.baths} baths · {design.sqft.toLocaleString()} sqft
+                  </p>
+                  <span className="mt-3 inline-flex min-h-11 items-center self-start text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-primary">
+                    <span className="draw-underline draw-underline-bar">View Plan</span>
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-12 flex justify-center">
+            <ButtonLink href="/home-designs/">See All Home Designs</ButtonLink>
           </div>
         </div>
       </section>
