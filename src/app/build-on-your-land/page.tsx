@@ -6,7 +6,7 @@ import { landPage } from "@/lib/data";
 export const metadata = { title: "Build On Your Land" };
 
 export default function LandPage() {
-  const { eyebrow, headline, subtitle, hero, body } = landPage;
+  const { eyebrow, headline, hero, body } = landPage;
 
   return (
     <>
@@ -26,7 +26,6 @@ export default function LandPage() {
           <h1 className="mt-5 font-serif text-5xl leading-[1.12] text-on-dark sm:text-5xl lg:text-6xl">
             {headline}
           </h1>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-on-dark/90 sm:mt-5 sm:text-base lg:text-lg">{subtitle}</p>
         </div>
       </section>
 

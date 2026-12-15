@@ -8,7 +8,7 @@ export const metadata = { title: "About Us" };
 export const dynamic = "force-dynamic";
 
 export default function AboutPage() {
-  const { hero, eyebrow, title, lede, body, closer, photo } = aboutPage;
+  const { hero, eyebrow, title, body, closer, photo } = aboutPage;
 
   return (
     <>
@@ -28,7 +28,6 @@ export default function AboutPage() {
           <h1 className="mt-5 font-serif text-5xl leading-[1.12] text-on-dark sm:text-5xl lg:text-6xl">
             {title}
           </h1>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-on-dark/90 sm:mt-5 sm:text-base lg:text-lg">{lede}</p>
         </div>
       </section>
 
