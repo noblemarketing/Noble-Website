@@ -182,7 +182,7 @@ export const communityNavGroups: CommunityNavGroup[] = [...communities]
   )
   .reduce<CommunityNavGroup[]>((groups, community) => {
     const item = {
-      href: `/available-homes/?community=${community.slug}`,
+      href: `/communities/${community.slug}/`,
       label: communityNavLabel(community),
     };
     const last = groups[groups.length - 1];
@@ -308,7 +308,7 @@ export const homes: Home[] = [
     sqft: 3282,
     garage: "2 Car Garage",
     designSlug: "the-ashburn",
-    communitySlug: null,
+    communitySlug: "pinebrooke",
     photo: {
       src: img("2024/02/website-1.jpg"),
       alt: "The Ashburn by Pine Hill Building Co. at 836 Wheatfield Lane, Lebanon, PA",
@@ -349,7 +349,7 @@ export const homes: Home[] = [
     sqft: 3453,
     garage: "2 Car Garage",
     designSlug: "breckenridge",
-    communitySlug: null,
+    communitySlug: "pinebrooke",
     photo: {
       src: img("2024/02/Front-of-home.jpg"),
       alt: "The Breckenridge by Pine Hill Building Co. at 840 Wheatfield Lane, Lebanon, PA",
