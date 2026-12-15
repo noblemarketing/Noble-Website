@@ -370,10 +370,10 @@ export const homes: Home[] = [
     communitySlug: "the-cliffs-at-iron-valley",
     openHouse: "Open house Sunday 1–3pm",
     photo: {
-      src: "/images/homes/407-cannon-way/exterior.jpg",
+      src: "/images/homes/407-cannon-way/aerial.jpg",
       alt: "The Raleigh by Pine Hill Building Co. at 407 Cannon Way, Lebanon, PA",
-      width: 1440,
-      height: 1016,
+      width: 1024,
+      height: 576,
     },
   },
   {
