@@ -47,7 +47,9 @@ export default function HomePage() {
         <div className="relative z-10 mx-auto flex h-full max-w-4xl flex-col items-center justify-center px-4 py-20 text-center sm:px-6">
           <p className="eyebrow text-on-dark">{site.tagline}</p>
           <h1 className="mt-5 max-w-3xl font-serif text-5xl leading-[1.12] text-on-dark sm:text-5xl lg:text-6xl">
-            Come home to something built with care
+            Come home to something
+            <br />
+            <span className="whitespace-nowrap">built with care</span>
           </h1>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <ButtonLink href="/available-homes/">View Available Homes</ButtonLink>
