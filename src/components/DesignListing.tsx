@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Home, HomeDesign } from "@/lib/data";
 import { formatPrice } from "@/lib/data";
-import { designPhotos, type DesignDetails } from "@/lib/designs";
+import { brochureFileName, designPhotos, type DesignDetails } from "@/lib/designs";
 import { site } from "@/lib/site";
 import { ButtonLink } from "./Button";
 import { ListingGallery } from "./ListingGallery";
@@ -67,7 +67,12 @@ export function DesignListing({
                 Call {site.phoneDisplay}
               </ButtonLink>
               {details.planPdf ? (
-                <ButtonLink href={details.planPdf} variant="secondary" external>
+                <ButtonLink
+                  href={details.planPdf}
+                  variant="secondary"
+                  external
+                  download={brochureFileName(design.name)}
+                >
                   Home Brochure
                 </ButtonLink>
               ) : null}
@@ -86,54 +91,48 @@ export function DesignListing({
         </div>
       </section>
 
-      {details.plans?.length ? (
+      {details.plans?.length || details.planPdf ? (
         <section className="bg-white py-16 sm:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="flex items-center gap-6">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6">
               <h2 className="shrink-0 font-serif text-3xl uppercase tracking-[0.18em] text-primary sm:text-4xl">
                 Floor plans
               </h2>
               <span className="h-px min-w-12 flex-1 bg-walnut/25" aria-hidden />
+              {details.planPdf ? (
+                <ButtonLink
+                  href={details.planPdf}
+                  variant="secondary"
+                  className="shrink-0"
+                  external
+                  download={brochureFileName(design.name)}
+                >
+                  Download The {design.name}
+                </ButtonLink>
+              ) : null}
             </div>
-            <div className="mt-12 grid items-start gap-10 sm:grid-cols-2 sm:gap-8">
-              {details.plans.map((plan) => (
-                <figure key={plan.src} className="flex flex-col items-center">
-                  <div className="relative w-full overflow-hidden border border-walnut/10 bg-white shadow-[0_12px_32px_color-mix(in_srgb,var(--color-walnut)_10%,transparent)]">
-                    <Image
-                      src={plan.src}
-                      alt={plan.alt}
-                      width={plan.width}
-                      height={plan.height}
-                      quality={90}
-                      sizes="(max-width: 640px) 100vw, 50vw"
-                      className="mx-auto h-auto w-full object-contain"
-                    />
-                  </div>
-                  <figcaption className="mt-4 text-center text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-foreground-muted">
-                    {plan.label}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-            {details.planPdf ? (
-              <a
-                href={details.planPdf}
-                className="mt-10 inline-block text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-gold hover:text-primary"
-              >
-                Download the brochure
-              </a>
+            {details.plans?.length ? (
+              <div className="mt-12 grid items-start gap-10 sm:grid-cols-2 sm:gap-8">
+                {details.plans.map((plan) => (
+                  <figure key={plan.src} className="flex flex-col items-center">
+                    <div className="relative w-full overflow-hidden border border-walnut/10 bg-white shadow-[0_12px_32px_color-mix(in_srgb,var(--color-walnut)_10%,transparent)]">
+                      <Image
+                        src={plan.src}
+                        alt={plan.alt}
+                        width={plan.width}
+                        height={plan.height}
+                        quality={90}
+                        sizes="(max-width: 640px) 100vw, 50vw"
+                        className="mx-auto h-auto w-full object-contain"
+                      />
+                    </div>
+                    <figcaption className="mt-4 text-center text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-foreground-muted">
+                      {plan.label}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
             ) : null}
-          </div>
-        </section>
-      ) : details.planPdf ? (
-        <section className="bg-white py-12">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <a
-              href={details.planPdf}
-              className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-gold hover:text-primary"
-            >
-              Download the brochure
-            </a>
           </div>
         </section>
       ) : null}
