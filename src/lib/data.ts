@@ -1306,11 +1306,11 @@ export const processPage = {
       cta: "View Home Designs",
       href: "/home-designs/",
       photo: {
-        src: "/images/process/location.jpg",
+        src: "/images/process/location.jpg?v=2",
         alt: "A couple reviewing home listings together on a laptop",
-        width: 818,
-        height: 1024,
-        objectPosition: "object-[center_62%]",
+        width: 758,
+        height: 469,
+        objectPosition: "object-center",
       },
     },
     {
