@@ -12,7 +12,8 @@ export function ProcessSteps({ steps }: { steps: Step[] }) {
         return (
           <section
             key={step.title}
-            className="grid lg:h-[36rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
+            id={`step-${step.number}`}
+            className="grid scroll-mt-28 lg:h-[36rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
           >
             <div
               className={`flex min-w-0 flex-col justify-center px-6 py-14 sm:px-10 sm:py-16 lg:h-full lg:px-16 lg:py-12 ${

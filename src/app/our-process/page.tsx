@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { processPage } from "@/lib/data";
-import { site } from "@/lib/site";
 
 export const metadata = { title: "Our Process" };
 
@@ -31,7 +30,7 @@ export default function ProcessPage() {
 
       <section className="bg-linen px-4 py-16 sm:px-6 sm:py-24">
         <div className="mx-auto max-w-7xl">
-          <div className="flex items-center gap-8 lg:gap-16">
+          <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:gap-20">
             <div className="flex min-w-0 flex-1 gap-5 sm:gap-6">
               <span className="w-px shrink-0 self-stretch bg-gold" aria-hidden />
               <div className="min-w-0 flex-1">
@@ -46,13 +45,25 @@ export default function ProcessPage() {
                 </div>
               </div>
             </div>
-            <Image
-              src={site.logos.stackedDark.src}
-              alt={site.logos.stackedDark.alt}
-              width={site.logos.stackedDark.width}
-              height={site.logos.stackedDark.height}
-              className="hidden h-24 w-auto shrink-0 object-contain md:block lg:h-28"
-            />
+            <nav aria-label="Process steps" className="w-full shrink-0 lg:max-w-sm">
+              <ol>
+                {page.steps.map((step) => (
+                  <li key={step.number} className="border-t border-walnut/10 last:border-b">
+                    <a
+                      href={`#step-${step.number}`}
+                      className="group draw-underline-host flex items-baseline gap-4 py-4"
+                    >
+                      <span className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-gold">
+                        {step.number}
+                      </span>
+                      <span className="font-serif text-xl text-primary sm:text-2xl">
+                        <span className="draw-underline draw-underline-bar">{step.title}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
           </div>
         </div>
       </section>
