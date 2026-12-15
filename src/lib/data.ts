@@ -1,5 +1,8 @@
 export type HomeStatus = "available" | "under-contract" | "sold";
 
+/** Layout tags for inventory filters — confirm against each plan. */
+export type HomeLayoutFeature = "first-floor-living" | "first-floor-bedroom";
+
 export type Home = {
   slug: string;
   address: string;
@@ -15,10 +18,9 @@ export type Home = {
   communitySlug: string | null;
   photo: { src: string; alt: string; width: number; height: number };
   openHouse?: string;
+  hoverPhoto?: { src: string; alt: string; width: number; height: number };
+  layoutFeatures?: HomeLayoutFeature[];
 };
-
-/** Layout tags for inventory filters — confirm against each plan. */
-export type HomeLayoutFeature = "first-floor-living" | "first-floor-bedroom";
 
 export const homeLayoutFeatures: Record<string, HomeLayoutFeature[]> = {
   "3-balsam-lane": ["first-floor-living"],
@@ -1386,6 +1388,7 @@ const homeHoverPhotos: Partial<Record<string, Photo>> = {
 };
 
 export function homeHoverPhoto(home: Home): Photo | null {
+  if (home.hoverPhoto && home.hoverPhoto.src !== home.photo.src) return home.hoverPhoto;
   const extra = homeHoverPhotos[home.slug];
   if (extra && extra.src !== home.photo.src) return extra;
   return null;

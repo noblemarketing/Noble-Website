@@ -5,7 +5,10 @@ import {HomeIcon} from '@sanity/icons/Home'
 import {PinIcon} from '@sanity/icons/Pin'
 import type {StructureResolver} from 'sanity/structure'
 
-const SINGLETONS = [{type: 'siteSettings', title: 'Site settings', icon: CogIcon}] as const
+const SINGLETONS = [
+  {type: 'siteSettings', title: 'Site settings', icon: CogIcon},
+  {type: 'availableHomesPage', title: 'Available Homes page', icon: HomeIcon},
+] as const
 
 const singletonTypes = new Set(SINGLETONS.map((item) => item.type))
 

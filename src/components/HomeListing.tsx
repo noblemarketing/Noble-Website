@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Community, Home, HomeDesign } from "@/lib/data";
-import { formatPrice, neighboringForSaleHomes, statusLabel } from "@/lib/data";
+import { formatPrice, statusLabel } from "@/lib/data";
 import { listingMapEmbedSrc, listingPhotos, listingReel, type ListingDetails } from "@/lib/listings";
 import { site } from "@/lib/site";
 import { ButtonLink } from "./Button";
@@ -49,16 +49,17 @@ export function HomeListing({
   design,
   community,
   listing,
+  neighbors = [],
 }: {
   home: Home;
   design: HomeDesign | undefined;
   community: Community | null;
   listing: ListingDetails;
+  neighbors?: Home[];
 }) {
   const fullAddress = listing.zip
     ? `${home.address}, ${home.city}, ${home.state} ${listing.zip}`
     : `${home.address}, ${home.city}, ${home.state}`;
-  const neighbors = neighboringForSaleHomes(home);
   const photos = listingPhotos(home, listing);
   const reel = listingReel(home, listing);
   const mapPoint = listing.map ?? community?.map;

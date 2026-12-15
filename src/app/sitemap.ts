@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { communities, homeDesigns, homes } from "@/lib/data";
+import { communities, homeDesigns } from "@/lib/data";
+import { getInventoryHomes } from "@/lib/inventory";
 import { site } from "@/lib/site";
 
 const origin = site.url.replace(/\/$/, "");
@@ -13,7 +14,8 @@ function entry(path: string, priority = 0.7): MetadataRoute.Sitemap[number] {
   };
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const homes = await getInventoryHomes();
   return [
     entry("/", 1),
     entry("/about/"),

@@ -37,7 +37,7 @@ const MORE: { id: FilterId; label: string }[] = [
 
 function matches(home: Home, selected: Set<FilterId>) {
   if (selected.size === 0) return true;
-  const layout = homeLayoutFeatures[home.slug] ?? [];
+  const layout = home.layoutFeatures ?? homeLayoutFeatures[home.slug] ?? [];
   const cars = garageCars(home);
 
   if (selected.has("first-floor-bedroom") && !layout.includes("first-floor-bedroom")) {
