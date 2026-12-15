@@ -176,7 +176,7 @@ export function HomeListing({
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="flex items-center gap-6">
               <h2 className="shrink-0 font-serif text-3xl uppercase tracking-[0.18em] text-primary sm:text-4xl">
-                Design
+                {design ? "Design" : "Floor plans"}
               </h2>
               <span className="h-px min-w-12 flex-1 bg-walnut/25" aria-hidden />
             </div>
@@ -212,12 +212,9 @@ export function HomeListing({
                 </ButtonLink>
               ) : null}
               {listing.planPdf ? (
-                <a
-                  href={listing.planPdf}
-                  className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-gold hover:text-primary"
-                >
+                <ButtonLink href={listing.planPdf} variant="secondary" external download>
                   Download the plan set
-                </a>
+                </ButtonLink>
               ) : null}
             </div>
           </div>

@@ -320,6 +320,62 @@ export const listingDetails: Record<string, ListingDetails> = {
     gallery: listingGalleries["421-cannon-way"],
     planPdf: img("2026/03/CL-008-00-Westbrooke-Marketing-plan_01.12.2026.pdf"),
   },
+  "11-sailfish-dr": {
+    zip: "17050",
+    stories: "Two story",
+    masterFloor: "Second floor",
+    description: [
+      "11 Sailfish Drive is a custom home by Pine Hill Building Co. in Glendale Estates, Mechanicsburg. Five bedrooms, 5.5 bathrooms, and 5,674 square feet, with a 4-car garage.",
+      "From the moment you enter, hardwood flooring flows throughout the home, while 10-foot ceilings and oversized windows create a bright, open atmosphere.",
+      "At the heart of the home is a gourmet hickory kitchen, designed for everyday living and entertaining. Double islands provide space for meal preparation, gathering, and seating, with a custom statement hood over the range. A scullery beyond the main kitchen adds prep and storage, with pantry cabinetry that keeps the kitchen ready for entertaining.",
+      "Natural light pours through oversized windows and a paneled window wall, highlighting the craftsmanship throughout the living spaces.",
+      "Photos are of a similar home.",
+    ],
+    schools: {
+      elementary: "Cumberland Valley",
+      middle: "Cumberland Valley",
+      high: "Cumberland Valley",
+    },
+    gallery: listingGalleries["11-sailfish-dr"],
+    plans: [
+      {
+        src: "https://www.phbchomes.com/wp-content/uploads/2024/09/SL-034-00-marketing-plan_09.23.2024_Page_1.jpg",
+        alt: "Floor plan of 11 Sailfish Drive by Pine Hill Building Co.",
+        label: "Floor plan",
+        width: 4400,
+        height: 3400,
+      },
+      {
+        src: "https://www.phbchomes.com/wp-content/uploads/2024/09/SL-034-00-marketing-plan_09.23.2024_Page_2.jpg",
+        alt: "Floor plan of 11 Sailfish Drive by Pine Hill Building Co.",
+        label: "Floor plan",
+        width: 2200,
+        height: 1700,
+      },
+      {
+        src: "https://www.phbchomes.com/wp-content/uploads/2024/09/SL-034-00-marketing-plan_09.23.2024_Page_3.jpg",
+        alt: "Floor plan of 11 Sailfish Drive by Pine Hill Building Co.",
+        label: "Floor plan",
+        width: 4400,
+        height: 3400,
+      },
+      {
+        src: "https://www.phbchomes.com/wp-content/uploads/2024/09/SL-034-00-marketing-plan_09.23.2024_Page_4.jpg",
+        alt: "Floor plan of 11 Sailfish Drive by Pine Hill Building Co.",
+        label: "Floor plan",
+        width: 2200,
+        height: 1700,
+      },
+      {
+        src: "https://www.phbchomes.com/wp-content/uploads/2024/09/SL-034-00-marketing-plan_09.23.2024_Page_5.jpg",
+        alt: "Floor plan of 11 Sailfish Drive by Pine Hill Building Co.",
+        label: "Floor plan",
+        width: 2200,
+        height: 1700,
+      },
+    ],
+    planPdf: "/brochures/The-11-Sailfish.pdf",
+  },
 };
 
 export function listingBySlug(slug: string): ListingDetails {
