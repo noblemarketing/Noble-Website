@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { AwardsSection } from "@/components/AwardsBand";
+import { AwardsStats } from "@/components/AwardsBand";
+import { ButtonLink } from "@/components/Button";
 import { InspirationGallery } from "@/components/InspirationGallery";
 import { PlanWatermark } from "@/components/PlanWatermark";
 import { Testimonials } from "@/components/Testimonials";
@@ -9,8 +10,7 @@ export const metadata = { title: "About Us" };
 export const dynamic = "force-dynamic";
 
 export default function AboutPage() {
-  const { hero, eyebrow, title, body, closer, photo, awardsEyebrow, awardsTitle, awardsBody } =
-    aboutPage;
+  const { hero, eyebrow, title, body, closer, photo } = aboutPage;
 
   return (
     <>
@@ -33,18 +33,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <div className="flex flex-col justify-center bg-background px-6 py-14 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
-          <h2 className="max-w-xl font-serif text-3xl leading-snug text-primary sm:text-4xl lg:text-[2.5rem]">
-            {closer}
-          </h2>
-          <div className="mt-8 max-w-xl space-y-5 text-sm leading-relaxed text-foreground-muted sm:text-base">
-            {body.map((paragraph) => (
-              <p key={paragraph.slice(0, 24)}>{paragraph}</p>
-            ))}
-          </div>
-        </div>
-        <div className="relative aspect-[5/3] min-h-[16rem] lg:aspect-auto lg:min-h-full">
+      <section className="grid lg:grid-cols-2">
+        <div className="relative aspect-[4/3] min-h-[18rem] lg:aspect-auto lg:min-h-full">
           <Image
             src={photo.src}
             alt={photo.alt}
@@ -53,7 +43,35 @@ export default function AboutPage() {
             className="object-cover object-center"
           />
         </div>
+        <div className="relative overflow-hidden bg-background px-6 py-14 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
+          <PlanWatermark
+            src={planWatermarks.floor}
+            size="section"
+            align="right"
+            className="inset-0"
+            imageClassName="!opacity-[0.1] scale-[1.2] object-right"
+          />
+          <div className="relative z-10 max-w-lg">
+            <p className="flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-primary">
+              {title}
+              <span className="h-px w-8 bg-primary/40" aria-hidden />
+            </p>
+            <h2 className="mt-5 font-serif text-3xl leading-[1.18] text-primary sm:text-[2.15rem] lg:text-[2.35rem]">
+              {closer}
+            </h2>
+            <div className="mt-6 space-y-4 text-sm leading-relaxed text-foreground-muted sm:text-base">
+              {body.map((paragraph) => (
+                <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+              ))}
+            </div>
+            <ButtonLink href="#meet-the-team" variant="secondary" className="mt-8">
+              Meet the Team
+            </ButtonLink>
+          </div>
+        </div>
       </section>
+
+      <AwardsStats />
 
       <section className="relative overflow-hidden bg-linen py-16 sm:py-24">
         <PlanWatermark
@@ -68,7 +86,10 @@ export default function AboutPage() {
             <span className="w-px shrink-0 self-stretch bg-gold" aria-hidden />
             <div className="min-w-0 flex-1">
               <p className="eyebrow text-gold">The faces behind your home</p>
-              <h2 className="mt-3 scroll-mt-28 font-serif text-3xl text-primary sm:text-4xl lg:text-[2.75rem]">
+              <h2
+                id="meet-the-team"
+                className="mt-3 scroll-mt-28 font-serif text-3xl text-primary sm:text-4xl lg:text-[2.75rem]"
+              >
                 Meet the Team
               </h2>
               <div className="mt-10 grid gap-10 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -102,8 +123,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      <AwardsSection eyebrow={awardsEyebrow} title={awardsTitle} body={awardsBody} />
 
       <Testimonials reviews={reviews} />
 
