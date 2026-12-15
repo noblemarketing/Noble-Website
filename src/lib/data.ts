@@ -208,10 +208,10 @@ export const homes: Home[] = [
     designSlug: "charlotte",
     communitySlug: "balsam-lane",
     photo: {
-      src: img("2026/01/2-web-or-mls-BSV-2-1024x683.jpeg"),
+      src: img("2026/01/2-web-or-mls-BSV-2.jpeg"),
       alt: "The Charlotte by Pine Hill Building Co. at 3 Balsam Lane, Lititz, PA",
-      width: 1024,
-      height: 683,
+      width: 2048,
+      height: 1365,
     },
   },
   {
@@ -228,10 +228,10 @@ export const homes: Home[] = [
     designSlug: "charleston-ii",
     communitySlug: "hunsicker-road",
     photo: {
-      src: img("2026/01/006-Vincent-Morgan-RE-Media_1225-Hunsicker-Rd-006-1024x683.jpg"),
+      src: img("2026/01/006-Vincent-Morgan-RE-Media_1225-Hunsicker-Rd-006.jpg"),
       alt: "The Charleston II by Pine Hill Building Co. at 1225 Hunsicker Road, Lancaster, PA",
-      width: 1024,
-      height: 683,
+      width: 5683,
+      height: 3789,
     },
   },
   {
@@ -248,10 +248,10 @@ export const homes: Home[] = [
     designSlug: "palisade",
     communitySlug: "hunsicker-road",
     photo: {
-      src: img("2025/11/HS-003-Rendering-website-600x338.jpg"),
+      src: img("2025/11/HS-003-Rendering-website.jpg"),
       alt: "The Palisade by Pine Hill Building Co. at 1233 Hunsicker Road, Lancaster, PA",
-      width: 600,
-      height: 338,
+      width: 4000,
+      height: 2251,
     },
   },
   {
@@ -289,10 +289,10 @@ export const homes: Home[] = [
     communitySlug: "jamesfield",
     openHouse: "Open house Saturday & Sunday 12–4",
     photo: {
-      src: img("2026/05/87-web-or-mls-BSV-2-1024x682.jpeg"),
+      src: img("2026/05/87-web-or-mls-BSV-2.jpeg"),
       alt: "The Charlotte by Pine Hill Building Co. at 433 Jamesfield Drive, Lititz, PA",
-      width: 1024,
-      height: 682,
+      width: 2048,
+      height: 1363,
     },
   },
   {
@@ -309,10 +309,10 @@ export const homes: Home[] = [
     designSlug: "the-ashburn",
     communitySlug: null,
     photo: {
-      src: img("2024/02/website-1-600x403.jpg"),
+      src: img("2024/02/website-1.jpg"),
       alt: "The Ashburn by Pine Hill Building Co. at 836 Wheatfield Lane, Lebanon, PA",
-      width: 600,
-      height: 403,
+      width: 2400,
+      height: 1610,
     },
   },
   {
@@ -330,10 +330,10 @@ export const homes: Home[] = [
     communitySlug: "pinebrooke",
     openHouse: "Open house Saturday & Sunday 12–4",
     photo: {
-      src: img("2025/06/Front-of-Home-2-1-1024x682.jpg"),
+      src: img("2025/06/Front-of-Home-2-1.jpg"),
       alt: "The Charlotte by Pine Hill Building Co. at 837 Wheatfield Lane, Lebanon, PA",
-      width: 1024,
-      height: 682,
+      width: 5799,
+      height: 3862,
     },
   },
   {
@@ -350,10 +350,10 @@ export const homes: Home[] = [
     designSlug: "breckenridge",
     communitySlug: null,
     photo: {
-      src: img("2024/02/Front-of-home-600x400.jpg"),
+      src: img("2024/02/Front-of-home.jpg"),
       alt: "The Breckenridge by Pine Hill Building Co. at 840 Wheatfield Lane, Lebanon, PA",
-      width: 600,
-      height: 400,
+      width: 4170,
+      height: 2780,
     },
   },
   {
@@ -392,10 +392,10 @@ export const homes: Home[] = [
     communitySlug: "the-cliffs-at-iron-valley",
     openHouse: "Open house Sunday 1–3pm",
     photo: {
-      src: img("2026/03/2-web-or-mls-BSV-2-1024x576.jpeg"),
+      src: img("2026/03/2-web-or-mls-BSV-2.jpeg"),
       alt: "The Westbrooke by Pine Hill Building Co. at 421 Cannon Way, Lebanon, PA",
-      width: 1024,
-      height: 576,
+      width: 2048,
+      height: 1152,
     },
   },
 ];
@@ -412,10 +412,10 @@ export const homeDesigns: HomeDesign[] = [
     masterFloor: "Second floor",
     featured: true,
     photo: {
-      src: "https://www.phbchomes.com/wp-content/uploads/2024/10/Charlotte--1024x771.jpg",
+      src: "https://www.phbchomes.com/wp-content/uploads/2024/10/Charlotte-.jpg",
       alt: "The Charlotte home design by Pine Hill Building Co.",
-      width: 1024,
-      height: 771,
+      width: 1445,
+      height: 1088,
     },
   },
   {
@@ -429,10 +429,10 @@ export const homeDesigns: HomeDesign[] = [
     masterFloor: "Second floor",
     featured: true,
     photo: {
-      src: "https://www.phbchomes.com/wp-content/uploads/2026/01/JF-100-Front-Elevation-website-size-1024x599.jpg",
+      src: "https://www.phbchomes.com/wp-content/uploads/2026/01/JF-100-Front-Elevation-website-size.jpg",
       alt: "The Charleston II home design by Pine Hill Building Co.",
-      width: 1024,
-      height: 599,
+      width: 1640,
+      height: 959,
     },
   },
   {
@@ -446,10 +446,10 @@ export const homeDesigns: HomeDesign[] = [
     masterFloor: "Second floor",
     featured: true,
     photo: {
-      src: img("2020/05/Raleigh-Farmhouse-600x456.jpg"),
+      src: img("2020/05/Raleigh-Farmhouse.jpg"),
       alt: "The Raleigh home design by Pine Hill Building Co.",
-      width: 600,
-      height: 456,
+      width: 1438,
+      height: 1093,
     },
   },
   {
@@ -463,10 +463,10 @@ export const homeDesigns: HomeDesign[] = [
     masterFloor: "First floor",
     featured: true,
     photo: {
-      src: "https://www.phbchomes.com/wp-content/uploads/2026/02/Wetbrooke-Framhouse-1024x768.jpg",
+      src: "https://www.phbchomes.com/wp-content/uploads/2026/02/Wetbrooke-Framhouse.jpg",
       alt: "The Westbrooke home design by Pine Hill Building Co.",
-      width: 1024,
-      height: 768,
+      width: 1448,
+      height: 1086,
     },
   },
   {
@@ -479,10 +479,10 @@ export const homeDesigns: HomeDesign[] = [
     stories: 2,
     masterFloor: "Second floor",
     photo: {
-      src: img("2023/08/Breckenridge-Farmhouse--600x460.jpg"),
+      src: img("2023/08/Breckenridge-Farmhouse-.jpg"),
       alt: "The Breckenridge home design by Pine Hill Building Co.",
-      width: 600,
-      height: 460,
+      width: 1433,
+      height: 1098,
     },
   },
   {
@@ -495,10 +495,10 @@ export const homeDesigns: HomeDesign[] = [
     stories: 2,
     masterFloor: "Second floor",
     photo: {
-      src: "https://www.phbchomes.com/wp-content/uploads/2023/12/Palisade-1024x778.jpg",
+      src: "https://www.phbchomes.com/wp-content/uploads/2023/12/Palisade.jpg",
       alt: "The Palisade home design by Pine Hill Building Co.",
-      width: 1024,
-      height: 778,
+      width: 1439,
+      height: 1093,
     },
   },
   {
@@ -511,10 +511,10 @@ export const homeDesigns: HomeDesign[] = [
     stories: 2,
     masterFloor: "Second floor",
     photo: {
-      src: "https://www.phbchomes.com/wp-content/uploads/2024/02/Ashburn-statesman-no-garage-1024x619.jpg",
+      src: "https://www.phbchomes.com/wp-content/uploads/2024/02/Ashburn-statesman-no-garage.jpg",
       alt: "The Ashburn home design by Pine Hill Building Co.",
-      width: 1024,
-      height: 619,
+      width: 1614,
+      height: 975,
     },
   },
   {
@@ -527,10 +527,10 @@ export const homeDesigns: HomeDesign[] = [
     stories: 2,
     masterFloor: "Second floor",
     photo: {
-      src: img("2020/05/Ashville--600x482.jpg"),
+      src: img("2020/05/Ashville-.jpg"),
       alt: "The Ashville home design by Pine Hill Building Co.",
-      width: 600,
-      height: 482,
+      width: 1399,
+      height: 1124,
     },
   },
   {
@@ -543,10 +543,10 @@ export const homeDesigns: HomeDesign[] = [
     stories: 2,
     masterFloor: "Second floor",
     photo: {
-      src: "https://www.phbchomes.com/wp-content/uploads/2021/06/Aspen-1024x576.jpg",
+      src: "https://www.phbchomes.com/wp-content/uploads/2021/06/Aspen.jpg",
       alt: "The Aspen home design by Pine Hill Building Co.",
-      width: 1024,
-      height: 576,
+      width: 1672,
+      height: 941,
     },
   },
   {
@@ -559,10 +559,10 @@ export const homeDesigns: HomeDesign[] = [
     stories: 2,
     masterFloor: "Second floor",
     photo: {
-      src: "https://www.phbchomes.com/wp-content/uploads/2021/10/Augusta-1024x772.jpg",
+      src: "https://www.phbchomes.com/wp-content/uploads/2021/10/Augusta.jpg",
       alt: "The Augusta home design by Pine Hill Building Co.",
-      width: 1024,
-      height: 772,
+      width: 1444,
+      height: 1089,
     },
   },
   {
@@ -575,10 +575,10 @@ export const homeDesigns: HomeDesign[] = [
     stories: 1,
     masterFloor: "First floor",
     photo: {
-      src: "https://www.phbchomes.com/wp-content/uploads/2026/08/Brenley-Artisan-1024x683.jpg",
+      src: "https://www.phbchomes.com/wp-content/uploads/2026/08/Brenley-Artisan.jpg",
       alt: "The Brenley home design by Pine Hill Building Co.",
-      width: 1024,
-      height: 683,
+      width: 1536,
+      height: 1024,
     },
   },
   {
@@ -591,10 +591,10 @@ export const homeDesigns: HomeDesign[] = [
     stories: 2,
     masterFloor: "Second floor",
     photo: {
-      src: img("2022/06/Cedaridge-600x451.jpg"),
+      src: img("2022/06/Cedaridge.jpg"),
       alt: "The Cedaridge home design by Pine Hill Building Co.",
-      width: 600,
-      height: 451,
+      width: 1447,
+      height: 1087,
     },
   },
   {
@@ -607,10 +607,10 @@ export const homeDesigns: HomeDesign[] = [
     stories: 2,
     masterFloor: "Second floor",
     photo: {
-      src: "https://www.phbchomes.com/wp-content/uploads/2022/02/Davidson-1024x800.jpg",
+      src: "https://www.phbchomes.com/wp-content/uploads/2022/02/Davidson.jpg",
       alt: "The Davidson home design by Pine Hill Building Co.",
-      width: 1024,
-      height: 800,
+      width: 1419,
+      height: 1108,
     },
   },
   {
@@ -622,10 +622,10 @@ export const homeDesigns: HomeDesign[] = [
     garage: "2 Car Garage",
     masterFloor: "Second floor",
     photo: {
-      src: "https://www.phbchomes.com/wp-content/uploads/2026/02/Decatur-Farmhouse-1024x785.jpg",
+      src: "https://www.phbchomes.com/wp-content/uploads/2026/02/Decatur-Farmhouse.jpg",
       alt: "The Decatur home design by Pine Hill Building Co.",
-      width: 1024,
-      height: 785,
+      width: 1433,
+      height: 1098,
     },
   },
   {
@@ -638,10 +638,10 @@ export const homeDesigns: HomeDesign[] = [
     stories: 2,
     masterFloor: "Second floor",
     photo: {
-      src: "https://www.phbchomes.com/wp-content/uploads/2025/06/Elkridge-1024x768.jpg",
+      src: "https://www.phbchomes.com/wp-content/uploads/2025/06/Elkridge.jpg",
       alt: "The Elkridge home design by Pine Hill Building Co.",
-      width: 1024,
-      height: 768,
+      width: 1448,
+      height: 1086,
     },
   },
   {
@@ -654,10 +654,10 @@ export const homeDesigns: HomeDesign[] = [
     stories: 2,
     masterFloor: "Second floor",
     photo: {
-      src: "https://www.phbchomes.com/wp-content/uploads/2022/04/Franklin-Rendering-resized-FINAL-1024x778.jpg",
+      src: "https://www.phbchomes.com/wp-content/uploads/2022/04/Franklin-Rendering-resized-FINAL.jpg",
       alt: "The Franklin home design by Pine Hill Building Co.",
-      width: 1024,
-      height: 778,
+      width: 2400,
+      height: 1823,
     },
   },
   {
@@ -670,10 +670,10 @@ export const homeDesigns: HomeDesign[] = [
     stories: 2,
     masterFloor: "Second floor",
     photo: {
-      src: "https://www.phbchomes.com/wp-content/uploads/2021/10/Hartsville-1024x778.jpg",
+      src: "https://www.phbchomes.com/wp-content/uploads/2021/10/Hartsville.jpg",
       alt: "The Hartsville home design by Pine Hill Building Co.",
-      width: 1024,
-      height: 778,
+      width: 1438,
+      height: 1093,
     },
   },
   {
@@ -686,10 +686,10 @@ export const homeDesigns: HomeDesign[] = [
     stories: 2,
     masterFloor: "First floor",
     photo: {
-      src: "https://www.phbchomes.com/wp-content/uploads/2023/02/Hunstsville-Statesman-1024x796.jpg",
+      src: "https://www.phbchomes.com/wp-content/uploads/2023/02/Hunstsville-Statesman.jpg",
       alt: "The Huntsville home design by Pine Hill Building Co.",
-      width: 1024,
-      height: 796,
+      width: 1422,
+      height: 1106,
     },
   },
   {
@@ -702,10 +702,10 @@ export const homeDesigns: HomeDesign[] = [
     stories: 1,
     masterFloor: "First floor",
     photo: {
-      src: "https://www.phbchomes.com/wp-content/uploads/2023/09/Mchenry-1024x744.jpg",
+      src: "https://www.phbchomes.com/wp-content/uploads/2023/09/Mchenry.jpg",
       alt: "The McHenry home design by Pine Hill Building Co.",
-      width: 1024,
-      height: 744,
+      width: 1471,
+      height: 1069,
     },
   },
   {
@@ -718,10 +718,10 @@ export const homeDesigns: HomeDesign[] = [
     stories: 2,
     masterFloor: "Second floor",
     photo: {
-      src: img("2020/09/Montgomery-600x446.jpg"),
+      src: img("2020/09/Montgomery.jpg"),
       alt: "The Montgomery home design by Pine Hill Building Co.",
-      width: 600,
-      height: 446,
+      width: 1455,
+      height: 1081,
     },
   },
   {
@@ -734,10 +734,10 @@ export const homeDesigns: HomeDesign[] = [
     stories: 2,
     masterFloor: "First floor",
     photo: {
-      src: "https://www.phbchomes.com/wp-content/uploads/2026/02/Stillwater-Homestead-1024x779.jpg",
+      src: "https://www.phbchomes.com/wp-content/uploads/2026/02/Stillwater-Homestead.jpg",
       alt: "The Stillwater home design by Pine Hill Building Co.",
-      width: 1024,
-      height: 779,
+      width: 1438,
+      height: 1094,
     },
   },
   {
@@ -750,10 +750,10 @@ export const homeDesigns: HomeDesign[] = [
     stories: 2,
     masterFloor: "First floor",
     photo: {
-      src: "https://www.phbchomes.com/wp-content/uploads/2026/08/Stockton-Statesman-Sandtone-Windows-1024x819.jpg",
+      src: "https://www.phbchomes.com/wp-content/uploads/2026/08/Stockton-Statesman-Sandtone-Windows.jpg",
       alt: "The Stockton home design by Pine Hill Building Co.",
-      width: 1024,
-      height: 819,
+      width: 1402,
+      height: 1122,
     },
   },
   {
@@ -766,10 +766,10 @@ export const homeDesigns: HomeDesign[] = [
     stories: 2,
     masterFloor: "Second floor",
     photo: {
-      src: "https://www.phbchomes.com/wp-content/uploads/2026/01/Telluride-Farmhouse-1024x736.jpg",
+      src: "https://www.phbchomes.com/wp-content/uploads/2026/01/Telluride-Farmhouse.jpg",
       alt: "The Telluride home design by Pine Hill Building Co.",
-      width: 1024,
-      height: 736,
+      width: 1479,
+      height: 1063,
     },
   },
   {
@@ -782,10 +782,10 @@ export const homeDesigns: HomeDesign[] = [
     stories: 2,
     masterFloor: "Second floor",
     photo: {
-      src: "https://www.phbchomes.com/wp-content/uploads/2023/02/Wilmington-Statesman-1024x767.jpg",
+      src: "https://www.phbchomes.com/wp-content/uploads/2023/02/Wilmington-Statesman.jpg",
       alt: "The Wilmington home design by Pine Hill Building Co.",
-      width: 1024,
-      height: 767,
+      width: 1449,
+      height: 1086,
     },
   },
   {
@@ -798,10 +798,10 @@ export const homeDesigns: HomeDesign[] = [
     stories: 1,
     masterFloor: "First floor",
     photo: {
-      src: img("2020/05/Winston-Farmhouse--600x460.jpg"),
+      src: img("2020/05/Winston-Farmhouse-.jpg"),
       alt: "The Winston home design by Pine Hill Building Co.",
-      width: 600,
-      height: 460,
+      width: 1433,
+      height: 1098,
     },
   },
   {
@@ -813,10 +813,10 @@ export const homeDesigns: HomeDesign[] = [
     stories: 1,
     masterFloor: "First floor",
     photo: {
-      src: "https://www.phbchomes.com/wp-content/uploads/2026/08/Woodville-Statesman-1024x819.jpg",
+      src: "https://www.phbchomes.com/wp-content/uploads/2026/08/Woodville-Statesman.jpg",
       alt: "The Woodville home design by Pine Hill Building Co.",
-      width: 1024,
-      height: 819,
+      width: 1402,
+      height: 1122,
     },
   },
   {
@@ -829,10 +829,10 @@ export const homeDesigns: HomeDesign[] = [
     stories: 2,
     masterFloor: "Second floor",
     photo: {
-      src: "https://www.phbchomes.com/wp-content/uploads/2024/03/8-Sailfish-1024x683.jpg",
+      src: "https://www.phbchomes.com/wp-content/uploads/2024/03/8-Sailfish.jpg",
       alt: "The 8 Sailfish home design by Pine Hill Building Co.",
-      width: 1024,
-      height: 683,
+      width: 1536,
+      height: 1024,
     },
   },
   {
@@ -845,10 +845,10 @@ export const homeDesigns: HomeDesign[] = [
     stories: 2,
     masterFloor: "Second floor",
     photo: {
-      src: "https://www.phbchomes.com/wp-content/uploads/2024/09/11-Sailfish-1024x665.jpg",
+      src: "https://www.phbchomes.com/wp-content/uploads/2024/09/11-Sailfish.jpg",
       alt: "The 11 Sailfish home design by Pine Hill Building Co.",
-      width: 1024,
-      height: 665,
+      width: 1556,
+      height: 1011,
     },
   },
 ];

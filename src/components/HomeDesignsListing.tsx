@@ -158,7 +158,14 @@ export function HomeDesignsListing({ designs }: { designs: HomeDesign[] }) {
           {filtered.map((design) => (
             <article key={design.slug} className="flex flex-col">
               <div className="relative aspect-[4/3]">
-                <Image src={design.photo.src} alt={design.photo.alt} fill className="object-cover" sizes="(max-width: 1024px) 50vw, 33vw" />
+                <Image
+                  src={design.photo.src}
+                  alt={design.photo.alt}
+                  fill
+                  quality={90}
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 50vw, 33vw"
+                />
               </div>
               <h2 className="mt-3 font-serif text-xl text-primary">{design.name}</h2>
               <p className="mt-1 text-sm text-foreground-muted">
