@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { AwardsStats } from "@/components/AwardsBand";
+import { AwardsSection } from "@/components/AwardsBand";
 import { ButtonLink } from "@/components/Button";
 import { InspirationGallery } from "@/components/InspirationGallery";
 import { PlanWatermark } from "@/components/PlanWatermark";
@@ -10,7 +10,8 @@ export const metadata = { title: "About Us" };
 export const dynamic = "force-dynamic";
 
 export default function AboutPage() {
-  const { hero, eyebrow, title, body, closer, photo } = aboutPage;
+  const { hero, eyebrow, title, body, closer, photo, awardsEyebrow, awardsTitle, awardsBody } =
+    aboutPage;
 
   return (
     <>
@@ -71,8 +72,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <AwardsStats />
-
       <section className="relative overflow-hidden bg-linen py-16 sm:py-24">
         <PlanWatermark
           src={planWatermarks.front}
@@ -123,6 +122,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <AwardsSection eyebrow={awardsEyebrow} title={awardsTitle} body={awardsBody} />
 
       <Testimonials reviews={reviews} />
 

@@ -35,34 +35,6 @@ export function AwardsSection({
   );
 }
 
-export function AwardsStats() {
-  return (
-    <section className="border-y border-walnut/10 bg-linen px-4 py-12 sm:px-6 sm:py-16" aria-label="Awards">
-      <div className="relative mx-auto max-w-6xl">
-        <span
-          className="pointer-events-none absolute left-0 right-0 top-[0.85em] hidden h-px bg-walnut/20 sm:block"
-          aria-hidden
-        />
-        <ul className="grid gap-10 sm:grid-cols-4 sm:gap-0">
-          {awards.map((award) => (
-            <li key={`${award.year}-${award.honor}`} className="text-center">
-              <p className="relative z-10 font-serif text-4xl leading-none text-primary sm:text-[2.75rem] lg:text-5xl">
-                <span className="bg-linen px-3 sm:px-4">{award.year}</span>
-              </p>
-              <p className="mt-3 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-foreground-muted">
-                {award.name}
-              </p>
-              <p className="mx-auto mt-1 max-w-[12rem] text-[0.62rem] font-semibold uppercase leading-snug tracking-[0.12em] text-foreground-muted">
-                {award.honor}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 export function AwardsBand({
   size = "compact",
   className = "",
