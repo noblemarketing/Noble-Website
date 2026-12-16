@@ -43,7 +43,7 @@ export function HowItWorks() {
                   src={icons[index]}
                   label={`${step.title} icon for the Pine Hill Building Co. home building process`}
                 />
-                <p className="font-serif text-xl text-primary sm:mt-5 sm:text-2xl">
+                <p className="font-serif text-3xl leading-none text-primary sm:mt-5 sm:text-2xl sm:leading-snug">
                   <span className="text-gold">{step.number} — </span>
                   {step.title}
                 </p>
