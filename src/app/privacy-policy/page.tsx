@@ -1,6 +1,7 @@
 import { StubPage } from "@/components/StubPage";
+import { site } from "@/lib/site";
 
-export const metadata = { title: "Privacy Policy" };
+export const metadata = { title: "Privacy Policy", description: site.description };
 
 export default function PrivacyPage() {
   return (

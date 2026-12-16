@@ -4,6 +4,7 @@ import Link from "next/link";
 import { HomeCardPhoto } from "@/components/HomeCardPhoto";
 import { communities, communityBySlug, designBySlug, formatPrice } from "@/lib/data";
 import { getHomesByCommunity } from "@/lib/inventory";
+import { site } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -14,7 +15,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const community = communityBySlug(slug);
-  return { title: community?.name || "Community" };
+  return { title: community?.name || "Community", description: site.description };
 }
 
 export default async function CommunityPage({ params }: { params: Promise<{ slug: string }> }) {

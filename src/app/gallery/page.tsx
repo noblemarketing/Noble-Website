@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { PhotoGallery } from "@/components/PhotoGallery";
+import { site } from "@/lib/site";
 
-export const metadata = { title: "Photo Gallery" };
+export const metadata = { title: "Photo Gallery", description: site.description };
 
 export default async function GalleryPage({
   searchParams,

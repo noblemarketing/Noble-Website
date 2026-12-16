@@ -3,8 +3,9 @@ import { ButtonLink } from "@/components/Button";
 import { HomeDesignsListing } from "@/components/HomeDesignsListing";
 import { HowItWorks } from "@/components/HowItWorks";
 import { homeDesigns, landPage } from "@/lib/data";
+import { site } from "@/lib/site";
 
-export const metadata = { title: "Home Designs" };
+export const metadata = { title: "Home Designs", description: site.description };
 
 export default function HomeDesignsPage() {
   return (

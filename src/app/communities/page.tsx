@@ -2,8 +2,9 @@ import Image from "next/image";
 import { ButtonLink } from "@/components/Button";
 import { CommunitiesMap } from "@/components/CommunitiesMap";
 import { communities } from "@/lib/data";
+import { site } from "@/lib/site";
 
-export const metadata = { title: "Our Communities" };
+export const metadata = { title: "Our Communities", description: site.description };
 
 export default function CommunitiesPage() {
   return (
