@@ -108,7 +108,8 @@ export function ListingGallery({
                     alt={photo.alt}
                     fill
                     priority={isHero}
-                    sizes={isHero ? "(max-width: 768px) 100vw, 50vw" : "25vw"}
+                    quality={90}
+                    sizes={isHero ? "(max-width: 768px) 100vw, 70vw" : "(max-width: 768px) 50vw, 40vw"}
                     className="object-cover"
                   />
                   {isHero && status ? (
@@ -174,7 +175,8 @@ export function ListingGallery({
                 width={active.width}
                 height={active.height}
                 className="max-h-[80vh] w-auto max-w-full object-contain"
-                sizes="90vw"
+                sizes="100vw"
+                quality={90}
                 priority
               />
             </div>

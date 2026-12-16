@@ -15,6 +15,7 @@ export default function HomeDesignsPage() {
           alt="Reviewing a Pine Hill Building Co. home design on the kitchen island"
           fill
           priority
+          quality={90}
           sizes="100vw"
           className="object-cover object-center"
         />
@@ -38,6 +39,7 @@ export default function HomeDesignsPage() {
               src={landPage.hero.src}
               alt={landPage.hero.alt}
               fill
+              quality={90}
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover object-center"
             />

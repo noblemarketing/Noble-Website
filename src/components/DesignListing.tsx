@@ -104,6 +104,8 @@ export function DesignListing({
                       alt={plan.alt}
                       width={plan.width}
                       height={plan.height}
+                      quality={90}
+                      sizes="(max-width: 640px) 100vw, 50vw"
                       className="mx-auto h-auto w-full object-contain"
                     />
                   </div>
@@ -154,6 +156,7 @@ export function DesignListing({
                       src={home.photo.src}
                       alt={home.photo.alt}
                       fill
+                      quality={90}
                       sizes="(max-width: 1024px) 50vw, 33vw"
                       className="object-cover"
                     />
