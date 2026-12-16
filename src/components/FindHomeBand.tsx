@@ -22,14 +22,23 @@ export function FindHomeBand() {
   const isHomeDesigns = path === "/home-designs" || path.startsWith("/home-designs/");
   const useBuildPhoto =
     isHomeDesigns || path === "/build-on-your-land";
-  const { headline, newHomesHeadline, homeDesignsHeadline, body, cta, href, photo: defaultPhoto } =
-    findHomeBand;
+  const {
+    headline,
+    newHomesHeadline,
+    newHomesBody,
+    homeDesignsHeadline,
+    body,
+    cta,
+    href,
+    photo: defaultPhoto,
+  } = findHomeBand;
   const photo = useBuildPhoto ? designsPhoto : defaultPhoto;
   const title = isNewHomes
     ? newHomesHeadline
     : isHomeDesigns
       ? homeDesignsHeadline
       : headline;
+  const lede = isNewHomes ? newHomesBody : body;
 
   return (
     <section className="relative overflow-hidden py-12 sm:py-16 lg:py-20" aria-labelledby="find-home-heading">
@@ -58,7 +67,7 @@ export function FindHomeBand() {
                 title
               )}
             </h2>
-            <p className="mt-5 max-w-md text-lg text-on-dark/90">{body}</p>
+            <p className="mt-5 max-w-md text-lg text-on-dark/90">{lede}</p>
             <ButtonLink href={href} className="mt-8 self-start">
               {cta}
             </ButtonLink>
