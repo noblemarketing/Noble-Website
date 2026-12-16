@@ -6,6 +6,7 @@ import { site } from "@/lib/site";
 const explore = [
   { href: "/available-homes/", label: "Available Homes" },
   { href: "/home-designs/", label: "Home Designs" },
+  { href: "/communities/", label: "Communities" },
 ];
 
 const learnMore = [
@@ -144,9 +145,6 @@ export function Footer() {
                   </FooterLink>
                 ))}
               </nav>
-              <div className="mt-5 hidden sm:block">
-                <Socials />
-              </div>
             </div>
 
             <div className="flex min-w-0 flex-col items-start">
@@ -176,28 +174,28 @@ export function Footer() {
                   {site.addressLocality}, {site.addressRegion} {site.postalCode}
                 </p>
               </div>
-              <div className="mt-5 sm:hidden">
-                <Socials />
-              </div>
             </div>
           </div>
         </div>
 
-        <p className="mt-10 flex flex-col items-center gap-y-1 border-t border-on-dark/10 px-12 py-5 pb-16 text-center text-[0.65rem] leading-5 text-on-dark/50 sm:flex-row sm:flex-wrap sm:items-center sm:justify-start sm:gap-x-3 sm:px-0 sm:pb-5 sm:text-left">
-          <span>© {new Date().getFullYear()} {site.name}</span>
-          <FooterLink href="/privacy-policy/" className="text-[0.65rem] text-on-dark/50">
-            Privacy Policy
-          </FooterLink>
-          <span aria-hidden className="hidden sm:inline">
-            ·
-          </span>
-          <span>
-            Site designed by{" "}
-            <FooterLink href="https://www.thenoblemarketing.com/" external className="text-[0.65rem] text-on-dark/50">
-              Noble Marketing and Design
+        <div className="mt-10 flex items-start justify-between gap-4 border-t border-on-dark/10 px-12 py-5 pb-16 sm:items-center sm:px-0 sm:pb-5">
+          <p className="flex min-w-0 flex-col items-start gap-y-1 text-left text-[0.65rem] leading-5 text-on-dark/50 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3">
+            <span>© {new Date().getFullYear()} {site.name}</span>
+            <FooterLink href="/privacy-policy/" className="text-[0.65rem] text-on-dark/50">
+              Privacy Policy
             </FooterLink>
-          </span>
-        </p>
+            <span aria-hidden className="hidden sm:inline">
+              ·
+            </span>
+            <span>
+              Site designed by{" "}
+              <FooterLink href="https://www.thenoblemarketing.com/" external className="text-[0.65rem] text-on-dark/50">
+                Noble Marketing and Design
+              </FooterLink>
+            </span>
+          </p>
+          <Socials />
+        </div>
       </div>
     </footer>
   );
