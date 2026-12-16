@@ -1,8 +1,7 @@
 import Image from "next/image";
 import { AwardsSection } from "@/components/AwardsBand";
 import { ButtonLink } from "@/components/Button";
-import { Testimonials } from "@/components/Testimonials";
-import { differencePage, reviews } from "@/lib/data";
+import { differencePage } from "@/lib/data";
 
 export const metadata = { title: "The PHBC Difference" };
 
@@ -96,8 +95,6 @@ export default function DifferencePage() {
       </section>
 
       <AwardsSection eyebrow={page.awardsEyebrow} title={page.awardsTitle} body={page.awardsBody} />
-
-      <Testimonials reviews={reviews} />
     </>
   );
 }
