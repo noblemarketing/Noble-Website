@@ -87,8 +87,8 @@ export function Testimonials({
     <section
       className={
         size === "page"
-          ? "relative min-h-[36rem] overflow-hidden bg-linen px-4 py-20 sm:px-8 sm:py-24 lg:py-28"
-          : "relative overflow-hidden bg-linen px-4 pb-16 pt-[5.5rem] sm:px-8 sm:py-[5rem] lg:py-[5.625rem]"
+          ? "relative flex min-h-[36rem] items-center justify-center overflow-hidden bg-linen px-4 py-20 sm:px-8 sm:py-24 lg:py-28"
+          : "relative flex items-center justify-center overflow-hidden bg-linen px-4 pb-16 pt-[5.5rem] sm:px-8 sm:py-[5rem] lg:py-[5.625rem]"
       }
     >
       <PlanWatermark
@@ -102,11 +102,11 @@ export function Testimonials({
         }
         imageClassName="origin-center !opacity-[0.2] sm:!opacity-15"
       />
-      <div className="relative z-10 mx-auto max-w-[60rem] text-center">
-        <h2 className="text-[0.65625rem] font-semibold uppercase tracking-[0.35em] text-gold sm:text-[0.703125rem]">
+      <div className="relative z-10 mx-auto flex w-full max-w-[60rem] flex-col items-center text-center">
+        <h2 className="text-[0.75rem] font-semibold uppercase tracking-[0.35em] text-gold sm:text-[0.8125rem]">
           Testimonials
         </h2>
-        <div className="relative mt-3 sm:mt-[1.5625rem]" aria-live="polite">
+        <div className="relative mt-4 w-full sm:mt-6" aria-live="polite">
           {reviews.map((review, i) => {
             const { name, detail } = splitAttribution(review.attribution);
             const current = i === index;
@@ -116,13 +116,13 @@ export function Testimonials({
                 key={review.attribution}
                 className={`${fadeClass(active)} ${
                   current ? "relative" : "absolute inset-x-0 top-0"
-                } flex flex-col`}
+                } flex flex-col items-center text-center`}
                 aria-hidden={!active}
               >
-                <blockquote className="font-serif text-[1.65rem] leading-snug text-walnut sm:text-[1.40625rem] sm:leading-relaxed lg:text-[1.640625rem] lg:leading-snug">
+                <blockquote className="w-full text-center font-serif text-[1.75rem] leading-snug text-walnut sm:text-[2rem] lg:text-[2.25rem] lg:leading-snug">
                   {review.quote}
                 </blockquote>
-                <figcaption className="mt-3 text-[0.55rem] font-semibold uppercase tracking-[0.18em] text-gold sm:mt-[1.5625rem] sm:text-[0.65625rem] sm:tracking-[0.28em]">
+                <figcaption className="mt-4 text-center text-[0.6875rem] font-semibold uppercase tracking-[0.22em] text-gold sm:mt-6 sm:text-[0.8125rem] sm:tracking-[0.28em]">
                   {name}
                   {detail ? ` — ${detail}` : ""}
                 </figcaption>
@@ -131,7 +131,7 @@ export function Testimonials({
           })}
         </div>
         {reviews.length > 1 ? (
-          <div className="mt-5 flex items-center justify-center gap-3 sm:mt-[1.5625rem] sm:gap-1">
+          <div className="mt-5 flex items-center justify-center gap-3 sm:mt-6 sm:gap-1">
             <button
               type="button"
               onClick={prev}
