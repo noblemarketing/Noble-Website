@@ -188,9 +188,9 @@ export function Footer() {
               ·
             </span>
             <span>
-              Site designed by{" "}
+              Designed by{" "}
               <FooterLink href="https://www.thenoblemarketing.com/" external className="text-[0.65rem] text-on-dark/50">
-                Noble Marketing and Design
+                Noble Marketing & Design
               </FooterLink>
             </span>
           </p>
