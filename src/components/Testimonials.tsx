@@ -78,7 +78,7 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
   const next = () => go((index + 1) % reviews.length);
 
   return (
-    <section className="relative overflow-hidden bg-linen px-4 pb-12 pt-[4.75rem] sm:px-8 sm:py-[3.75rem] lg:py-[4.375rem]">
+    <section className="relative overflow-hidden bg-linen px-4 pb-16 pt-[5.5rem] sm:px-8 sm:py-[5rem] lg:py-[5.625rem]">
       <PlanWatermark
         src="/images/about/office-sketch.png"
         size="section"
