@@ -1082,7 +1082,7 @@ export const findHomeBand = {
     "Let's talk it through. We'll walk you through this home, the homesite, and what comes next.",
   homeDesignsHeadline: "Found a plan you keep coming back to?",
   body: "Not sure which one fits? Let's talk it through. Sometimes the right plan is two of them, combined.",
-  cta: "Talk to Our Team",
+  cta: "Contact Us",
   href: "/contact/",
   photo: {
     src: "/images/homepage/find-home.jpg?v=2",
