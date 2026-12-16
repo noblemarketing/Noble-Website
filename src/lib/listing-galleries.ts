@@ -176,7 +176,6 @@ export const listingGalleries: Record<string, GalleryRoom[]> = {
   ]),
   "407-cannon-way": rooms("407 Cannon Way", [
     ["exterior", "Exterior", [
-      ["/images/homes/407-cannon-way/aerial.jpg", "Front of Home", 1024, 576],
       ["/images/homes/407-cannon-way/exterior.jpg", "Front of Home", 1440, 1016],
       ["https://www.phbchomes.com/wp-content/uploads/2025/11/CL-003-Raleigh-1024x683.webp", "Front of Home", 1024, 683],
       ["https://www.phbchomes.com/wp-content/uploads/2025/11/21-1024x683.jpg", "Back of Home", 1024, 683],
@@ -223,6 +222,7 @@ export const listingGalleries: Record<string, GalleryRoom[]> = {
   ]),
   "421-cannon-way": rooms("421 Cannon Way", [
     ["exterior", "Exterior", [
+      ["/images/homes/421-cannon-way/aerial.jpg", "Front of Home", 1024, 576],
       ["https://www.phbchomes.com/wp-content/uploads/2026/03/2-web-or-mls-BSV-2-1024x576.jpeg", "Westbrooke Farmhouse", 1024, 576],
       ["https://www.phbchomes.com/wp-content/uploads/2026/03/3-web-or-mls-BSV-3-1024x576.jpeg", "Westbrooke", 1024, 576],
       ["https://www.phbchomes.com/wp-content/uploads/2026/03/4-web-or-mls-BSV-4-1024x576.jpeg", "Westbrooke", 1024, 576],

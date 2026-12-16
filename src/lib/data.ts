@@ -372,10 +372,10 @@ export const homes: Home[] = [
     communitySlug: "the-cliffs-at-iron-valley",
     openHouse: "Open house Sunday 1–3pm",
     photo: {
-      src: "/images/homes/407-cannon-way/aerial.jpg",
+      src: "/images/homes/407-cannon-way/exterior.jpg",
       alt: "The Raleigh by Pine Hill Building Co. at 407 Cannon Way, Lebanon, PA",
-      width: 1024,
-      height: 576,
+      width: 1440,
+      height: 1016,
     },
   },
   {
@@ -393,10 +393,10 @@ export const homes: Home[] = [
     communitySlug: "the-cliffs-at-iron-valley",
     openHouse: "Open house Sunday 1–3pm",
     photo: {
-      src: img("2026/03/2-web-or-mls-BSV-2.jpeg"),
+      src: "/images/homes/421-cannon-way/aerial.jpg",
       alt: "The Westbrooke by Pine Hill Building Co. at 421 Cannon Way, Lebanon, PA",
-      width: 2048,
-      height: 1152,
+      width: 1024,
+      height: 576,
     },
   },
   {
