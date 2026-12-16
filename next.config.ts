@@ -7,6 +7,7 @@ function redirect(source: string, destination: string) {
 const nextConfig: NextConfig = {
   transpilePackages: ["react-pageflip", "page-flip"],
   images: {
+    qualities: [75, 90],
     remotePatterns: [
       { protocol: "https", hostname: "www.phbchomes.com" },
       { protocol: "https", hostname: "cdn.sanity.io" },

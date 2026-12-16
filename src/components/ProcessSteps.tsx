@@ -10,9 +10,12 @@ export function ProcessSteps({ steps }: { steps: Step[] }) {
       {steps.map((step, index) => {
         const reverse = index % 2 === 1;
         return (
-          <section key={step.title} className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <section
+            key={step.title}
+            className="grid lg:h-[36rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
+          >
             <div
-              className={`flex min-w-0 flex-col justify-center px-6 py-14 sm:px-10 sm:py-20 lg:px-16 lg:py-24 ${
+              className={`flex min-w-0 flex-col justify-center px-6 py-14 sm:px-10 sm:py-16 lg:h-full lg:px-16 lg:py-12 ${
                 reverse ? "bg-surface lg:order-2" : "bg-background"
               }`}
             >
@@ -28,7 +31,7 @@ export function ProcessSteps({ steps }: { steps: Step[] }) {
               ) : null}
             </div>
             <div
-              className={`relative min-w-0 aspect-[5/3] w-full lg:aspect-auto lg:min-h-full ${
+              className={`relative min-w-0 aspect-[5/3] w-full overflow-hidden lg:aspect-auto lg:h-full lg:min-h-0 ${
                 reverse ? "lg:order-1" : ""
               }`}
             >
@@ -36,6 +39,7 @@ export function ProcessSteps({ steps }: { steps: Step[] }) {
                 src={step.photo.src}
                 alt={step.photo.alt}
                 fill
+                quality={90}
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className={`object-cover ${step.photo.objectPosition ?? "object-center"}`}
               />
