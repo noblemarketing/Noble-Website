@@ -271,6 +271,11 @@ export async function getSoldHomes(): Promise<Home[]> {
   return (await getInventoryHomes()).filter((home) => home.status === "sold");
 }
 
+export async function getHomesByCommunity(slug: string): Promise<Home[]> {
+  const listed = (await getInventoryHomes()).filter((home) => home.communitySlug === slug);
+  return [...listed].sort((a, b) => Number(a.status === "sold") - Number(b.status === "sold"));
+}
+
 export async function getHomeBySlug(slug: string): Promise<Home | undefined> {
   return (await getInventoryHomes()).find((home) => home.slug === slug);
 }

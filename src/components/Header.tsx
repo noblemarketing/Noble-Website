@@ -251,6 +251,7 @@ export function Header() {
   const isNewHomesIndex = pathname === "/available-homes" || pathname === "/available-homes/";
   const isAboutIndex = pathname === "/about" || pathname === "/about/";
   const isCommunitiesIndex = pathname === "/communities" || pathname === "/communities/";
+  const isCommunityDetail = pathname.startsWith("/communities/") && !isCommunitiesIndex;
   const isSoldHomesIndex = pathname === "/sold-homes" || pathname === "/sold-homes/";
   const isLandIndex = pathname === "/build-on-your-land" || pathname === "/build-on-your-land/";
   const isGalleryIndex = pathname === "/gallery" || pathname === "/gallery/";
@@ -264,6 +265,7 @@ export function Header() {
       isNewHomesIndex ||
       isAboutIndex ||
       isCommunitiesIndex ||
+      isCommunityDetail ||
       isSoldHomesIndex ||
       isLandIndex ||
       isGalleryIndex ||
