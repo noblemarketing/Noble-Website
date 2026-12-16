@@ -24,9 +24,6 @@ export default function HomeDesignsPage() {
           <h1 className="mt-5 font-serif text-5xl leading-[1.12] text-on-dark sm:text-5xl lg:text-6xl">
             Home Designs
           </h1>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-on-dark/90 sm:mt-5 sm:text-base lg:text-lg">
-            Find the One That Feels Like Yours
-          </p>
         </div>
       </section>
 

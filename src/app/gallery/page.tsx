@@ -25,9 +25,6 @@ export default async function GalleryPage({
           <h1 className="font-serif text-5xl leading-[1.12] text-on-dark sm:text-5xl lg:text-6xl">
             Photo Gallery
           </h1>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-on-dark/90 sm:mt-5 sm:text-base lg:text-lg">
-            Kitchens, baths, exteriors, and the rooms in between.
-          </p>
         </div>
       </section>
 
