@@ -33,6 +33,9 @@ function rooms(home: string, groups: [string, string, [string, string, number, n
 
 export const listingGalleries: Record<string, GalleryRoom[]> = {
   "401-jamesfield-dr": rooms("401 Jamesfield Drive", [
+    ["exterior", "Exterior", [
+      ["/images/homes/401-jamesfield-dr/exterior.jpg", "Front of Home", 1536, 1023],
+    ]],
     ["kitchen", "Kitchen", [
       ["https://www.phbchomes.com/wp-content/uploads/2025/08/BSV-57-1024x681.jpg", "Charleston II Kitchen", 1024, 681],
       ["https://www.phbchomes.com/wp-content/uploads/2025/08/BSV-64-1-1024x683.jpg", "Kitchen", 1024, 683],
