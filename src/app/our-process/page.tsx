@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ButtonLink } from "@/components/Button";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { processPage } from "@/lib/data";
 
@@ -28,43 +29,28 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <section className="bg-linen px-4 py-16 sm:px-6 sm:py-24">
-        <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:gap-20">
-            <div className="flex min-w-0 flex-1 gap-5 sm:gap-6">
-              <span className="w-px shrink-0 self-stretch bg-gold" aria-hidden />
-              <div className="min-w-0 flex-1">
-                <p className="eyebrow text-gold">{page.introEyebrow}</p>
-                <h2 className="mt-3 max-w-2xl font-serif text-3xl text-primary sm:text-4xl lg:text-[2.75rem]">
-                  {page.introTitle}
-                </h2>
-                <div className="mt-5 max-w-2xl space-y-5 text-pretty text-lg leading-relaxed text-foreground-muted">
-                  {page.introBody.map((paragraph) => (
-                    <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-                  ))}
-                </div>
-              </div>
-            </div>
-            <nav aria-label="Process steps" className="w-full shrink-0 lg:max-w-sm">
-              <ol>
-                {page.steps.map((step) => (
-                  <li key={step.number} className="border-t border-walnut/10 last:border-b">
-                    <a
-                      href={`#step-${step.number}`}
-                      className="group draw-underline-host flex items-baseline gap-4 py-4"
-                    >
-                      <span className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-gold">
-                        {step.number}
-                      </span>
-                      <span className="font-serif text-xl text-primary sm:text-2xl">
-                        <span className="draw-underline draw-underline-bar">{step.title}</span>
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          </div>
+      <section className="bg-linen px-4 py-20 sm:px-6 sm:py-28">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-primary">
+            {page.introEyebrow}
+          </p>
+          <h2 className="mx-auto mt-6 max-w-3xl font-serif text-4xl leading-[1.15] text-primary sm:text-5xl lg:text-[3.5rem] lg:leading-[1.12]">
+            {page.introTitle.split(", ").map((line, index, lines) => (
+              <span key={line}>
+                {index === 0 ? `${line},` : line}
+                {index < lines.length - 1 ? <br /> : null}
+              </span>
+            ))}
+          </h2>
+          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-foreground-muted">
+            {page.introBody[0]}
+          </p>
+          <ButtonLink href={page.introHref} variant="walnut" className="mt-10">
+            {page.introCta}
+            <span aria-hidden className="ml-2">
+              →
+            </span>
+          </ButtonLink>
         </div>
       </section>
 
