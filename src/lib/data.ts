@@ -33,6 +33,7 @@ export const homeLayoutFeatures: Record<string, HomeLayoutFeature[]> = {
   "840-wheatfield-ln": ["first-floor-living"],
   "407-cannon-way": ["first-floor-living", "first-floor-bedroom"],
   "421-cannon-way": ["first-floor-bedroom"],
+  "11-sailfish-dr": ["first-floor-bedroom"],
 };
 
 export function garageCars(home: Home): 2 | 3 | null {
@@ -396,6 +397,26 @@ export const homes: Home[] = [
       alt: "The Westbrooke by Pine Hill Building Co. at 421 Cannon Way, Lebanon, PA",
       width: 2048,
       height: 1152,
+    },
+  },
+  {
+    slug: "11-sailfish-dr",
+    address: "11 Sailfish Drive",
+    city: "Mechanicsburg",
+    state: "PA",
+    price: 1850000,
+    status: "sold",
+    beds: 5,
+    baths: 5.5,
+    sqft: 5674,
+    garage: "4 Car Garage",
+    designSlug: "11-sailfish",
+    communitySlug: "cumberland-county-homesites",
+    photo: {
+      src: "https://www.phbchomes.com/wp-content/uploads/2024/09/11-Sailfish.jpg",
+      alt: "11 Sailfish Drive by Pine Hill Building Co. in Mechanicsburg, PA",
+      width: 1556,
+      height: 1011,
     },
   },
 ];
@@ -833,22 +854,6 @@ export const homeDesigns: HomeDesign[] = [
       alt: "The 8 Sailfish home design by Pine Hill Building Co.",
       width: 1536,
       height: 1024,
-    },
-  },
-  {
-    slug: "11-sailfish",
-    name: "11 Sailfish",
-    beds: 5,
-    baths: 5.5,
-    sqft: 5674,
-    garage: "4 Car Garage",
-    stories: 2,
-    masterFloor: "Second floor",
-    photo: {
-      src: "https://www.phbchomes.com/wp-content/uploads/2024/09/11-Sailfish.jpg",
-      alt: "The 11 Sailfish home design by Pine Hill Building Co.",
-      width: 1556,
-      height: 1011,
     },
   },
 ];
