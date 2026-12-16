@@ -62,7 +62,7 @@ export function DesignListing({
               </p>
             )}
             <div className="mt-8 flex flex-wrap gap-3">
-              <ScheduleTourButton>Talk to Our Team</ScheduleTourButton>
+              <ScheduleTourButton>Contact Us</ScheduleTourButton>
               <ButtonLink href={`tel:${site.phoneTel}`} variant="secondary" external>
                 Call {site.phoneDisplay}
               </ButtonLink>

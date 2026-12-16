@@ -41,7 +41,7 @@ export default function LandPage() {
             </p>
           ))}
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <ButtonLink href="/contact/">Talk to Our Team</ButtonLink>
+            <ButtonLink href="/contact/">Contact Us</ButtonLink>
             <ButtonLink href="/home-designs/" variant="secondary">
               Explore Home Designs
             </ButtonLink>
