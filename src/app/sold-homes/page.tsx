@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { StatusBadge } from "@/components/StatusBadge";
 import { Testimonials } from "@/components/Testimonials";
-import { formatPrice, reviews } from "@/lib/data";
+import { designBySlug, formatPrice, reviews } from "@/lib/data";
 import { getSoldHomes } from "@/lib/inventory";
 
 export const metadata = { title: "Sold Homes" };
@@ -35,7 +35,9 @@ export default async function SoldHomesPage() {
 
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {sold.map((home) => (
+          {sold.map((home) => {
+            const design = designBySlug(home.designSlug);
+            return (
             <Link
               key={home.slug}
               href={`/available-homes/${home.slug}/`}
@@ -52,7 +54,12 @@ export default async function SoldHomesPage() {
                 <StatusBadge status={home.status} />
               </div>
               <div className="p-4">
-                <h2 className="font-serif text-2xl">{home.address}</h2>
+                {design ? (
+                  <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-gold">
+                    The {design.name}
+                  </p>
+                ) : null}
+                <h2 className={`${design ? "mt-1" : ""} font-serif text-2xl`}>{home.address}</h2>
                 <p className="text-sm text-foreground-muted">
                   {home.city}, {home.state}
                 </p>
@@ -63,7 +70,8 @@ export default async function SoldHomesPage() {
                 </p>
               </div>
             </Link>
-          ))}
+            );
+          })}
         </div>
       </div>
 

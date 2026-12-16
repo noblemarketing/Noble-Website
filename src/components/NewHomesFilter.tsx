@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   type Home,
   communities,
+  designBySlug,
   formatPrice,
   garageCars,
   homeLayoutFeatures,
@@ -259,7 +260,9 @@ export function NewHomesFilter({
         ) : null}
 
       <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((home) => (
+        {filtered.map((home) => {
+          const design = designBySlug(home.designSlug);
+          return (
           <Link
             key={home.slug}
             href={`/available-homes/${home.slug}/`}
@@ -267,7 +270,12 @@ export function NewHomesFilter({
           >
             <HomeCardPhoto home={home} sizes="33vw" />
             <div className="p-4">
-              <h2 className="font-serif text-2xl">{home.address}</h2>
+              {design ? (
+                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-gold">
+                  The {design.name}
+                </p>
+              ) : null}
+              <h2 className={`${design ? "mt-1" : ""} font-serif text-2xl`}>{home.address}</h2>
               <p className="text-sm text-foreground-muted">
                 {home.city}, {home.state}
               </p>
@@ -278,7 +286,8 @@ export function NewHomesFilter({
               </p>
             </div>
           </Link>
-        ))}
+          );
+        })}
       </div>
       {filtered.length === 0 ? (
         <p className="mt-8 text-foreground-muted">No homes match these filters. Try clearing one or two.</p>
