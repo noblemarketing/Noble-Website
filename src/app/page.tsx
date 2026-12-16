@@ -12,7 +12,6 @@ import {
   aboutBandCopy,
   aboutBandPhoto,
   aboutPage,
-  availableHomes,
   differenceCopy,
   differencePhoto,
   formatPrice,
@@ -24,6 +23,7 @@ import {
   planWatermarks,
   reviews,
 } from "@/lib/data";
+import { getAvailableHomes } from "@/lib/inventory";
 import { site } from "@/lib/site";
 
 function MarkedCopy({ text, as: Tag = "p", className }: { text: string; as?: "p" | "h2"; className?: string }) {
@@ -37,8 +37,8 @@ function MarkedCopy({ text, as: Tag = "p", className }: { text: string; as?: "p"
   );
 }
 
-export default function HomePage() {
-  const homes = availableHomes(3);
+export default async function HomePage() {
+  const homes = await getAvailableHomes(3);
 
   return (
     <>

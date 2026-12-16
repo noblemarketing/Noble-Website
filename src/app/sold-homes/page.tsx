@@ -2,12 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { StatusBadge } from "@/components/StatusBadge";
 import { Testimonials } from "@/components/Testimonials";
-import { formatPrice, homes, reviews } from "@/lib/data";
+import { formatPrice, reviews } from "@/lib/data";
+import { getSoldHomes } from "@/lib/inventory";
 
 export const metadata = { title: "Sold Homes" };
+export const dynamic = "force-dynamic";
 
-export default function SoldHomesPage() {
-  const sold = homes.filter((home) => home.status === "sold");
+export default async function SoldHomesPage() {
+  const sold = await getSoldHomes();
 
   return (
     <>
