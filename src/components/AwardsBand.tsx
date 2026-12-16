@@ -23,7 +23,7 @@ export function AwardsSection({
         fill
         sizes="100vw"
         aria-hidden
-        className="object-cover object-[center_70%] opacity-[0.12]"
+        className="object-cover object-[center_70%] opacity-[0.04]"
       />
       <div className="relative z-10 mx-auto max-w-5xl text-center">
         <p className="eyebrow text-gold">{eyebrow}</p>
