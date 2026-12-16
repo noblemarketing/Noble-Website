@@ -667,7 +667,7 @@ export const designDetails: Record<string, DesignDetails> = {
         height: 683,
       },
     ],
-    planPdf: "https://www.phbchomes.com/wp-content/uploads/2024/10/THE-CHARLOTTE-Brochure-Website.pdf",
+    planPdf: "/brochures/The-Charlotte.pdf",
     matterport: "https://my.matterport.com/show/?m=Se8HETQ5sFp",
   },
   "charleston-ii": {
@@ -1258,7 +1258,7 @@ export const designDetails: Record<string, DesignDetails> = {
         height: 3360,
       },
     ],
-    planPdf: "https://www.phbchomes.com/wp-content/uploads/2020/05/RALEIGH-2505-SALES-PLAN.pdf",
+    planPdf: "/brochures/The-Raleigh.pdf",
     matterport: "https://my.matterport.com/show/?m=P4LcK2FwudP",
   },
   "westbrooke": {
@@ -1684,7 +1684,7 @@ export const designDetails: Record<string, DesignDetails> = {
         height: 1364,
       },
     ],
-    planPdf: "https://www.phbchomes.com/wp-content/uploads/2026/02/WESTBROOKE-3029-SALES-PLAN.pdf",
+    planPdf: "/brochures/The-Westbrooke.pdf",
   },
   "breckenridge": {
     stories: "Two story",
@@ -1862,7 +1862,7 @@ export const designDetails: Record<string, DesignDetails> = {
         height: 4176,
       },
     ],
-    planPdf: "https://www.phbchomes.com/wp-content/uploads/2023/08/Breckenridge-11X17-brochure.pdf",
+    planPdf: "/brochures/The-Breckenridge.pdf",
   },
   "palisade": {
     stories: "Two story",
@@ -2394,7 +2394,7 @@ export const designDetails: Record<string, DesignDetails> = {
         height: 1700,
       },
     ],
-    planPdf: "https://www.phbchomes.com/wp-content/uploads/2023/12/SL-015-Palisade-marketing-plan-12.14.2023.pdf",
+    planPdf: "/brochures/The-Palisade.pdf",
     matterport: "https://my.matterport.com/show/?m=1AF7ZbP4BnG",
   },
   "the-ashburn": {
@@ -2641,7 +2641,7 @@ export const designDetails: Record<string, DesignDetails> = {
         height: 826,
       },
     ],
-    planPdf: "https://www.phbchomes.com/wp-content/uploads/2024/02/ASHBURN-Brochure-website.pdf",
+    planPdf: "/brochures/The-Ashburn.pdf",
   },
   "asheville": {
     stories: "Two story",
@@ -2747,7 +2747,7 @@ export const designDetails: Record<string, DesignDetails> = {
         height: 1920,
       },
     ],
-    planPdf: "https://www.phbchomes.com/wp-content/uploads/2020/05/ASHEVILLE-2592-SALES-PLAN.pdf",
+    planPdf: "/brochures/The-Ashville.pdf",
   },
   "aspen": {
     stories: "Two story",
@@ -3228,7 +3228,7 @@ export const designDetails: Record<string, DesignDetails> = {
       "Personalize The Brenley with an array of optional architectural and design features, including stained cased openings, stained ceiling beams, accent trim walls, a fireplace, and vaulted or tray ceilings in the Owner’s Suite. Additional selections and custom details provide even more opportunities to create a home that reflects your individual style.",
       "The Brenley — sophisticated single-floor living, thoughtfully designed for comfort, convenience, and the way you live.",
     ],
-    planPdf: "https://www.phbchomes.com/wp-content/uploads/2026/08/PHBC_Brenlley-marketing-brochure-JF-07.14.2026.pdf",
+    planPdf: "/brochures/The-Brenley.pdf",
   },
   "cedaridge": {
     stories: "Two story",
@@ -3604,7 +3604,7 @@ export const designDetails: Record<string, DesignDetails> = {
         height: 683,
       },
     ],
-    planPdf: "https://www.phbchomes.com/wp-content/uploads/2022/06/SR-002-Cedaridge-MARKETING.pdf",
+    planPdf: "/brochures/The-Cedaridge.pdf",
   },
   "davidson": {
     stories: "Two story",
@@ -3872,7 +3872,7 @@ export const designDetails: Record<string, DesignDetails> = {
         height: 1392,
       },
     ],
-    planPdf: "https://www.phbchomes.com/wp-content/uploads/2022/02/DAVIDSON-3836-SALES-PLAN.pdf",
+    planPdf: "/brochures/The-Davidson.pdf",
     matterport: "https://my.matterport.com/show/?m=FD1Hcry2oed",
   },
   "decatur": {
@@ -3887,7 +3887,7 @@ export const designDetails: Record<string, DesignDetails> = {
       "The Decatur — open living, distinctive architectural details, and thoughtful spaces designed for the way you live.",
       "Photos and plans may depict a previously built Decatur home and may include upgrades, selections, and optional features that are not included as standard in every Decatur model.",
     ],
-    planPdf: "https://www.phbchomes.com/wp-content/uploads/2026/02/Decatur-11X17-brochure.pdf",
+    planPdf: "/brochures/The-Decatur.pdf",
   },
   "the-elkridge": {
     stories: "Two story",
@@ -4751,7 +4751,7 @@ export const designDetails: Record<string, DesignDetails> = {
         height: 1668,
       },
     ],
-    planPdf: "https://www.phbchomes.com/wp-content/uploads/2023/09/CUSTOM-RANCH.pdf",
+    planPdf: "/brochures/The-McHenry.pdf",
     matterport: "https://my.matterport.com/show/?m=eMWt88uyn4n",
   },
   "montgomery": {
@@ -4766,7 +4766,7 @@ export const designDetails: Record<string, DesignDetails> = {
       "Personalize The Montgomery with an array of optional architectural and design features, including stained cased openings, stained ceiling beams, a Morning Room off the Kitchen, a fireplace, metal staircase railing, and additional selections designed to reflect your individual style.",
       "The Montgomery — spacious living, thoughtful functionality, and sophisticated details designed to make every space feel like home.",
     ],
-    planPdf: "https://www.phbchomes.com/wp-content/uploads/2020/09/PHBC-Montgomery-Sc31.pdf",
+    planPdf: "/brochures/The-Montgomery.pdf",
   },
   "stillwater": {
     stories: "Two story",
@@ -4938,7 +4938,7 @@ export const designDetails: Record<string, DesignDetails> = {
         height: 2780,
       },
     ],
-    planPdf: "https://www.phbchomes.com/wp-content/uploads/2025/12/Stillwater-11X17-brochure.pdf",
+    planPdf: "/brochures/The-Stillwater.pdf",
   },
   "stockton": {
     stories: "Two story",
@@ -4951,7 +4951,7 @@ export const designDetails: Record<string, DesignDetails> = {
       "Optional features allow you to make The Stockton uniquely yours, including stained cased openings, glass-panel walls, stained ceiling beams, accent trim walls, a fireplace, metal staircase railing, and many additional selections designed to reflect your individual style.",
       "The Stockton — sophisticated design, functional living, and the flexibility to create a home that is truly your own.",
     ],
-    planPdf: "https://www.phbchomes.com/wp-content/uploads/2026/08/STOCKTON-3950-Sales-Plan-JF-1.11.2026.pdf",
+    planPdf: "/brochures/The-Stockton.pdf",
   },
   "telluride": {
     stories: "Two story",
@@ -5525,7 +5525,7 @@ export const designDetails: Record<string, DesignDetails> = {
         height: 1920,
       },
     ],
-    planPdf: "https://www.phbchomes.com/wp-content/uploads/2020/05/WINSTON-2032-SALES-PLAN-1.pdf",
+    planPdf: "/brochures/The-Winston.pdf",
   },
   "woodville": {
     stories: "One story",
@@ -5540,7 +5540,7 @@ export const designDetails: Record<string, DesignDetails> = {
       "Additional selections and custom details provide even more opportunities to create a Winston that reflects your individual style.",
       "The Woodville — comfortable single-floor living, thoughtful functionality, and personalized details designed around the way you live.",
     ],
-    planPdf: "https://www.phbchomes.com/wp-content/uploads/2026/08/PHBC_Woodville-marketing-brochure-JF-04.28.2026.pdf",
+    planPdf: "/brochures/The-Woodville.pdf",
   },
   "8-sailfish": {
     stories: "Two story",
@@ -6292,12 +6292,16 @@ export const designDetails: Record<string, DesignDetails> = {
         height: 1700,
       },
     ],
-    planPdf: "https://www.phbchomes.com/wp-content/uploads/2024/09/SL-034-00-marketing-plan_09.23.2024.pdf",
+    planPdf: "/brochures/The-11-Sailfish.pdf",
   },
 };
 
 export function detailsForDesign(slug: string): DesignDetails {
   return designDetails[slug] ?? {};
+}
+
+export function brochureFileName(name: string) {
+  return `The-${name.replace(/\s+/g, "-")}.pdf`;
 }
 
 export function designPhotos(
