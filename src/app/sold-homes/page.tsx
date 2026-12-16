@@ -25,10 +25,10 @@ export default function SoldHomesPage() {
           <p className="eyebrow text-on-dark">
             {sold.length} {sold.length === 1 ? "home" : "homes"} sold
           </p>
-          <h1 className="mt-5 font-serif text-4xl leading-snug text-on-dark sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 font-serif text-5xl leading-[1.12] text-on-dark sm:text-5xl lg:text-6xl">
             Sold Homes
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-on-dark/90">
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-on-dark/90 sm:mt-5 sm:text-base lg:text-lg">
             Homes we've already built and handed over.
           </p>
         </div>

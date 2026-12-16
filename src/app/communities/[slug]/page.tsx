@@ -21,8 +21,8 @@ export default async function CommunityPage({ params }: { params: Promise<{ slug
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
-      <h1 className="font-serif text-4xl">{community.name}</h1>
-      <p className="mt-2 text-foreground-muted">{community.summary}</p>
+      <h1 className="font-serif text-5xl">{community.name}</h1>
+      <p className="mt-2 text-sm text-foreground-muted sm:text-base">{community.summary}</p>
       <div className="relative mt-8 aspect-[16/9]">
         <Image src={community.photo.src} alt={community.photo.alt} fill className="object-cover" sizes="100vw" />
       </div>

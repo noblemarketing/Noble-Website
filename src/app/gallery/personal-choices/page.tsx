@@ -28,10 +28,10 @@ export default function PersonalChoicesPage() {
         <div className="absolute inset-0 bg-walnut/65" />
         <div className="relative z-10 mx-auto flex min-h-[55vh] max-w-4xl flex-col items-center justify-center px-4 py-20 text-center sm:min-h-[70vh] sm:px-6">
           <p className="eyebrow text-on-dark">Personal</p>
-          <h1 className="mt-5 font-serif text-4xl uppercase tracking-[0.12em] leading-snug text-on-dark sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 font-serif text-5xl uppercase tracking-[0.12em] leading-[1.12] text-on-dark sm:text-5xl lg:text-6xl">
             Choices
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-on-dark/90">{headline}</p>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-on-dark/90 sm:mt-5 sm:text-base lg:text-lg">{headline}</p>
           <p className="mt-4 max-w-xl text-base text-on-dark/80">{body}</p>
         </div>
       </section>

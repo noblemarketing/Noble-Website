@@ -82,7 +82,7 @@ export function HomeListing({
           {design ? (
             <p className="eyebrow text-gold">The {design.name}</p>
           ) : null}
-          <h1 className="mt-3 font-serif text-4xl leading-snug text-primary sm:text-5xl lg:text-6xl">
+          <h1 className="mt-3 font-serif text-5xl leading-[1.12] text-primary sm:text-5xl lg:text-6xl">
             {home.address}
           </h1>
           <p className="mt-4 font-serif text-2xl text-gold sm:text-3xl">{formatPrice(home.price)}</p>

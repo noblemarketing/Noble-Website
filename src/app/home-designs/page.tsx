@@ -21,10 +21,10 @@ export default function HomeDesignsPage() {
         <div className="absolute inset-0 bg-walnut/65" />
         <div className="relative z-10 mx-auto flex min-h-[55vh] max-w-4xl flex-col items-center justify-center px-4 py-20 text-center sm:min-h-[70vh] sm:px-6">
           <p className="eyebrow text-on-dark">28 Unique Pine Hill Building Co. plans</p>
-          <h1 className="mt-5 font-serif text-4xl leading-snug text-on-dark sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 font-serif text-5xl leading-[1.12] text-on-dark sm:text-5xl lg:text-6xl">
             Home Designs
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-on-dark/90">
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-on-dark/90 sm:mt-5 sm:text-base lg:text-lg">
             Find the One That Feels Like Yours
           </p>
         </div>
