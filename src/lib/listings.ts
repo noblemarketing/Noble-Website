@@ -240,7 +240,7 @@ export const listingDetails: Record<string, ListingDetails> = {
     map: { lat: 40.1235829, lng: -76.3309548 },
     description: [
       "The Charleston II in Jamesfield. Five bedrooms and 4.5 baths, with vaulted ceilings in the dining area and the primary suite. An open main level with a family room fireplace, a covered patio with a second fireplace, and a 3-car garage.",
-      "Interior photos are of a similar home. 401 Jamesfield Drive will have similar finishes and selections.",
+      "Interior photos are of a similar home.",
     ],
     schools: {
       elementary: "Reidenbaugh Elementary",

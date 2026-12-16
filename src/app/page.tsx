@@ -26,6 +26,8 @@ import {
 import { getAvailableHomes } from "@/lib/inventory";
 import { site } from "@/lib/site";
 
+export const dynamic = "force-dynamic";
+
 function MarkedCopy({ text, as: Tag = "p", className }: { text: string; as?: "p" | "h2"; className?: string }) {
   const marked = text.startsWith("[placeholder]");
   const clean = text.replace(/^\[placeholder\]\s*/, "");
