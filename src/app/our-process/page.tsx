@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { processPage } from "@/lib/data";
+import { site } from "@/lib/site";
 
 export const metadata = { title: "Our Process" };
 
@@ -31,19 +32,28 @@ export default function ProcessPage() {
 
       <section className="bg-linen px-4 py-16 sm:px-6 sm:py-24">
         <div className="mx-auto max-w-7xl">
-          <div className="flex gap-5 sm:gap-6">
-            <span className="w-px shrink-0 self-stretch bg-gold" aria-hidden />
-            <div className="min-w-0 flex-1">
-              <p className="eyebrow text-gold">{page.introEyebrow}</p>
-              <h2 className="mt-3 max-w-2xl font-serif text-3xl text-primary sm:text-4xl lg:text-[2.75rem]">
-                {page.introTitle}
-              </h2>
-              <div className="mt-5 max-w-2xl space-y-5 text-lg leading-relaxed text-foreground-muted">
-                {page.introBody.map((paragraph) => (
-                  <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-                ))}
+          <div className="flex items-center gap-8 lg:gap-16">
+            <div className="flex min-w-0 flex-1 gap-5 sm:gap-6">
+              <span className="w-px shrink-0 self-stretch bg-gold" aria-hidden />
+              <div className="min-w-0 flex-1">
+                <p className="eyebrow text-gold">{page.introEyebrow}</p>
+                <h2 className="mt-3 max-w-2xl font-serif text-3xl text-primary sm:text-4xl lg:text-[2.75rem]">
+                  {page.introTitle}
+                </h2>
+                <div className="mt-5 max-w-2xl space-y-5 text-pretty text-lg leading-relaxed text-foreground-muted">
+                  {page.introBody.map((paragraph) => (
+                    <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+                  ))}
+                </div>
               </div>
             </div>
+            <Image
+              src={site.logos.stackedDark.src}
+              alt={site.logos.stackedDark.alt}
+              width={site.logos.stackedDark.width}
+              height={site.logos.stackedDark.height}
+              className="hidden h-24 w-auto shrink-0 object-contain md:block lg:h-28"
+            />
           </div>
         </div>
       </section>
