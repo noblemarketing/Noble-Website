@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AwardsSection } from "@/components/AwardsBand";
 import { InspirationGallery } from "@/components/InspirationGallery";
 import { PlanWatermark } from "@/components/PlanWatermark";
 import { Testimonials } from "@/components/Testimonials";
@@ -8,7 +9,8 @@ export const metadata = { title: "About Us" };
 export const dynamic = "force-dynamic";
 
 export default function AboutPage() {
-  const { hero, eyebrow, title, body, closer, photo } = aboutPage;
+  const { hero, eyebrow, title, body, closer, photo, awardsEyebrow, awardsTitle, awardsBody } =
+    aboutPage;
 
   return (
     <>
@@ -100,6 +102,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <AwardsSection eyebrow={awardsEyebrow} title={awardsTitle} body={awardsBody} />
 
       <Testimonials reviews={reviews} />
 

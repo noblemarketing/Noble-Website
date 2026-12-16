@@ -979,6 +979,9 @@ export const aboutPage = {
     width: 1022,
     height: 610,
   },
+  awardsEyebrow: "Recognition",
+  awardsTitle: "Award-winning homes",
+  awardsBody: "Parade of Homes and Fulton Bank honors for homes built across Central PA.",
 };
 
 export const aboutTeam = [
