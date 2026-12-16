@@ -176,6 +176,7 @@ export const listingGalleries: Record<string, GalleryRoom[]> = {
   ]),
   "407-cannon-way": rooms("407 Cannon Way", [
     ["exterior", "Exterior", [
+      ["/images/homes/407-cannon-way/aerial.jpg", "Front of Home", 1024, 576],
       ["/images/homes/407-cannon-way/exterior.jpg", "Front of Home", 1440, 1016],
       ["https://www.phbchomes.com/wp-content/uploads/2025/11/CL-003-Raleigh-1024x683.webp", "Front of Home", 1024, 683],
       ["https://www.phbchomes.com/wp-content/uploads/2025/11/21-1024x683.jpg", "Back of Home", 1024, 683],
