@@ -71,8 +71,14 @@ export default function RootLayout({
         </main>
         <FindHomeBand />
         <Footer />
-        <BackToTop />
-        <CallNicole />
+        <div className="pointer-events-none fixed inset-x-0 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-[45] flex items-center justify-between px-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]">
+          <div className="pointer-events-auto">
+            <BackToTop />
+          </div>
+          <div className="pointer-events-auto">
+            <CallNicole />
+          </div>
+        </div>
       </body>
     </html>
   );
