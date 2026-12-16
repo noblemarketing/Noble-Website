@@ -6,7 +6,7 @@ import { Testimonials } from "@/components/Testimonials";
 import { contactPage, reviews } from "@/lib/data";
 import { site } from "@/lib/site";
 
-export const metadata = { title: "Contact Us" };
+export const metadata = { title: "Contact Us", description: site.description };
 
 export default function ContactPage() {
   const page = contactPage;

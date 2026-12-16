@@ -3,9 +3,11 @@ import Image from "next/image";
 import { ButtonLink } from "@/components/Button";
 import { Lookbook } from "@/components/Lookbook";
 import { personalChoicesPage } from "@/lib/data";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Personal Choices",
+  description: site.description,
   robots: { index: false, follow: false },
 };
 

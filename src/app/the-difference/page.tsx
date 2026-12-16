@@ -2,8 +2,9 @@ import Image from "next/image";
 import { AwardsSection } from "@/components/AwardsBand";
 import { ButtonLink } from "@/components/Button";
 import { differencePage } from "@/lib/data";
+import { site } from "@/lib/site";
 
-export const metadata = { title: "The PHBC Difference" };
+export const metadata = { title: "The PHBC Difference", description: site.description };
 
 export default function DifferencePage() {
   const page = differencePage;

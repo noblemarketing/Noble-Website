@@ -3,8 +3,12 @@ import { CommunitiesMap } from "@/components/CommunitiesMap";
 import { NewHomesFilter } from "@/components/NewHomesFilter";
 import { communities } from "@/lib/data";
 import { getAvailableHomes, getAvailableHomesPageCopy } from "@/lib/inventory";
+import { site } from "@/lib/site";
 
-export const metadata = { title: "Available Homes" };
+export const metadata = {
+  title: "Available Homes",
+  description: site.inventoryDescription,
+};
 export const dynamic = "force-dynamic";
 
 export default async function AvailableHomesPage({

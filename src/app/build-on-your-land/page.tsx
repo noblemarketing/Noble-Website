@@ -2,8 +2,9 @@ import Image from "next/image";
 import { ButtonLink } from "@/components/Button";
 import { HowItWorks } from "@/components/HowItWorks";
 import { landPage } from "@/lib/data";
+import { site } from "@/lib/site";
 
-export const metadata = { title: "Build On Your Land" };
+export const metadata = { title: "Build On Your Land", description: site.description };
 
 export default function LandPage() {
   const { eyebrow, headline, hero, body } = landPage;

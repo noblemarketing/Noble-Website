@@ -2,8 +2,9 @@ import Image from "next/image";
 import { ButtonLink } from "@/components/Button";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { processPage } from "@/lib/data";
+import { site } from "@/lib/site";
 
-export const metadata = { title: "Our Process" };
+export const metadata = { title: "Our Process", description: site.description };
 
 export default function ProcessPage() {
   const page = processPage;

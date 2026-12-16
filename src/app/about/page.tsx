@@ -5,8 +5,9 @@ import { InspirationGallery } from "@/components/InspirationGallery";
 import { PlanWatermark } from "@/components/PlanWatermark";
 import { Testimonials } from "@/components/Testimonials";
 import { aboutPage, aboutTeam, planWatermarks, reviews } from "@/lib/data";
+import { site } from "@/lib/site";
 
-export const metadata = { title: "About Us" };
+export const metadata = { title: "About Us", description: site.description };
 export const dynamic = "force-dynamic";
 
 export default function AboutPage() {

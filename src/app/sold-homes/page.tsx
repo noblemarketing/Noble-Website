@@ -4,8 +4,12 @@ import { StatusBadge } from "@/components/StatusBadge";
 import { Testimonials } from "@/components/Testimonials";
 import { designBySlug, formatPrice, reviews } from "@/lib/data";
 import { getSoldHomes } from "@/lib/inventory";
+import { site } from "@/lib/site";
 
-export const metadata = { title: "Sold Homes" };
+export const metadata = {
+  title: "Sold Homes",
+  description: site.inventoryDescription,
+};
 export const dynamic = "force-dynamic";
 
 export default async function SoldHomesPage() {
