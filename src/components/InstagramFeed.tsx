@@ -19,8 +19,8 @@ export function InstagramFeed() {
   return (
     <section className="on-dark bg-walnut text-on-dark" aria-labelledby="instagram-feed-heading">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-        <div className="flex flex-col gap-10 lg:grid lg:grid-cols-[minmax(16rem,0.34fr)_1fr] lg:items-start lg:gap-14 xl:gap-20">
-          <div className="flex flex-col items-center gap-5 text-center sm:gap-6">
+        <div className="flex flex-col gap-10 lg:grid lg:grid-cols-[minmax(16rem,0.34fr)_1fr] lg:items-center lg:gap-14 xl:gap-20">
+          <div className="flex h-full flex-col items-center justify-center gap-5 text-center sm:gap-6">
             <Image
               src="/images/logos/ph-stamp-light.png"
               alt="Pine Hill Building Co. stamp: Integrity. Pride. Passion."
