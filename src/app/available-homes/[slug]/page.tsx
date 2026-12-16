@@ -7,6 +7,7 @@ import {
   getListingBySlug,
   neighboringHomes,
 } from "@/lib/inventory";
+import { site } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -19,8 +20,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const home = await getHomeBySlug(slug);
-  if (!home) return { title: "Home" };
-  return { title: `${home.address}, ${home.city}` };
+  if (!home) return { title: "Home", description: site.inventoryDescription };
+  return { title: `${home.address}, ${home.city}`, description: site.inventoryDescription };
 }
 
 export default async function HomeDetailPage({ params }: { params: Promise<{ slug: string }> }) {

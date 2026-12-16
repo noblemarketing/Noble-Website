@@ -3,6 +3,8 @@ export const site = {
   shortName: "PHBC Homes",
   tagline: "Integrity. Pride. Passion.",
   description:
+    "Pine Hill Building Co. is a Lititz, Pennsylvania home builder creating thoughtfully designed homes across Lancaster County and Central PA.",
+  inventoryDescription:
     "Pine Hill Building Co. is a Lititz, Pennsylvania home builder creating thoughtfully designed new homes across Lancaster County and Central PA.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.phbchomes.com",
   phoneDisplay: "(717) 679-7927",
