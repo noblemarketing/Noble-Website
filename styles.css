@@ -14392,7 +14392,7 @@ body.page-contact #contact{
 body.page-contact .section.section-alt{
   background: #ffffff;
 }
-/* Contact page — editorial hero + two-column grid */
+/* Contact page — editorial hero + form */
 .page-contact main > .contact-page-hero:first-of-type{
   margin-top: 0;
 }
@@ -14472,29 +14472,11 @@ body.page-contact .section.section-alt{
 }
 .contact-page-grid{
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-  gap: clamp(32px, 5vw, 64px);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
 }
-.contact-page-grid__heading{
-  margin: 0 0 10px;
-  font-family: "Arome", ui-serif, Georgia, "Times New Roman", Times, serif;
-  font-size: calc(clamp(1.35rem, 2.35vw, 1.85rem) + var(--heading-size-add));
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #141210;
-}
-.contact-page-grid__sub{
-  margin: 0 0 clamp(18px, 2.5vw, 24px);
-  font-size: 15px;
-  line-height: 1.62;
-  color: rgba(20, 19, 17, 0.72);
-  max-width: 42ch;
-}
-.contact-page-grid__copy .contact-cards{
-  margin-top: 0;
-  gap: 14px;
+.contact-page-grid__form{
+  width: min(640px, 100%);
 }
 .contact-page-form-title{
   margin: 0 0 clamp(16px, 2.2vw, 22px);
@@ -14564,11 +14546,6 @@ body.page-contact .section.section-alt{
 .contact-referral a:hover{
   color: rgba(20, 19, 17, 0.78);
   text-decoration-color: rgba(20, 19, 17, 0.45);
-}
-@media (max-width: 900px){
-  .contact-page-grid{
-    grid-template-columns: 1fr;
-  }
 }
 @media (max-width: 600px){
   .page-contact .field-row{

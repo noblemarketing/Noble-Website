@@ -118,10 +118,6 @@ const REPLACEMENTS = [
     "A quick read on working with me before you reach out.",
   ],
   [
-    "Ways to reach Noble",
-    "Ways to reach me",
-  ],
-  [
     "Noble partnered on the full launch arc:",
     "I partnered on the full launch arc:",
   ],
