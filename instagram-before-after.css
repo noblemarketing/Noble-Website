@@ -57,6 +57,16 @@
   padding-bottom: clamp(16px, 3vh, 36px);
 }
 
+@media (min-width: 768px){
+  .ig-before-after--has-copy{
+    --ig-ba-copy-reserve: 9.5rem;
+  }
+  .ig-before-after.is-scrubbed .ig-before-after__stage{
+    gap: 14px;
+    padding-bottom: 18px;
+  }
+}
+
 .ig-before-after__copy{
   width: min(40rem, 100%);
   margin: 0;
@@ -105,6 +115,18 @@
   width: clamp(210px, calc((100svh - var(--site-header-height, 78px) - var(--ig-ba-copy-reserve)) * 0.44), 340px);
   max-width: 100%;
   margin: 0;
+}
+
+@media (min-width: 768px){
+  .ig-before-after__phones{
+    grid-template-columns: repeat(2, minmax(0, 390px));
+    gap: clamp(28px, 4vw, 68px);
+    width: min(100%, 960px);
+    padding: 8px 8px 12px;
+  }
+  .ig-before-after__phone{
+    width: clamp(230px, calc((100svh - var(--site-header-height, 78px) - var(--ig-ba-copy-reserve)) * 0.47), 390px);
+  }
 }
 
 .ig-before-after__motion{
@@ -272,12 +294,12 @@
 
 @media (max-width: 1100px){
   .ig-before-after__phones{
-    grid-template-columns: repeat(2, minmax(0, 280px));
-    width: min(100%, 700px);
+    grid-template-columns: repeat(2, minmax(0, 330px));
+    width: min(100%, 800px);
     gap: clamp(20px, 4vw, 48px);
   }
   .ig-before-after__phone{
-    width: clamp(190px, calc((100svh - var(--site-header-height, 78px) - var(--ig-ba-copy-reserve)) * 0.44), 280px);
+    width: clamp(210px, calc((100svh - var(--site-header-height, 78px) - var(--ig-ba-copy-reserve)) * 0.47), 330px);
   }
 }
 
