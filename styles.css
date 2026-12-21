@@ -18497,6 +18497,15 @@ body.page-home .home-services-stack{
   --stack-tab: clamp(64px, 7vw, 80px);
   --stack-head: 4.75rem;
   --stack-pin: 0px;
+  --stack-media-max: calc(
+    100dvh
+    - var(--stack-pin)
+    - var(--stack-head)
+    - (3 * var(--stack-tab))
+    - 4px
+    - clamp(8px, 1.6vw, 20px)
+    - clamp(16px, 3vw, 36px)
+  );
   position: relative;
   background: var(--color-white);
   padding: 0;
@@ -18617,9 +18626,10 @@ body.page-home .home-services-stack__media{
   margin: 0;
   min-height: 0;
   width: 100%;
-  height: 100%;
-  max-height: none;
+  height: auto;
+  max-height: min(100%, var(--stack-media-max));
   aspect-ratio: 4 / 3;
+  align-self: start;
   overflow: hidden;
   background: var(--color-cream-tint);
 }
@@ -18630,7 +18640,7 @@ body.page-home .home-services-stack__media img{
   object-fit: cover;
 }
 body.page-home .home-services-stack__media--social img{
-  object-position: center 48%;
+  object-position: center center;
 }
 body.page-home .home-services-stack__lead{
   margin: 0;
