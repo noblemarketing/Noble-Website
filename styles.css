@@ -8001,7 +8001,7 @@ body.portfolio-page--magazine .site-header.is-elevated{
   object-position: center 42%;
 }
 .portfolio-mag-card__media--by-anna-claire > img:first-child{
-  object-position: center 42%;
+  object-position: center 70%;
 }
 .portfolio-mag-card__logo-overlay--by-anna-claire{
   max-width: min(86%, calc(100% - 28px));
@@ -18222,7 +18222,7 @@ body.page-everflame-financial-case .work-case-hero__img{
   object-position: 72% center;
 }
 body.page-by-anna-claire-case .work-case-hero__img{
-  object-position: center;
+  object-position: center 72%;
   filter: none;
   transform: none;
 }
@@ -19242,6 +19242,10 @@ body.page-blog-post .blog-cascadia .blog-magazine__hero img{
   max-height: none;
   object-fit: cover;
   object-position: center center;
+}
+body.page-blog-post-by-anna-claire .blog-magazine__hero img,
+body.page-blog-post-by-anna-claire .blog-cascadia .blog-magazine__hero img{
+  object-position: center 64%;
 }
 body.page-blog-post .blog-cascadia .blog-magazine__hero::before{
   content: "";
