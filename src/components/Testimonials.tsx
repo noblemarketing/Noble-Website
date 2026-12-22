@@ -32,6 +32,13 @@ function splitAttribution(attribution: string) {
   return { name, detail };
 }
 
+function isHiddenReview(review: Review) {
+  return (
+    /dave\s+beiler/i.test(review.attribution) ||
+    /great houses,\s*highly professional staff!?/i.test(review.quote)
+  );
+}
+
 function fadeClass(active: boolean) {
   return `transition-opacity duration-500 ease-in-out motion-reduce:transition-none ${
     active ? "opacity-100" : "pointer-events-none opacity-0"
@@ -52,12 +59,13 @@ function Arrow({ dir }: { dir: "left" | "right" }) {
 }
 
 export function Testimonials({
-  reviews,
+  reviews: incoming,
   size = "default",
 }: {
   reviews: Review[];
   size?: "default" | "page";
 }) {
+  const reviews = incoming.filter((review) => !isHiddenReview(review));
   const [index, setIndex] = useState(0);
   const [shown, setShown] = useState(true);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
