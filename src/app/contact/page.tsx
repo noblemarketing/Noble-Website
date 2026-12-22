@@ -73,23 +73,25 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="bg-linen">
-        <div className="relative aspect-[16/8] min-h-[16rem] w-full sm:min-h-[22rem] lg:min-h-[28rem]">
+      <section className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="flex min-w-0 flex-col justify-center bg-linen px-6 py-14 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
+          <p className="eyebrow text-gold">{page.teamEyebrow}</p>
+          <h2 className="mt-3 max-w-xl font-serif text-3xl leading-snug text-primary sm:text-4xl lg:text-[2.5rem]">
+            {page.teamTitle}
+          </h2>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground-muted">{page.teamBody}</p>
+          <ButtonLink href={page.teamHref} className="mt-8 self-start">
+            {page.teamCta}
+          </ButtonLink>
+        </div>
+        <div className="relative min-w-0 aspect-[5/3] w-full">
           <Image
             src={page.teamPhoto.src}
             alt={page.teamPhoto.alt}
             fill
-            sizes="100vw"
-            className="object-cover object-[center_40%]"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover object-center"
           />
-        </div>
-        <div className="mx-auto max-w-3xl px-6 py-12 text-center sm:py-16">
-          <p className="eyebrow text-gold">{page.teamEyebrow}</p>
-          <h2 className="mt-3 font-serif text-3xl text-primary sm:text-4xl lg:text-[2.5rem]">{page.teamTitle}</h2>
-          <p className="mt-5 text-lg text-foreground-muted">{page.teamBody}</p>
-          <div className="mt-8 flex justify-center">
-            <ButtonLink href={page.teamHref}>{page.teamCta}</ButtonLink>
-          </div>
         </div>
       </section>
 
