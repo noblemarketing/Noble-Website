@@ -1053,7 +1053,7 @@ export const contactPage = {
   detailsEyebrow: "Get in touch",
   detailsTitle: "We're here when you're ready",
   detailsBody:
-    "Whether you're looking at an available home, a plan, or land you already own, the team at Pine Hill Building Co. would like to hear from you.",
+    "Whether you're looking at an available home, a custom home plan, or to build on land you already own, we would love to help get you to the next step.",
   formTitle: "Send a note",
   teamEyebrow: "Our team",
   teamTitle: "The faces behind your home",
