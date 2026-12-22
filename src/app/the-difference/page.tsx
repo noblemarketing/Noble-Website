@@ -72,6 +72,8 @@ export default function DifferencePage() {
         </div>
       </section>
 
+      <AwardsSection eyebrow={page.awardsEyebrow} title={page.awardsTitle} body={page.awardsBody} />
+
       <section className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="relative min-w-0 aspect-[5/3] w-full lg:aspect-auto lg:min-h-full">
           <Image
@@ -93,8 +95,6 @@ export default function DifferencePage() {
           </ButtonLink>
         </div>
       </section>
-
-      <AwardsSection eyebrow={page.awardsEyebrow} title={page.awardsTitle} body={page.awardsBody} />
     </>
   );
 }
