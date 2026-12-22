@@ -860,10 +860,6 @@ export const homeDesigns: HomeDesign[] = [
 
 export const reviews: Review[] = [
   {
-    quote: "Great houses, highly professional staff!",
-    attribution: "Dave Beiler — homeowner",
-  },
-  {
     quote:
       "Nicole at PHB Co. makes the home buying process easy and as stress free as you could ask for. From initial contact and well after settlement, they genuinely care about sustaining communications and ensuring their product exceeds expectations.",
     attribution: "Kelsey Byers — homeowner",
